@@ -1,0 +1,141 @@
+---
+interface Props {
+  points?: number;
+  maxPoints?: number;
+}
+
+const { points = 0, maxPoints = 5 } = Astro.props;
+
+const GLASS_TOP = 52;
+const GLASS_BOTTOM = 228;
+const LIQUID_MAX = GLASS_BOTTOM - GLASS_TOP;
+
+const clamped = Math.min(Math.max(points, 0), maxPoints);
+const fill = clamped / maxPoints;
+const liquidHeight = Math.round(LIQUID_MAX * fill);
+const liquidY = GLASS_BOTTOM - liquidHeight;
+const foamY = liquidY - 6;
+const unlocked = clamped >= maxPoints;
+---
+
+<div data-reward-glass class="relative mx-auto w-full max-w-xs">
+  <svg
+    viewBox="0 0 240 280"
+    class="w-full"
+    role="img"
+    aria-label="Vaso de recompensas que se llena con cada visita"
+  >
+    <defs>
+      <clipPath id="reward-clip">
+        <rect x="72" y="52" width="96" height="176" rx="4"></rect>
+      </clipPath>
+      <linearGradient id="reward-beer" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e6c25a"></stop>
+        <stop offset="1" stop-color="#d4af37"></stop>
+      </linearGradient>
+    </defs>
+
+    <g id="reward-unlocked" class={unlocked ? '' : 'hidden'}>
+      <circle cx="120" cy="150" r="100" fill="#d4af37" opacity="0.12"></circle>
+      <circle cx="120" cy="28" r="16" fill="#d4af37"></circle>
+      <path
+        d="M113 28l5 5 9-10"
+        fill="none"
+        stroke="#1a1a1a"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+    </g>
+
+    <path
+      d="M168 82 C 202 88 206 122 202 152 C 199 176 186 182 168 176"
+      fill="none"
+      stroke="#f2f0eb"
+      stroke-width="10"
+      stroke-linecap="round"
+    ></path>
+
+    <rect x="62" y="228" width="116" height="12" rx="3" fill="#f2f0eb" opacity="0.25"></rect>
+
+    <rect x="70" y="50" width="100" height="178" rx="8" fill="#f2f0eb" opacity="0.06"></rect>
+
+    <g clip-path="url(#reward-clip)">
+      <rect
+        id="reward-liquid"
+        x="72"
+        y={liquidY}
+        width="96"
+        height={liquidHeight}
+        fill="url(#reward-beer)"
+        class="transition-all duration-700 ease-out"
+        data-glass-top={GLASS_TOP}
+        data-glass-bottom={GLASS_BOTTOM}
+        data-max={maxPoints}
+      ></rect>
+      <g id="reward-bubbles" class={fill > 0 ? '' : 'hidden'}>
+        <circle data-bubble-offset="12" cx="96" cy="210" r="4" fill="#f2f0eb" opacity="0.5" class="animate-pulse"></circle>
+        <circle data-bubble-offset="24" cx="132" cy="210" r="3" fill="#f2f0eb" opacity="0.4" class="animate-pulse"></circle>
+        <circle data-bubble-offset="8" cx="150" cy="210" r="5" fill="#f2f0eb" opacity="0.35" class="animate-pulse"></circle>
+      </g>
+    </g>
+
+    <ellipse
+      id="reward-foam"
+      cx="120"
+      cy={foamY}
+      rx="46"
+      ry="8"
+      fill="#f2f0eb"
+      class={`transition-all duration-700 ease-out ${fill > 0 ? '' : 'hidden'}`}
+    ></ellipse>
+
+    <rect
+      x="70"
+      y="50"
+      width="100"
+      height="178"
+      rx="8"
+      fill="none"
+      stroke="#f2f0eb"
+      stroke-width="3"
+    ></rect>
+  </svg>
+</div>
+
+<script>
+  const glass = document.querySelector('[data-reward-glass]');
+  const liquid = glass?.querySelector('#reward-liquid') as SVGRectElement | null;
+  const foam = glass?.querySelector('#reward-foam') as SVGEllipseElement | null;
+  const bubblesGroup = glass?.querySelector('#reward-bubbles') as SVGElement | null;
+  const bubbles = glass?.querySelectorAll<SVGElement>('[data-bubble-offset]');
+  const unlocked = glass?.querySelector('#reward-unlocked') as SVGElement | null;
+
+  const update = (points: number) => {
+    if (!liquid || !foam || !unlocked) return;
+    const top = Number(liquid.dataset.glassTop ?? 52);
+    const bottom = Number(liquid.dataset.glassBottom ?? 228);
+    const max = Number(liquid.dataset.max ?? 5);
+    const clamped = Math.min(Math.max(points, 0), max);
+    const height = ((bottom - top) * clamped) / max;
+    const liquidTop = bottom - height;
+
+    liquid.setAttribute('y', String(liquidTop));
+    liquid.setAttribute('height', String(height));
+
+    foam.setAttribute('cy', String(liquidTop - 6));
+    foam.classList.toggle('hidden', clamped === 0);
+
+    bubbles?.forEach((bubble) => {
+      const offset = Number(bubble.dataset.bubbleOffset ?? 0);
+      bubble.setAttribute('cy', String(Math.min(liquidTop + offset, bottom - 6)));
+    });
+    bubblesGroup?.classList.toggle('hidden', clamped === 0);
+
+    unlocked.classList.toggle('hidden', clamped < max);
+  };
+
+  window.addEventListener('reward:update', (event) => {
+    update((event as CustomEvent<{ points: number }>).detail?.points ?? 0);
+  });
+</script>

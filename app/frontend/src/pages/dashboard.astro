@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RewardGlass from '../components/RewardGlass.astro';
+import { siteConfig } from '../config/site';
+
+const { dashboard } = siteConfig.texts;
+---
+
+<Layout title={dashboard.title}>
+  <section class="relative isolate overflow-hidden bg-loggia-bg">
+    <div
+      class="absolute -top-32 left-1/2 -z-10 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-loggia-accent/10 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6 sm:py-24">
+      <h1 class="text-3xl font-extrabold tracking-tight text-loggia-text sm:text-4xl">
+        {dashboard.title}
+      </h1>
+      <p class="mx-auto mt-3 max-w-md text-loggia-muted">{dashboard.subtitle}</p>
+
+      <div class="mt-12">
+        <RewardGlass points={0} maxPoints={siteConfig.rewards.maxPoints} />
+      </div>
+
+      <p class="mt-8 text-3xl font-extrabold text-loggia-text">
+        <span id="points-text">0</span>
+        <span class="text-loggia-muted"> / {siteConfig.rewards.maxPoints}</span>
+      </p>
+      <p class="mt-1 text-sm uppercase tracking-widest text-loggia-muted">
+        {siteConfig.rewards.cycleLabel}
+      </p>
+
+      <p id="status-msg" role="status" aria-live="polite" class="mt-6 min-h-6 text-sm"></p>
+
+      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <button
+          id="claim-btn"
+          type="button"
+          class="inline-flex w-full items-center justify-center rounded-full bg-loggia-accent px-7 py-3.5 text-base font-semibold text-loggia-bg transition-colors hover:bg-loggia-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        >
+          {dashboard.claimButton}
+        </button>
+        <button
+          id="logout-btn"
+          type="button"
+          class="inline-flex w-full items-center justify-center rounded-full border border-loggia-text/20 px-7 py-3.5 text-base font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent sm:w-auto"
+        >
+          {dashboard.logout}
+        </button>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { siteConfig } from '../config/site';
+
+  const access = localStorage.getItem(siteConfig.storage.accessToken);
+
+  if (!access) {
+    location.replace('/');
+  }
+
+  const pointsText = document.getElementById('points-text') as HTMLSpanElement;
+  const statusMsg = document.getElementById('status-msg') as HTMLParagraphElement;
+  const claimBtn = document.getElementById('claim-btn') as HTMLButtonElement;
+  const logoutBtn = document.getElementById('logout-btn') as HTMLButtonElement;
+
+  const dispatchPoints = (points: number) => {
+    window.dispatchEvent(new CustomEvent('reward:update', { detail: { points } }));
+  };
+
+  const render = (status: { points?: number; max_points?: number; unlocked?: boolean }) => {
+    const points = status.points ?? 0;
+    dispatchPoints(points);
+    pointsText.textContent = String(points);
+    if (status.unlocked) {
+      statusMsg.textContent = siteConfig.texts.dashboard.unlockedTitle;
+      claimBtn.disabled = true;
+      claimBtn.textContent = siteConfig.texts.dashboard.unlockedTitle;
+    } else {
+      claimBtn.disabled = false;
+      claimBtn.textContent = siteConfig.texts.dashboard.claimButton;
+    }
+  };
+
+  const request = async (url: string, options?: RequestInit) => {
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${access}`,
+        ...(options?.headers ?? {}),
+      },
+    });
+    const data = await response.json().catch(() => ({}));
+    return { ok: response.ok, status: response.status, data };
+  };
+
+  const clearSession = () => {
+    localStorage.removeItem(siteConfig.storage.accessToken);
+    localStorage.removeItem(siteConfig.storage.refreshToken);
+    location.replace('/');
+  };
+
+  const load = async () => {
+    const { ok, status, data } = await request(siteConfig.api.endpoints.status);
+    if (!ok) {
+      if (status === 401) {
+        clearSession();
+        return;
+      }
+      statusMsg.textContent = siteConfig.texts.auth.genericError;
+      return;
+    }
+    render(data);
+  };
+
+  claimBtn.addEventListener('click', async () => {
+    claimBtn.disabled = true;
+    claimBtn.textContent = 'Registrando…';
+    const { ok, data } = await request(siteConfig.api.endpoints.claim, { method: 'POST' });
+    if (ok) {
+      render(data);
+      if (!data.unlocked) {
+        statusMsg.textContent = siteConfig.texts.dashboard.claimSuccess;
+      }
+    } else {
+      statusMsg.textContent = data.detail ?? siteConfig.texts.dashboard.claimError;
+      claimBtn.disabled = false;
+      claimBtn.textContent = siteConfig.texts.dashboard.claimButton;
+    }
+  });
+
+  logoutBtn.addEventListener('click', clearSession);
+
+  load();
+</script>

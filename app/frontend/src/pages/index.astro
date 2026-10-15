@@ -1,0 +1,241 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { siteConfig } from '../config/site';
+import { rewardSteps } from '../data/rewards';
+
+const { auth } = siteConfig.texts;
+---
+
+<Layout>
+  <section class="relative isolate overflow-hidden bg-loggia-bg">
+    <div
+      class="absolute -top-40 right-[-8rem] -z-10 h-[34rem] w-[34rem] rounded-full bg-loggia-accent/10 blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="mx-auto max-w-5xl px-4 pb-20 pt-24 text-center sm:px-6 sm:pt-32">
+      <p
+        class="inline-flex items-center gap-2 rounded-full border border-loggia-accent/30 bg-loggia-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-loggia-accent"
+      >
+        <span class="h-1.5 w-1.5 rounded-full bg-loggia-accent" aria-hidden="true"></span>
+        {siteConfig.tagline}
+      </p>
+
+      <h1 class="mx-auto mt-6 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-loggia-text sm:text-5xl">
+        Suma visitas y llénate el vaso de <span class="text-loggia-accent">recompensas</span>
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-loggia-muted">
+        {siteConfig.description}
+      </p>
+
+      <div class="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href="#acceso"
+          class="inline-flex items-center justify-center rounded-full bg-loggia-accent px-7 py-3.5 text-base font-semibold text-loggia-bg transition-colors hover:bg-loggia-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+        >
+          Empezar ahora
+        </a>
+        <a
+          href="/dashboard"
+          class="inline-flex items-center justify-center rounded-full border border-loggia-text/20 px-7 py-3.5 text-base font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+        >
+          Ver mi progreso
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-white/5 bg-loggia-surface">
+    <div class="mx-auto max-w-5xl px-4 py-20 sm:px-6">
+      <div class="mx-auto max-w-2xl text-center">
+        <h2 class="text-3xl font-extrabold tracking-tight text-loggia-text sm:text-4xl">
+          ¿Cómo funciona?
+        </h2>
+      </div>
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-3">
+        {
+          rewardSteps.map((step, index) => (
+            <div class="rounded-2xl border border-white/5 bg-loggia-bg p-6">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-loggia-accent/10 text-sm font-bold text-loggia-accent">
+                {index + 1}
+              </span>
+              <h3 class="mt-5 text-lg font-semibold text-loggia-text">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-loggia-muted">{step.description}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="acceso" class="border-t border-white/5 bg-loggia-bg">
+    <div class="mx-auto max-w-md px-4 py-20 sm:px-6">
+      <div class="rounded-2xl border border-white/10 bg-loggia-surface p-6 sm:p-8">
+        <div class="flex rounded-full bg-loggia-bg p-1">
+          <button
+            id="tab-login"
+            type="button"
+            class="flex-1 rounded-full bg-loggia-accent py-2 text-sm font-semibold text-loggia-bg"
+          >
+            {auth.loginTitle}
+          </button>
+          <button
+            id="tab-register"
+            type="button"
+            class="flex-1 rounded-full py-2 text-sm font-semibold text-loggia-muted"
+          >
+            {auth.registerTitle}
+          </button>
+        </div>
+
+        <form id="auth-form" class="mt-6 space-y-4">
+          <div>
+            <label for="email" class="mb-2 block text-sm font-medium text-loggia-text">
+              {auth.emailLabel}
+            </label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="correo@ejemplo.cl"
+              class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+            />
+          </div>
+
+          <div>
+            <label for="password" class="mb-2 block text-sm font-medium text-loggia-text">
+              {auth.passwordLabel}
+            </label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="••••••••"
+              class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+            />
+          </div>
+
+          <div id="register-fields" class="hidden space-y-4">
+            <div>
+              <label for="first_name" class="mb-2 block text-sm font-medium text-loggia-text">
+                {auth.firstNameLabel}
+              </label>
+              <input
+                id="first_name"
+                name="first_name"
+                type="text"
+                autocomplete="given-name"
+                placeholder="Tu nombre"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <div>
+              <label for="phone_number" class="mb-2 block text-sm font-medium text-loggia-text">
+                {auth.phoneLabel}
+              </label>
+              <input
+                id="phone_number"
+                name="phone_number"
+                type="tel"
+                autocomplete="tel"
+                placeholder="+56 9 9999 9999"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+          </div>
+
+          <button
+            id="auth-submit"
+            type="submit"
+            class="inline-flex w-full items-center justify-center rounded-full bg-loggia-accent px-7 py-3.5 text-base font-semibold text-loggia-bg transition-colors hover:bg-loggia-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {auth.loginButton}
+          </button>
+
+          <p id="auth-error" role="alert" class="text-center text-sm text-red-400"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { siteConfig } from '../config/site';
+
+  const form = document.getElementById('auth-form') as HTMLFormElement;
+  const tabLogin = document.getElementById('tab-login') as HTMLButtonElement;
+  const tabRegister = document.getElementById('tab-register') as HTMLButtonElement;
+  const registerFields = document.getElementById('register-fields') as HTMLDivElement;
+  const submit = document.getElementById('auth-submit') as HTMLButtonElement;
+  const errorEl = document.getElementById('auth-error') as HTMLParagraphElement;
+
+  let mode: 'login' | 'register' = 'login';
+
+  const buttonLabel = () =>
+    mode === 'register' ? siteConfig.texts.auth.registerButton : siteConfig.texts.auth.loginButton;
+
+  const setMode = (next: 'login' | 'register') => {
+    mode = next;
+    const isRegister = next === 'register';
+    registerFields.classList.toggle('hidden', !isRegister);
+    submit.textContent = buttonLabel();
+    tabLogin.className = `flex-1 rounded-full py-2 text-sm font-semibold ${isRegister ? 'text-loggia-muted' : 'bg-loggia-accent text-loggia-bg'}`;
+    tabRegister.className = `flex-1 rounded-full py-2 text-sm font-semibold ${isRegister ? 'bg-loggia-accent text-loggia-bg' : 'text-loggia-muted'}`;
+    errorEl.textContent = '';
+  };
+
+  tabLogin.addEventListener('click', () => setMode('login'));
+  tabRegister.addEventListener('click', () => setMode('register'));
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorEl.textContent = '';
+
+    const data = new FormData(form);
+    const payload: Record<string, string> = {
+      email: String(data.get('email') ?? ''),
+      password: String(data.get('password') ?? ''),
+    };
+    if (mode === 'register') {
+      payload.first_name = String(data.get('first_name') ?? '');
+      payload.phone_number = String(data.get('phone_number') ?? '');
+    }
+
+    const url =
+      mode === 'register' ? siteConfig.api.endpoints.register : siteConfig.api.endpoints.login;
+    submit.disabled = true;
+    submit.textContent = 'Procesando…';
+
+    try {
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const message =
+          body.detail ??
+          (body.email ||
+            body.password ||
+            body.non_field_errors ||
+            siteConfig.texts.auth.genericError);
+        throw new Error(Array.isArray(message) ? message[0] : message);
+      }
+      localStorage.setItem(siteConfig.storage.accessToken, body.access);
+      localStorage.setItem(siteConfig.storage.refreshToken, body.refresh);
+      location.replace('/dashboard');
+    } catch (err) {
+      errorEl.textContent =
+        err instanceof Error ? err.message : siteConfig.texts.auth.genericError;
+      submit.disabled = false;
+      submit.textContent = buttonLabel();
+    }
+  });
+</script>
