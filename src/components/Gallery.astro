@@ -1,0 +1,138 @@
+---
+import { getImage } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+import { gallery } from '../data/gallery';
+
+const items = await Promise.all(
+  gallery.map(async (item) => {
+    const width = 720;
+    const height = Math.round((item.imagen.height / item.imagen.width) * width);
+    const optimized = await getImage({
+      src: item.imagen,
+      width,
+      format: 'webp',
+      quality: 78,
+    });
+    return {
+      ...item,
+      src: optimized.src,
+      width,
+      height,
+    };
+  }),
+);
+---
+
+<section id="galeria" class="border-t border-white/5 bg-loggia-surface py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <SectionHeading
+      eyebrow="Galería"
+      title="Momentos que se disfrutan"
+      description="Un vistazo a lo que te espera en Bar Loggia: buena cerveza, mejor pizza y un ambiente para quedarse."
+    />
+
+    <div class="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+      {
+        items.map((item) => (
+          <button
+            type="button"
+            data-src={item.src}
+            data-alt={item.alt}
+            data-caption={item.titulo}
+            aria-label={`Ver imagen: ${item.titulo}`}
+            class="group relative aspect-square overflow-hidden rounded-xl bg-loggia-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              width={item.width}
+              height={item.height}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+            <div
+              class="absolute inset-0 flex items-end bg-gradient-to-t from-loggia-bg/80 via-loggia-bg/10 to-transparent p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              <span class="text-sm font-semibold text-loggia-text">{item.titulo}</span>
+            </div>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div
+    id="gallery-lightbox"
+    class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Imagen ampliada"
+  >
+    <button
+      id="lightbox-close"
+      type="button"
+      class="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-loggia-surface text-loggia-text transition-colors hover:bg-loggia-surface-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+      aria-label="Cerrar imagen"
+    >
+      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
+    <figure class="max-w-3xl">
+      <img
+        id="lightbox-img"
+        src=""
+        alt=""
+        class="mx-auto max-h-[75vh] w-auto rounded-xl object-contain"
+      />
+      <figcaption id="lightbox-caption" class="mt-4 text-center text-sm text-loggia-muted">
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const closeButton = document.getElementById('lightbox-close');
+  const triggers = document.querySelectorAll<HTMLButtonElement>('[data-src]');
+  let lastFocused: HTMLElement | null = null;
+
+  const open = (trigger: HTMLButtonElement) => {
+    const src = trigger.dataset.src ?? '';
+    const alt = trigger.dataset.alt ?? '';
+    const caption = trigger.dataset.caption ?? '';
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    if (lightboxCaption) lightboxCaption.textContent = caption;
+    lastFocused = trigger;
+    lightbox?.classList.remove('hidden');
+    lightbox?.classList.add('flex');
+    document.body.classList.add('overflow-hidden');
+    closeButton?.focus();
+  };
+
+  const close = () => {
+    lightbox?.classList.add('hidden');
+    lightbox?.classList.remove('flex');
+    document.body.classList.remove('overflow-hidden');
+    lastFocused?.focus();
+  };
+
+  triggers.forEach((trigger) => {
+    trigger.addEventListener('click', () => open(trigger));
+  });
+
+  closeButton?.addEventListener('click', close);
+
+  lightbox?.addEventListener('click', (event) => {
+    if (event.target === lightbox) close();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !lightbox?.classList.contains('hidden')) close();
+  });
+</script>

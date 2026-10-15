@@ -1,0 +1,37 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: 'left' | 'center';
+  tone?: 'dark' | 'light';
+}
+
+const { eyebrow, title, description, align = 'center', tone = 'dark' } = Astro.props;
+const alignClass = align === 'center' ? 'mx-auto text-center' : 'text-left';
+const light = tone === 'light';
+---
+
+<div class={`max-w-2xl ${alignClass}`}>
+  {
+    eyebrow && (
+      <p
+        class={`text-sm font-semibold uppercase tracking-widest ${light ? 'text-loggia-bronze' : 'text-loggia-accent'}`}
+      >
+        {eyebrow}
+      </p>
+    )
+  }
+  <h2
+    class={`mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl ${light ? 'text-loggia-ink' : 'text-loggia-text'}`}
+  >
+    {title}
+  </h2>
+  {
+    description && (
+      <p class={`mt-4 text-lg leading-relaxed ${light ? 'text-loggia-cream-muted' : 'text-loggia-muted'}`}>
+        {description}
+      </p>
+    )
+  }
+</div>

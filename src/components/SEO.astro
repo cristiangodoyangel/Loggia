@@ -1,0 +1,84 @@
+---
+import { siteConfig } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  path?: string;
+  type?: string;
+}
+
+const {
+  title = siteConfig.seo.title,
+  description = siteConfig.seo.description,
+  image = siteConfig.ogImage,
+  path = '/',
+  type = siteConfig.seo.ogType,
+} = Astro.props;
+
+const canonical = path === '/' ? siteConfig.url : `${siteConfig.url}${path}`;
+const ogImage = new URL(image, siteConfig.url).href;
+const logoUrl = new URL(siteConfig.logo, siteConfig.url).href;
+
+const { name, address } = siteConfig;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BarOrPub',
+  name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  telephone: siteConfig.contact.phone.display,
+  email: siteConfig.contact.email.display,
+  image: ogImage,
+  logo: logoUrl,
+  priceRange: '$$',
+  servesCuisine: ['Pizza', 'Cerveza artesanal', 'Coctelería'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: address.street,
+    addressLocality: address.city,
+    addressRegion: address.region,
+    addressCountry: address.country,
+    postalCode: address.postalCode,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: address.latitude,
+    longitude: address.longitude,
+  },
+  openingHoursSpecification: siteConfig.openingHoursSpecification.map((o) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: o.dayOfWeek,
+    opens: o.opens,
+    closes: o.closes,
+  })),
+  sameAs: siteConfig.social.map((s) => s.href),
+};
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#1a1a1a" />
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href={siteConfig.favicon} />
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content={type} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content={siteConfig.seo.locale} />
+
+<meta name="twitter:card" content={siteConfig.seo.twitterCard} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

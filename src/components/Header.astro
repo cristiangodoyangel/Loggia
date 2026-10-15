@@ -1,0 +1,142 @@
+---
+import { siteConfig } from '../config/site';
+
+const { navigation } = siteConfig;
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-loggia-bg/85 backdrop-blur-md"
+>
+  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <a
+      href="#inicio"
+      class="flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-loggia-accent"
+      aria-label={`${siteConfig.name} - Ir al inicio`}
+    >
+      <img
+        src={siteConfig.logo}
+        alt={siteConfig.name}
+        width="120"
+        height="60"
+        class="h-10 w-auto sm:h-11"
+      />
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
+      {
+        navigation.map((item) => (
+          <a
+            href={item.href}
+            class="text-sm font-medium text-loggia-muted transition-colors hover:text-loggia-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-loggia-accent"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="#reservas"
+        class="rounded-full bg-loggia-accent px-5 py-2.5 text-sm font-semibold text-loggia-bg transition-colors hover:bg-loggia-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+      >
+        Reservar
+      </a>
+    </nav>
+
+    <button
+      id="menu-toggle"
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-md text-loggia-text transition-colors hover:bg-loggia-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent lg:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu-panel"
+      aria-label="Abrir menú"
+    >
+      <svg
+        id="icon-open"
+        class="h-6 w-6"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+      <svg
+        id="icon-close"
+        class="hidden h-6 w-6"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="mobile-menu-panel"
+    class="hidden max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/5 bg-loggia-bg lg:hidden"
+  >
+    <nav class="space-y-1 px-4 py-4" aria-label="Navegación móvil">
+      {
+        navigation.map((item) => (
+          <a
+            href={item.href}
+            class="block rounded-lg px-4 py-3 text-base font-medium text-loggia-muted transition-colors hover:bg-loggia-surface hover:text-loggia-text"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a
+        href="#reservas"
+        class="mt-3 block rounded-full bg-loggia-accent px-5 py-3 text-center text-base font-semibold text-loggia-bg transition-colors hover:bg-loggia-accent-dark"
+      >
+        Reservar mesa
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('menu-toggle');
+  const panel = document.getElementById('mobile-menu-panel');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    panel?.classList.toggle('hidden', !open);
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    document.body.classList.toggle('overflow-hidden', open);
+  };
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  panel?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+    if (header && !header.contains(target) && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+    }
+  });
+</script>

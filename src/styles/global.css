@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-loggia-bg: #1a1a1a;
+  --color-loggia-surface: #222222;
+  --color-loggia-surface-2: #2b2b2b;
+  --color-loggia-text: #f2f0eb;
+  --color-loggia-muted: #b3aca0;
+  --color-loggia-accent: #d4af37;
+  --color-loggia-accent-dark: #b8942a;
+
+  --color-loggia-cream: #f2f0eb;
+  --color-loggia-cream-surface: #ffffff;
+  --color-loggia-ink: #1a1a1a;
+  --color-loggia-cream-muted: #6b6559;
+  --color-loggia-bronze: #7a5e19;
+
+  --font-sans:
+    "Montserrat Variable", "Montserrat", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Arial, sans-serif;
+}

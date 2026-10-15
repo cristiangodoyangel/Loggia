@@ -1,0 +1,32 @@
+---
+import '@fontsource-variable/montserrat';
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  path?: string;
+}
+
+const { title, description, image, path } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-CL" class="scroll-smooth scroll-pt-24">
+  <head>
+    <SEO {title} {description} {image} {path} />
+  </head>
+  <body
+    class="bg-loggia-bg text-loggia-text antialiased selection:bg-loggia-accent selection:text-loggia-bg"
+  >
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
