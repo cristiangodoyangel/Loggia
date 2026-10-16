@@ -1,0 +1,628 @@
+---
+interface Props {
+  points?: number;
+  maxPoints?: number;
+}
+
+const { points = 0, maxPoints = 5 } = Astro.props;
+
+// Liquid coordinate limits within the glass
+const GLASS_TOP = 96; // Liquid level when 100% full
+const GLASS_BOTTOM = 330; // Liquid level when empty (0%)
+const LIQUID_MAX_HEIGHT = GLASS_BOTTOM - GLASS_TOP; // 234px
+
+const clamped = Math.min(Math.max(points, 0), maxPoints);
+const fillPercent = clamped / maxPoints;
+const initialLiquidHeight = Math.round(LIQUID_MAX_HEIGHT * fillPercent);
+const initialLiquidY = GLASS_BOTTOM - initialLiquidHeight;
+const isUnlocked = clamped >= maxPoints;
+---
+
+<div
+  data-reward-glass
+  class="relative mx-auto w-full max-w-[340px] select-none py-2"
+>
+  <!-- Warm golden back-glow that intensifies with beer level -->
+  <div
+    id="glass-backglow"
+    class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-1000 ease-out"
+    style={`background: radial-gradient(circle, rgba(212, 175, 55, ${0.15 + fillPercent * 0.35}) 0%, rgba(212, 175, 55, ${0.08 + fillPercent * 0.2}) 45%, transparent 70%); filter: blur(32px); transform: translate(-50%, -50%) scale(${0.85 + fillPercent * 0.3});`}
+  >
+  </div>
+
+  <!-- Celebratory Badge (Unlocked) -->
+  <div
+    id="reward-unlocked-badge"
+    class={`absolute -top-3 left-1/2 z-20 -translate-x-1/2 transition-all duration-700 ${isUnlocked ? "scale-100 opacity-100" : "pointer-events-none scale-75 opacity-0"}`}
+  >
+    <div
+      class="flex items-center gap-2 rounded-full border border-loggia-accent/40 bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent px-4 py-1.5 shadow-[0_0_25px_rgba(212,175,55,0.6)] animate-bounce"
+    >
+      <span class="text-base">🍺</span>
+      <span class="text-xs font-black uppercase tracking-wider text-loggia-bg"
+        >¡Vaso Lleno! Reclama tu Cerveza</span
+      >
+      <span class="text-base"></span>
+    </div>
+  </div>
+
+  <svg
+    viewBox="0 0 340 420"
+    class="w-full drop-shadow-[0_18px_32px_rgba(0,0,0,0.55)]"
+    role="img"
+    aria-label="Vaso de cerveza artesanal que se llena con cada visita"
+  >
+    <defs>
+      <!-- Base clip path for the inner liquid cavity with matching symmetrical inclination -->
+      <clipPath id="mug-cavity-clip">
+        <path d="M 78 88 L 214 88 L 204 330 Q 146 338 88 330 Z"></path>
+      </clipPath>
+
+      <!-- Liquid Gradient: Amber Ale to Golden Glow -->
+      <linearGradient id="beer-liquid-gradient" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#d4af37"></stop>
+        <stop offset="25%" stop-color="#d4af37"></stop>
+        <stop offset="55%" stop-color="#d4af37"></stop>
+        <stop offset="85%" stop-color="#d4af37"></stop>
+        <stop offset="100%" stop-color="#d4af37"></stop>
+      </linearGradient>
+
+      <!-- Inner Liquid Glow -->
+      <radialGradient id="beer-inner-glow" cx="50%" cy="65%" r="55%">
+        <stop offset="0%" stop-color="#d4af37" stop-opacity="0.45"></stop>
+        <stop offset="50%" stop-color="#d4af37" stop-opacity="0.2"></stop>
+        <stop offset="100%" stop-color="#d4af37" stop-opacity="0"></stop>
+      </radialGradient>
+
+      <!-- Creamy Foam Gradient -->
+      <linearGradient id="beer-foam-gradient" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f2f0eb"></stop>
+        <stop offset="40%" stop-color="#f2f0eb"></stop>
+        <stop offset="75%" stop-color="#f2f0eb"></stop>
+        <stop offset="100%" stop-color="#f2f0eb"></stop>
+      </linearGradient>
+
+      <!-- Glass Handle Specular Gradient -->
+      <linearGradient id="handle-specular" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f2f0eb" stop-opacity="0.45"></stop>
+        <stop offset="35%" stop-color="#f2f0eb" stop-opacity="0.1"></stop>
+        <stop offset="70%" stop-color="#1a1a1a" stop-opacity="0.2"></stop>
+        <stop offset="100%" stop-color="#f2f0eb" stop-opacity="0.3"></stop>
+      </linearGradient>
+
+      <!-- Glass Facet Gradient -->
+      <linearGradient id="glass-facet-grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#f2f0eb" stop-opacity="0.02"></stop>
+        <stop offset="50%" stop-color="#f2f0eb" stop-opacity="0.14"></stop>
+        <stop offset="100%" stop-color="#f2f0eb" stop-opacity="0.02"></stop>
+      </linearGradient>
+
+      <!-- Glass Rim Specular -->
+      <linearGradient id="rim-gradient" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#f2f0eb" stop-opacity="0.6"></stop>
+        <stop offset="25%" stop-color="#f2f0eb" stop-opacity="0.2"></stop>
+        <stop offset="50%" stop-color="#f2f0eb" stop-opacity="0.8"></stop>
+        <stop offset="75%" stop-color="#f2f0eb" stop-opacity="0.2"></stop>
+        <stop offset="100%" stop-color="#f2f0eb" stop-opacity="0.5"></stop>
+      </linearGradient>
+
+      <!-- Droplet Gradient -->
+      <radialGradient id="drop-grad" cx="35%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#f2f0eb" stop-opacity="0.8"></stop>
+        <stop offset="60%" stop-color="#f2f0eb" stop-opacity="0.2"></stop>
+        <stop offset="100%" stop-color="#1a1a1a" stop-opacity="0.3"></stop>
+      </radialGradient>
+
+      <!-- Gaussian Blur Filters for Soft Table Shadow -->
+      <filter id="shadow-blur" x="-50%" y="-100%" width="200%" height="300%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8"></feGaussianBlur>
+      </filter>
+      <filter id="contact-blur" x="-40%" y="-80%" width="180%" height="260%">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3.5"></feGaussianBlur>
+      </filter>
+    </defs>
+
+    <!-- Base Ambient Drop Shadow on table (Softly Blurred) -->
+    <g id="table-shadow" pointer-events="none">
+      <ellipse
+        cx="146"
+        cy="379"
+        rx="92"
+        ry="13"
+        fill="#1a1a1a"
+        opacity="0.75"
+        filter="url(#shadow-blur)"></ellipse>
+      <ellipse
+        cx="146"
+        cy="376"
+        rx="72"
+        ry="6.5"
+        fill="#1a1a1a"
+        opacity="0.85"
+        filter="url(#contact-blur)"></ellipse>
+    </g>
+
+    <!-- ==================== HANDLE (BEHIND & SIDES) ==================== -->
+    <g id="mug-handle">
+      <!-- Outer Handle Body -->
+      <path
+        d="M 214 116
+           C 272 110, 298 142, 298 195
+           C 298 252, 270 286, 208 280
+           L 208 304
+           C 284 310, 322 264, 322 195
+           C 322 128, 284 86, 214 94
+           Z"
+        fill="url(#handle-specular)"
+        stroke="#f2f0eb"
+        stroke-opacity="0.3"
+        stroke-width="1.5"></path>
+      <!-- Handle Core Highlight -->
+      <path
+        d="M 220 104
+           C 278 98, 312 134, 312 195
+           C 312 256, 280 298, 218 294"
+        fill="none"
+        stroke="#f2f0eb"
+        stroke-opacity="0.45"
+        stroke-width="3"
+        stroke-linecap="round"></path>
+      <!-- Inner Handle Shadow Edge -->
+      <path
+        d="M 214 124
+           C 264 120, 288 146, 288 195
+           C 288 244, 262 272, 210 270"
+        fill="none"
+        stroke="#1a1a1a"
+        stroke-opacity="0.4"
+        stroke-width="2.5"></path>
+    </g>
+
+    <!-- ==================== GLASS BODY BACK WALL ==================== -->
+    <path
+      d="M 70 82 L 222 82 L 212 342 Q 146 350 80 342 Z"
+      fill="#222222"
+      fill-opacity="0.4"></path>
+
+    <!-- ==================== BEER LIQUID & FOAM LAYER (CLIPPED) ==================== -->
+    <g clip-path="url(#mug-cavity-clip)">
+      <!-- Animated Liquid Container -->
+      <g
+        id="reward-liquid-group"
+        class="transition-all duration-1000 ease-out"
+        style={`transform: translateY(${initialLiquidY - GLASS_TOP}px);`}
+        data-glass-top={GLASS_TOP}
+        data-glass-bottom={GLASS_BOTTOM}
+        data-max={maxPoints}
+      >
+        <!-- Liquid Body Rectangle with gradient -->
+        <rect
+          x="70"
+          y={GLASS_TOP}
+          width="152"
+          height={LIQUID_MAX_HEIGHT + 40}
+          fill="url(#beer-liquid-gradient)"></rect>
+
+        <!-- Inner Liquid Warm Glow -->
+        <rect
+          x="70"
+          y={GLASS_TOP}
+          width="152"
+          height={LIQUID_MAX_HEIGHT + 40}
+          fill="url(#beer-inner-glow)"
+          opacity="0.85"></rect>
+
+        <!-- Animated Wave at surface of liquid -->
+        <g
+          id="wave-container"
+          class={`overflow-visible ${fillPercent > 0 ? "" : "hidden"}`}
+        >
+          <path
+            class="beer-wave-anim"
+            d="M 60 96 
+               Q 85 90, 110 96 
+               T 160 96 
+               T 210 96 
+               T 260 96 
+               L 260 120 
+               L 60 120 Z"
+            fill="#d4af37"
+            opacity="0.6"></path>
+        </g>
+
+        <!-- Dynamic Floating Carbonation Bubbles -->
+        <g
+          id="reward-bubbles"
+          class={`transition-opacity duration-700 ${fillPercent > 0 ? "opacity-100" : "opacity-0"}`}
+        >
+          <!-- Bubble streams with CSS float animations -->
+          <circle cx="98" cy="280" r="2.5" fill="#f2f0eb" class="bubble b1"
+          ></circle>
+          <circle cx="112" cy="300" r="3.5" fill="#f2f0eb" class="bubble b2"
+          ></circle>
+          <circle cx="128" cy="260" r="2" fill="#f2f0eb" class="bubble b3"
+          ></circle>
+          <circle cx="146" cy="310" r="4" fill="#f2f0eb" class="bubble b4"
+          ></circle>
+          <circle cx="162" cy="275" r="2.5" fill="#f2f0eb" class="bubble b5"
+          ></circle>
+          <circle cx="178" cy="295" r="3" fill="#f2f0eb" class="bubble b6"
+          ></circle>
+          <circle cx="194" cy="265" r="2" fill="#f2f0eb" class="bubble b7"
+          ></circle>
+          <circle cx="135" cy="285" r="3" fill="#f2f0eb" class="bubble b8"
+          ></circle>
+          <circle cx="152" cy="318" r="2" fill="#f2f0eb" class="bubble b9"
+          ></circle>
+          <circle cx="106" cy="250" r="2.5" fill="#f2f0eb" class="bubble b10"
+          ></circle>
+        </g>
+      </g>
+
+      <!-- Creamy Foam Crown (Sits at top of liquid) -->
+      <g
+        id="reward-foam-group"
+        class={`transition-all duration-1000 ease-out ${fillPercent > 0 ? "opacity-100" : "opacity-0"}`}
+        style={`transform: translateY(${initialLiquidY - GLASS_TOP}px);`}
+      >
+        <!-- Foam contact shadow onto beer -->
+        <ellipse
+          cx="146"
+          cy={GLASS_TOP + 12}
+          rx="66"
+          ry="10"
+          fill="#1a1a1a"
+          opacity="0.45"></ellipse>
+
+        <!-- Organic Pillowy Foam Head -->
+        <path
+          d={`M 74 ${GLASS_TOP + 8}
+             C 74 ${GLASS_TOP - 4}, 86 ${GLASS_TOP - 16}, 102 ${GLASS_TOP - 12}
+             C 112 ${GLASS_TOP - 22}, 132 ${GLASS_TOP - 22}, 144 ${GLASS_TOP - 14}
+             C 156 ${GLASS_TOP - 24}, 176 ${GLASS_TOP - 22}, 188 ${GLASS_TOP - 12}
+             C 200 ${GLASS_TOP - 18}, 214 ${GLASS_TOP - 6}, 216 ${GLASS_TOP + 8}
+             C 216 ${GLASS_TOP + 20}, 202 ${GLASS_TOP + 24}, 188 ${GLASS_TOP + 22}
+             C 174 ${GLASS_TOP + 26}, 152 ${GLASS_TOP + 24}, 146 ${GLASS_TOP + 22}
+             C 134 ${GLASS_TOP + 25}, 112 ${GLASS_TOP + 24}, 98 ${GLASS_TOP + 22}
+             C 84 ${GLASS_TOP + 24}, 74 ${GLASS_TOP + 18}, 74 ${GLASS_TOP + 8}
+             Z`}
+          fill="url(#beer-foam-gradient)"
+          stroke="#f2f0eb"
+          stroke-opacity="0.8"
+          stroke-width="1.5"
+          filter="drop-shadow(0 4px 6px rgba(0,0,0,0.3))"></path>
+
+        <!-- Micro-froth Texture Dots on Foam -->
+        <circle cx="108" cy={GLASS_TOP - 4} r="2.5" fill="#f2f0eb" opacity="0.9"
+        ></circle>
+        <circle cx="126" cy={GLASS_TOP - 10} r="3" fill="#f2f0eb" opacity="0.85"
+        ></circle>
+        <circle cx="146" cy={GLASS_TOP - 8} r="3.5" fill="#f2f0eb" opacity="0.9"
+        ></circle>
+        <circle cx="168" cy={GLASS_TOP - 9} r="2.5" fill="#f2f0eb" opacity="0.8"
+        ></circle>
+        <circle cx="190" cy={GLASS_TOP - 2} r="3" fill="#f2f0eb" opacity="0.85"
+        ></circle>
+        <circle cx="135" cy={GLASS_TOP + 4} r="2" fill="#f2f0eb" opacity="0.75"
+        ></circle>
+        <circle cx="158" cy={GLASS_TOP + 6} r="2" fill="#f2f0eb" opacity="0.75"
+        ></circle>
+
+        <!-- Foam overflow drip when fully unlocked (level 5) -->
+        <g id="foam-overflow-drip" class={isUnlocked ? "" : "hidden"}>
+          <path
+            d={`M 88 ${GLASS_TOP + 16}
+               C 88 ${GLASS_TOP + 28}, 84 ${GLASS_TOP + 36}, 86 ${GLASS_TOP + 44}
+               C 87 ${GLASS_TOP + 49}, 91 ${GLASS_TOP + 49}, 92 ${GLASS_TOP + 44}
+               C 94 ${GLASS_TOP + 34}, 95 ${GLASS_TOP + 24}, 95 ${GLASS_TOP + 16}
+               Z`}
+            fill="#f2f0eb"
+            opacity="0.95"
+            filter="drop-shadow(0 2px 4px rgba(0,0,0,0.25))"></path>
+        </g>
+      </g>
+    </g>
+
+    <!-- ==================== GLASS FACETS & 3D CYLINDER VOLUME ==================== -->
+    <!-- Vertical Paneled Ribs / Facets of the German/Craft Stein -->
+    <g id="glass-facets" opacity="0.65" pointer-events="none">
+      <!-- Facet 1 (Left) -->
+      <path
+        d="M 80 85 L 102 85 L 110 338 L 88 338 Z"
+        fill="url(#glass-facet-grad)"></path>
+      <!-- Facet 2 (Center Left) -->
+      <path
+        d="M 112 85 L 138 85 L 137 340 L 114 340 Z"
+        fill="url(#glass-facet-grad)"></path>
+      <!-- Facet 3 (Center Right) -->
+      <path
+        d="M 154 85 L 180 85 L 178 340 L 155 340 Z"
+        fill="url(#glass-facet-grad)"></path>
+      <!-- Facet 4 (Right) -->
+      <path
+        d="M 190 85 L 212 85 L 204 338 L 182 338 Z"
+        fill="url(#glass-facet-grad)"></path>
+    </g>
+
+    <!-- ==================== HEAVY GLASS BASE (BOTTOM) ==================== -->
+    <g id="mug-heavy-base">
+      <!-- Solid Glass Pedestal Foot Outline -->
+      <path
+        d="M 68 340
+           C 68 335, 78 332, 146 332
+           C 214 332, 224 335, 224 340
+           L 228 364
+           C 228 372, 214 376, 146 376
+           C 78 376, 64 372, 64 364
+           Z"
+        fill="#f2f0eb"
+        fill-opacity="0.08"
+        stroke="#f2f0eb"
+        stroke-opacity="0.3"
+        stroke-width="2"></path>
+    </g>
+
+    <!-- ==================== GLASS WALL OUTLINE & SPECULAR HIGHLIGHTS ==================== -->
+    <g id="glass-frame" pointer-events="none">
+      <!-- Main Glass Walls Outer Outline -->
+      <path
+        d="M 70 80
+           L 222 80
+           L 212 342
+           C 212 346, 202 350, 146 350
+           C 90 350, 80 346, 80 342
+           Z"
+        fill="none"
+        stroke="#f2f0eb"
+        stroke-opacity="0.35"
+        stroke-width="2.5"
+        stroke-linejoin="round"></path>
+
+      <!-- Inner Glass Wall Contour (Matching symmetrical slope on both sides) -->
+      <path
+        d="M 78 88
+           L 88 330
+           Q 146 338 204 330
+           L 214 88"
+        fill="none"
+        stroke="#f2f0eb"
+        stroke-opacity="0.22"
+        stroke-width="1.5"></path>
+
+      <!-- Rim Lip Highlight (Smooth 3D Bevel) -->
+      <ellipse
+        cx="146"
+        cy="80"
+        rx="76"
+        ry="8"
+        fill="none"
+        stroke="url(#rim-gradient)"
+        stroke-width="3"></ellipse>
+      <ellipse
+        cx="146"
+        cy="80"
+        rx="73"
+        ry="6.5"
+        fill="#f2f0eb"
+        fill-opacity="0.05"></ellipse>
+
+      <!-- Specular Sheen Stripe down Left Shoulder (Gloss reflection, matching symmetrical slope) -->
+      <path
+        d="M 79 88
+           L 92 88
+           L 102 330
+           L 89 330
+           Z"
+        fill="#f2f0eb"
+        fill-opacity="0.18"></path>
+      <!-- Left specular highlight line matching symmetrical inclination -->
+      <line
+        x1="80"
+        y1="88"
+        x2="90"
+        y2="330"
+        stroke="#f2f0eb"
+        stroke-opacity="0.55"
+        stroke-width="1.5"
+        stroke-linecap="round"></line>
+
+      <!-- Right edge specular reflection matching symmetrical inclination -->
+      <line
+        x1="212"
+        y1="88"
+        x2="202"
+        y2="330"
+        stroke="#f2f0eb"
+        stroke-opacity="0.3"
+        stroke-width="1.5"
+        stroke-linecap="round"></line>
+    </g>
+
+    <!-- ==================== FROST & CONDENSATION WATER DROPS ==================== -->
+    <g id="condensation-droplets" pointer-events="none" opacity="0.75">
+      <!-- Drop 1 -->
+      <ellipse cx="106" cy="190" rx="2.5" ry="4" fill="url(#drop-grad)"
+      ></ellipse>
+      <circle cx="105" cy="188.5" r="0.8" fill="#f2f0eb"></circle>
+      <!-- Drop 2 -->
+      <ellipse cx="118" cy="245" rx="3" ry="5.5" fill="url(#drop-grad)"
+      ></ellipse>
+      <circle cx="117" cy="243" r="1" fill="#f2f0eb"></circle>
+      <!-- Drop 3 -->
+      <circle cx="175" cy="210" r="2.5" fill="url(#drop-grad)"></circle>
+      <circle cx="174" cy="209" r="0.8" fill="#f2f0eb"></circle>
+      <!-- Drop 4 -->
+      <ellipse cx="188" cy="270" rx="2" ry="3.5" fill="url(#drop-grad)"
+      ></ellipse>
+      <!-- Drop 5 (trickle) -->
+      <ellipse cx="140" cy="165" rx="2.2" ry="3" fill="url(#drop-grad)"
+      ></ellipse>
+    </g>
+  </svg>
+</div>
+
+<style>
+  /* Continuous gentle wave oscillation at the surface of the beer */
+  @keyframes beerWave {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(-35px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .beer-wave-anim {
+    animation: beerWave 4.5s ease-in-out infinite;
+  }
+
+  /* Effervescent Rising Bubbles */
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(0.7);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.9;
+    }
+    80% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-160px) scale(1.15);
+      opacity: 0;
+    }
+  }
+
+  .bubble {
+    animation: floatUp 3s infinite ease-in;
+    filter: drop-shadow(0 0 2px rgba(253, 224, 71, 0.6));
+  }
+
+  .b1 {
+    animation-delay: 0.2s;
+    animation-duration: 3.2s;
+  }
+  .b2 {
+    animation-delay: 0.9s;
+    animation-duration: 2.7s;
+  }
+  .b3 {
+    animation-delay: 1.6s;
+    animation-duration: 3.5s;
+  }
+  .b4 {
+    animation-delay: 0.4s;
+    animation-duration: 2.9s;
+  }
+  .b5 {
+    animation-delay: 1.1s;
+    animation-duration: 3.1s;
+  }
+  .b6 {
+    animation-delay: 2.1s;
+    animation-duration: 2.8s;
+  }
+  .b7 {
+    animation-delay: 1.8s;
+    animation-duration: 3.4s;
+  }
+  .b8 {
+    animation-delay: 0.7s;
+    animation-duration: 3s;
+  }
+  .b9 {
+    animation-delay: 2.4s;
+    animation-duration: 2.6s;
+  }
+  .b10 {
+    animation-delay: 1.4s;
+    animation-duration: 3.3s;
+  }
+</style>
+
+<script>
+  const glass = document.querySelector("[data-reward-glass]");
+  const liquidGroup = glass?.querySelector(
+    "#reward-liquid-group",
+  ) as SVGGElement | null;
+  const foamGroup = glass?.querySelector(
+    "#reward-foam-group",
+  ) as SVGGElement | null;
+  const waveContainer = glass?.querySelector(
+    "#wave-container",
+  ) as SVGGElement | null;
+  const bubblesGroup = glass?.querySelector(
+    "#reward-bubbles",
+  ) as SVGGElement | null;
+  const unlockedBadge = glass?.querySelector(
+    "#reward-unlocked-badge",
+  ) as HTMLElement | null;
+  const overflowDrip = glass?.querySelector(
+    "#foam-overflow-drip",
+  ) as SVGGElement | null;
+  const backGlow = glass?.querySelector(
+    "#glass-backglow",
+  ) as HTMLElement | null;
+
+  const update = (points: number) => {
+    if (!liquidGroup || !foamGroup) return;
+
+    const top = Number(liquidGroup.dataset.glassTop ?? 96);
+    const bottom = Number(liquidGroup.dataset.glassBottom ?? 330);
+    const max = Number(liquidGroup.dataset.max ?? 5);
+
+    const clamped = Math.min(Math.max(points, 0), max);
+    const fillRatio = clamped / max;
+    const maxHeight = bottom - top;
+    const currentHeight = Math.round(maxHeight * fillRatio);
+    const currentLiquidY = bottom - currentHeight;
+
+    // Translate liquid and foam smoothly
+    const translateY = currentLiquidY - top;
+    liquidGroup.style.transform = `translateY(${translateY}px)`;
+    foamGroup.style.transform = `translateY(${translateY}px)`;
+
+    // Visibility of foam and wave
+    const hasBeer = clamped > 0;
+    foamGroup.classList.toggle("opacity-0", !hasBeer);
+    foamGroup.classList.toggle("opacity-100", hasBeer);
+
+    if (waveContainer) {
+      waveContainer.classList.toggle("hidden", !hasBeer);
+    }
+    if (bubblesGroup) {
+      bubblesGroup.classList.toggle("opacity-0", !hasBeer);
+      bubblesGroup.classList.toggle("opacity-100", hasBeer);
+    }
+
+    // Unlocked full prize state
+    const isFull = clamped >= max;
+    if (unlockedBadge) {
+      unlockedBadge.classList.toggle("scale-100", isFull);
+      unlockedBadge.classList.toggle("opacity-100", isFull);
+      unlockedBadge.classList.toggle("scale-75", !isFull);
+      unlockedBadge.classList.toggle("opacity-0", !isFull);
+      unlockedBadge.classList.toggle("pointer-events-none", !isFull);
+    }
+    if (overflowDrip) {
+      overflowDrip.classList.toggle("hidden", !isFull);
+    }
+
+    // Dynamic Backglow scale and intensity
+    if (backGlow) {
+      const alpha1 = (0.15 + fillRatio * 0.35).toFixed(2);
+      const alpha2 = (0.08 + fillRatio * 0.2).toFixed(2);
+      const scale = (0.85 + fillRatio * 0.3).toFixed(2);
+      backGlow.style.background = `radial-gradient(circle, rgba(212, 175, 55, ${alpha1}) 0%, rgba(212, 175, 55, ${alpha2}) 45%, transparent 70%)`;
+      backGlow.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+  };
+
+  window.addEventListener("reward:update", (event) => {
+    update((event as CustomEvent<{ points: number }>).detail?.points ?? 0);
+  });
+</script>

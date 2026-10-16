@@ -19,6 +19,25 @@ export interface SocialLink {
   href: string;
 }
 
+export interface RewardCycle {
+  cycle: number;
+  prize: string;
+  icon: string;
+  description: string;
+}
+
+export interface ApiConfig {
+  baseUrl: string;
+  endpoints: {
+    register: string;
+    login: string;
+    me: string;
+    status: string;
+    claim: string;
+    adminUsers: string;
+  };
+}
+
 export interface SiteConfig {
   name: string;
   legalName: string;
@@ -28,6 +47,20 @@ export interface SiteConfig {
   logo: string;
   favicon: string;
   ogImage: string;
+  api: ApiConfig;
+  rewards: {
+    maxPoints: number;
+    totalCycles: number;
+    prize: string;
+    cycleLabel: string;
+    cycles: RewardCycle[];
+  };
+  storage: {
+    accessToken: string;
+    refreshToken: string;
+    isStaff: string;
+    user: string;
+  };
   contact: {
     phone: { display: string; href: string };
     whatsapp: { display: string; href: string };
@@ -71,6 +104,9 @@ const toMailtoHref = (e: string): string => `mailto:${e}`;
 
 const latitude = -29.9028;
 const longitude = -71.252;
+
+const API_BASE_URL =
+  import.meta.env.PUBLIC_API_URL ?? 'http://localhost:8000/api';
 
 export const siteConfig: SiteConfig = {
   name: 'Bar Loggia',
@@ -147,9 +183,68 @@ export const siteConfig: SiteConfig = {
     twitterCard: 'summary_large_image',
   },
 
+  api: {
+    baseUrl: API_BASE_URL,
+    endpoints: {
+      register: `${API_BASE_URL}/auth/register/`,
+      login: `${API_BASE_URL}/auth/login/`,
+      me: `${API_BASE_URL}/auth/me/`,
+      status: `${API_BASE_URL}/rewards/status/`,
+      claim: `${API_BASE_URL}/rewards/claim/`,
+      adminUsers: `${API_BASE_URL}/admin/users/`,
+    },
+  },
+
+  rewards: {
+    maxPoints: 5,
+    totalCycles: 5,
+    prize: 'Recompensas Loggia',
+    cycleLabel: 'visitas',
+    cycles: [
+      {
+        cycle: 1,
+        prize: 'Una cerveza',
+        icon: '🍺',
+        description: '1 schop artesanal de la casa',
+      },
+      {
+        cycle: 2,
+        prize: 'Dos cervezas',
+        icon: '🍺🍺',
+        description: '2 schops artesanales para compartir',
+      },
+      {
+        cycle: 3,
+        prize: 'Una tabla',
+        icon: '🧀🥩',
+        description: 'Tabla de picoteo y fiambres Loggia',
+      },
+      {
+        cycle: 4,
+        prize: 'Una pizza familiar',
+        icon: '🍕',
+        description: 'Pizza familiar artesanal a elección',
+      },
+      {
+        cycle: 5,
+        prize: 'Tabla + Cerveza',
+        icon: '🧀🥩🍺',
+        description: 'Gran tabla de la casa + schops de cortesía',
+      },
+    ],
+  },
+
+  storage: {
+    accessToken: 'loggia_access',
+    refreshToken: 'loggia_refresh',
+    isStaff: 'loggia_is_staff',
+    user: 'loggia_user',
+  },
+
   navigation: [
     { label: 'Bar', href: '#bar' },
     { label: 'Galería', href: '#galeria' },
+    { label: 'Club Recompensas', href: '#club-loggia' },
     { label: 'Ubicación', href: '#ubicacion' },
     { label: 'Contacto', href: '#contacto' },
   ],
@@ -158,6 +253,7 @@ export const siteConfig: SiteConfig = {
     { label: 'Inicio', href: '#inicio' },
     { label: 'Bar', href: '#bar' },
     { label: 'Galería', href: '#galeria' },
+    { label: 'Club Recompensas', href: '#club-loggia' },
     { label: 'Ubicación', href: '#ubicacion' },
     { label: 'Contacto', href: '#contacto' },
   ],
