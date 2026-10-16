@@ -8,13 +8,17 @@ import { siteConfig } from '../config/site';
 interface Props {
   title?: string;
   description?: string;
+  light?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, light = false } = Astro.props;
 const pageTitle = title
   ? `${title} | ${siteConfig.name}`
   : `${siteConfig.name} · ${siteConfig.tagline}`;
 const pageDescription = description ?? siteConfig.description;
+const bodyClass = light
+  ? 'bg-loggia-cream text-loggia-ink'
+  : 'bg-loggia-bg text-loggia-text';
 ---
 
 <!doctype html>
@@ -27,7 +31,7 @@ const pageDescription = description ?? siteConfig.description;
     <meta name="theme-color" content="#1a1a1a" />
   </head>
   <body
-    class="bg-loggia-bg text-loggia-text antialiased selection:bg-loggia-accent selection:text-loggia-bg"
+    class={`${bodyClass} antialiased selection:bg-loggia-accent selection:text-loggia-bg`}
   >
     <Header />
     <main>

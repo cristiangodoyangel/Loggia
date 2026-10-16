@@ -1,87 +1,374 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import RewardGlass from '../components/RewardGlass.astro';
-import { siteConfig } from '../config/site';
+import Layout from "../layouts/Layout.astro";
+import RewardGlass from "../components/RewardGlass.astro";
+import { siteConfig } from "../config/site";
 
 const { dashboard } = siteConfig.texts;
+const maxPoints = siteConfig.rewards.maxPoints;
 ---
 
 <Layout title={dashboard.title}>
+  <script is:inline define:vars={{ storageKey: siteConfig.storage.accessToken }}
+  >
+    if (!localStorage.getItem(storageKey)) {
+      window.location.replace("/?auth=required#acceso");
+    }
+  </script>
   <section class="relative isolate overflow-hidden bg-loggia-bg">
+    <!-- Ambient Golden Glow behind content -->
     <div
-      class="absolute -top-32 left-1/2 -z-10 h-[30rem] w-[30rem] -translate-x-1/2 rounded-full bg-loggia-accent/10 blur-3xl"
+      class="pointer-events-none absolute -top-32 left-1/2 -z-10 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-loggia-accent/15 via-loggia-accent/5 to-transparent blur-3xl"
       aria-hidden="true"
-    ></div>
+    >
+    </div>
 
-    <div class="mx-auto max-w-2xl px-4 py-16 text-center sm:px-6 sm:py-24">
-      <h1 class="text-3xl font-extrabold tracking-tight text-loggia-text sm:text-4xl">
+    <div
+      class="mx-auto max-w-2xl px-4 pt-10 pb-20 text-center sm:px-6 sm:pt-14 sm:pb-24"
+    >
+      <!-- Tag / Header Pill -->
+
+      <h1
+        class="mt-4 text-3xl font-black tracking-tight text-loggia-text sm:text-4xl"
+      >
         {dashboard.title}
       </h1>
-      <p class="mx-auto mt-3 max-w-md text-loggia-muted">{dashboard.subtitle}</p>
+      <p class="mx-auto mt-2 max-w-md text-sm text-loggia-muted sm:text-base">
+        {dashboard.subtitle}
+      </p>
 
-      <div class="mt-12">
-        <RewardGlass points={0} maxPoints={siteConfig.rewards.maxPoints} />
+      <!-- Current Cycle Badge & Prize Info -->
+      <div class="mt-4 flex flex-col items-center gap-1.5">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-5 py-2 text-sm font-black text-loggia-accent shadow-[0_0_15px_rgba(212,175,55,0.2)]"
+        >
+          <span
+            >NIVEL <span id="current-cycle-num">1</span> DE 5: <span
+              id="current-cycle-prize"
+              class="uppercase">Una cerveza</span
+            ></span
+          >
+        </div>
+        <p id="current-cycle-desc" class="text-xs text-loggia-muted">
+          1 schop artesanal de la casa al completar este vaso
+        </p>
       </div>
 
-      <p class="mt-8 text-3xl font-extrabold text-loggia-text">
-        <span id="points-text">0</span>
-        <span class="text-loggia-muted"> / {siteConfig.rewards.maxPoints}</span>
-      </p>
-      <p class="mt-1 text-sm uppercase tracking-widest text-loggia-muted">
-        {siteConfig.rewards.cycleLabel}
-      </p>
+      <!-- The Craft Beer Glass (Schop) -->
+      <div class="mt-6">
+        <RewardGlass points={0} maxPoints={maxPoints} />
+      </div>
 
-      <p id="status-msg" role="status" aria-live="polite" class="mt-6 min-h-6 text-sm"></p>
+      <!-- Visits Counter & Milestone Tracker -->
+      <div class="mt-4 flex flex-col items-center">
+        <div
+          class="inline-flex items-baseline gap-1.5 rounded-2xl border border-loggia-text/10 bg-loggia-surface/80 px-6 py-2.5 backdrop-blur-sm shadow-inner"
+        >
+          <span
+            id="points-text"
+            class="text-3xl font-black text-loggia-accent sm:text-4xl">0</span
+          >
+          <span class="text-xl font-bold text-loggia-muted sm:text-2xl"
+            >/ {maxPoints}</span
+          >
+          <span
+            class="ml-1 text-xs font-semibold uppercase tracking-widest text-loggia-muted"
+          >
+            {siteConfig.rewards.cycleLabel}
+          </span>
+        </div>
 
-      <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <!-- 5-Step Milestone Chips -->
+        <div
+          class="mt-6 flex items-center justify-center gap-2 sm:gap-3"
+          id="milestone-steps"
+          role="list"
+          aria-label="Progreso de visitas"
+        >
+          {
+            Array.from({ length: maxPoints }).map((_, i) => {
+              const stepNum = i + 1;
+              const isLast = stepNum === maxPoints;
+              return (
+                <div
+                  class="milestone-step flex flex-col items-center gap-1.5"
+                  data-step={stepNum}
+                >
+                  <div
+                    class={`step-circle flex h-9 w-9 items-center justify-center rounded-full border text-xs font-black transition-all duration-500 sm:h-10 sm:w-10 sm:text-sm ${
+                      isLast
+                        ? "border-loggia-accent/40 bg-loggia-accent/10 text-loggia-accent"
+                        : "border-loggia-text/15 bg-loggia-text/5 text-loggia-muted"
+                    }`}
+                  >
+                    {isLast ? "" : stepNum}
+                  </div>
+                  <span class="text-[10px] font-semibold text-loggia-muted/80">
+                    {isLast ? "Premio" : `V${stepNum}`}
+                  </span>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+
+      <!-- Status Message Banner -->
+      <div class="mt-6 min-h-[32px] flex items-center justify-center">
+        <p
+          id="status-msg"
+          role="status"
+          aria-live="polite"
+          class="rounded-full bg-loggia-text/5 px-4 py-1.5 text-xs font-medium text-loggia-accent/90 border border-loggia-text/10 empty:hidden transition-all duration-300"
+        >
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div
+        class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row"
+      >
         <button
           id="claim-btn"
           type="button"
-          class="inline-flex w-full items-center justify-center rounded-full bg-loggia-accent px-7 py-3.5 text-base font-semibold text-loggia-bg transition-colors hover:bg-loggia-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-8 py-3.5 text-base font-bold text-loggia-bg shadow-lg shadow-loggia-accent/20 transition-all hover:brightness-110 hover:shadow-loggia-accent/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
         >
-          {dashboard.claimButton}
+          <span></span>
+          <span>{dashboard.claimButton}</span>
         </button>
         <button
           id="logout-btn"
           type="button"
-          class="inline-flex w-full items-center justify-center rounded-full border border-loggia-text/20 px-7 py-3.5 text-base font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent sm:w-auto"
+          class="inline-flex w-full items-center justify-center rounded-full border border-loggia-text/15 bg-loggia-text/5 px-7 py-3.5 text-base font-semibold text-loggia-text backdrop-blur-sm transition-colors hover:border-loggia-accent/50 hover:text-loggia-accent hover:bg-loggia-text/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent sm:w-auto"
         >
           {dashboard.logout}
         </button>
+      </div>
+
+      <!-- 5-Cycles Progressive Rewards Roadmap -->
+      <div
+        class="mt-10 rounded-2xl border border-loggia-text/10 bg-loggia-surface/80 p-5 backdrop-blur-md shadow-xl text-left"
+      >
+        <div
+          class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-loggia-text/10 pb-3 mb-4"
+        >
+          <div>
+            <h3
+              class="text-xs font-black uppercase tracking-wider text-loggia-accent flex items-center gap-1.5"
+            >
+              <span></span>
+              <span>Ruta de 5 Ciclos Progresivos</span>
+            </h3>
+            <p class="text-[11px] text-loggia-muted mt-0.5">
+              Cada ciclo de 5 visitas desbloquea un premio cada vez mayor.
+            </p>
+          </div>
+          <div
+            class="inline-flex items-center gap-1.5 rounded-full border border-loggia-text/10 bg-loggia-bg/60 px-3 py-1 text-xs font-semibold text-loggia-text"
+          >
+            <span>Visitas históricas:</span>
+            <span id="total-visits-count" class="font-black text-loggia-accent"
+              >0</span
+            >
+          </div>
+        </div>
+
+        <div
+          class="grid grid-cols-1 gap-2.5 sm:grid-cols-5"
+          id="cycles-roadmap-container"
+        >
+          <!-- Populated dynamically by script -->
+        </div>
       </div>
     </div>
   </section>
 </Layout>
 
 <script>
-  import { siteConfig } from '../config/site';
+  import { siteConfig } from "../config/site";
 
-  const access = localStorage.getItem(siteConfig.storage.accessToken);
-
-  if (!access) {
-    location.replace('/');
-  }
-
-  const pointsText = document.getElementById('points-text') as HTMLSpanElement;
-  const statusMsg = document.getElementById('status-msg') as HTMLParagraphElement;
-  const claimBtn = document.getElementById('claim-btn') as HTMLButtonElement;
-  const logoutBtn = document.getElementById('logout-btn') as HTMLButtonElement;
-
-  const dispatchPoints = (points: number) => {
-    window.dispatchEvent(new CustomEvent('reward:update', { detail: { points } }));
+  type CycleItem = {
+    cycle: number;
+    prize: string;
+    icon: string;
+    description: string;
+    status: "completed" | "unlocked" | "in_progress" | "locked";
+    is_current: boolean;
+    is_completed: boolean;
   };
 
-  const render = (status: { points?: number; max_points?: number; unlocked?: boolean }) => {
+  type RewardStatusData = {
+    cycle?: number;
+    total_cycles?: number;
+    points?: number;
+    max_points?: number;
+    total_visits?: number;
+    unlocked?: boolean;
+    current_prize?: string;
+    current_icon?: string;
+    current_description?: string;
+    all_cycles?: CycleItem[];
+    is_staff?: boolean;
+  };
+
+  const access = localStorage.getItem(siteConfig.storage.accessToken);
+  if (!access) {
+    location.replace("/?auth=required#acceso");
+  }
+
+  const pointsText = document.getElementById("points-text") as HTMLSpanElement;
+  const statusMsg = document.getElementById(
+    "status-msg",
+  ) as HTMLParagraphElement;
+  const claimBtn = document.getElementById("claim-btn") as HTMLButtonElement;
+  const logoutBtn = document.getElementById("logout-btn") as HTMLButtonElement;
+  const stepCircles = document.querySelectorAll<HTMLElement>(".milestone-step");
+
+  const cycleNumEl = document.getElementById(
+    "current-cycle-num",
+  ) as HTMLSpanElement;
+  const cyclePrizeEl = document.getElementById(
+    "current-cycle-prize",
+  ) as HTMLSpanElement;
+  const cycleIconEl = document.getElementById(
+    "cycle-badge-icon",
+  ) as HTMLSpanElement;
+  const cycleDescEl = document.getElementById(
+    "current-cycle-desc",
+  ) as HTMLParagraphElement;
+  const totalVisitsCount = document.getElementById(
+    "total-visits-count",
+  ) as HTMLSpanElement;
+  const roadmapContainer = document.getElementById(
+    "cycles-roadmap-container",
+  ) as HTMLDivElement;
+
+  const dispatchPoints = (points: number) => {
+    window.dispatchEvent(
+      new CustomEvent("reward:update", { detail: { points } }),
+    );
+  };
+
+  const updateMilestoneSteps = (
+    points: number,
+    max: number,
+    prizeIcon: string,
+  ) => {
+    stepCircles.forEach((step) => {
+      const stepNum = Number(step.dataset.step ?? 0);
+      const circle = step.querySelector(".step-circle") as HTMLElement | null;
+      if (!circle) return;
+
+      const isCompleted = points >= stepNum;
+      const isCurrent = points === stepNum;
+      const isPrize = stepNum === max;
+
+      if (isCompleted) {
+        circle.className = `step-circle flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border text-xs sm:text-sm font-black transition-all duration-500 bg-loggia-accent text-loggia-bg border-loggia-accent shadow-[0_0_12px_rgba(212,175,55,0.5)] ${
+          isCurrent
+            ? "ring-2 ring-loggia-accent/60 ring-offset-2 ring-offset-loggia-bg"
+            : ""
+        }`;
+        if (!isPrize) {
+          circle.textContent = "✓";
+        } else {
+          circle.textContent = prizeIcon || "🍺";
+        }
+      } else {
+        circle.className = `step-circle flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border text-xs sm:text-sm font-black transition-all duration-500 ${
+          isPrize
+            ? "border-loggia-accent/30 bg-loggia-accent/5 text-loggia-accent/70"
+            : "border-loggia-text/10 bg-loggia-text/5 text-loggia-muted/60"
+        }`;
+        if (!isPrize) {
+          circle.textContent = String(stepNum);
+        } else {
+          circle.textContent = prizeIcon || "🍺";
+        }
+      }
+    });
+  };
+
+  const renderRoadmap = (allCycles: CycleItem[], currentPoints: number) => {
+    if (!roadmapContainer) return;
+    roadmapContainer.innerHTML = allCycles
+      .map((c) => {
+        let cardBg =
+          "border-loggia-text/10 bg-loggia-bg/40 text-loggia-muted/60 opacity-60";
+        let statusBadge = `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-text/10 bg-loggia-text/5 px-2 py-0.5 text-[10px] font-medium text-loggia-muted">🔒 Bloqueado</span>`;
+
+        if (c.status === "completed") {
+          cardBg = "border-emerald-500/30 bg-emerald-500/5 text-emerald-300";
+          statusBadge = `<span class="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-400">✓ Canjeado</span>`;
+        } else if (c.status === "unlocked") {
+          cardBg =
+            "border-loggia-accent bg-loggia-accent/15 text-loggia-accent shadow-[0_0_15px_rgba(212,175,55,0.25)] ring-1 ring-loggia-accent animate-pulse";
+          statusBadge = `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-accent bg-loggia-accent text-loggia-bg px-2 py-0.5 text-[10px] font-black">🎉 ¡LISTO!</span>`;
+        } else if (c.status === "in_progress") {
+          cardBg =
+            "border-loggia-accent/60 bg-loggia-accent/10 text-loggia-text ring-1 ring-loggia-accent/40";
+          statusBadge = `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-accent/40 bg-loggia-accent/20 px-2 py-0.5 text-[10px] font-bold text-loggia-accent">⏳ ${currentPoints}/5 visitas</span>`;
+        }
+
+        return `
+          <div class="flex flex-col justify-between rounded-xl border p-3 text-center transition-all ${cardBg}">
+            <div>
+              <div class="flex items-center justify-between gap-1 text-[10px] font-bold uppercase tracking-wider text-loggia-muted">
+                <span>Ciclo ${c.cycle}</span>
+                <span class="text-sm">${c.icon}</span>
+              </div>
+              <h4 class="mt-2 text-xs font-black text-loggia-text leading-snug">
+                ${c.prize}
+              </h4>
+            </div>
+            <div class="mt-3">
+              ${statusBadge}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  };
+
+  const render = (status: RewardStatusData) => {
     const points = status.points ?? 0;
+    const max = status.max_points ?? siteConfig.rewards.maxPoints;
+    const cycle = status.cycle ?? 1;
+    const prize = status.current_prize ?? "Una cerveza";
+    const icon = status.current_icon ?? "";
+    const desc = status.current_description ?? "1 schop artesanal de la casa";
+    const totalVisits = status.total_visits ?? 0;
+
     dispatchPoints(points);
-    pointsText.textContent = String(points);
+    if (pointsText) pointsText.textContent = String(points);
+    updateMilestoneSteps(points, max, icon);
+
+    if (cycleNumEl) cycleNumEl.textContent = String(cycle);
+    if (cyclePrizeEl) cyclePrizeEl.textContent = prize;
+    if (cycleIconEl) cycleIconEl.textContent = icon;
+    if (cycleDescEl) cycleDescEl.textContent = `${desc} al completar este vaso`;
+    if (totalVisitsCount)
+      totalVisitsCount.textContent = `${totalVisits} ${totalVisits === 1 ? "visita" : "visitas"}`;
+
+    if (status.all_cycles) {
+      renderRoadmap(status.all_cycles, points);
+    }
+
     if (status.unlocked) {
-      statusMsg.textContent = siteConfig.texts.dashboard.unlockedTitle;
-      claimBtn.disabled = true;
-      claimBtn.textContent = siteConfig.texts.dashboard.unlockedTitle;
+      if (statusMsg) {
+        statusMsg.innerHTML = `<span class="inline-flex items-center gap-1.5 text-amber-300 font-bold">
+          <span>🎉</span>
+          <span>¡Ciclo ${cycle} completado! Desbloqueaste: <strong>${prize} ${icon}</strong>. Muéstrale esta pantalla a tu mesero en Loggia para disfrutarlo.</span>
+        </span>`;
+      }
+      if (claimBtn) {
+        claimBtn.disabled = true;
+        claimBtn.innerHTML = `<span></span><span>${prize} Desbloqueado</span>`;
+      }
     } else {
-      claimBtn.disabled = false;
-      claimBtn.textContent = siteConfig.texts.dashboard.claimButton;
+      if (claimBtn) {
+        claimBtn.disabled = false;
+        claimBtn.innerHTML = `<span></span><span>${siteConfig.texts.dashboard.claimButton}</span>`;
+      }
     }
   };
 
@@ -89,7 +376,7 @@ const { dashboard } = siteConfig.texts;
     const response = await fetch(url, {
       ...options,
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
         Authorization: `Bearer ${access}`,
         ...(options?.headers ?? {}),
       },
@@ -101,39 +388,58 @@ const { dashboard } = siteConfig.texts;
   const clearSession = () => {
     localStorage.removeItem(siteConfig.storage.accessToken);
     localStorage.removeItem(siteConfig.storage.refreshToken);
-    location.replace('/');
+    localStorage.removeItem(siteConfig.storage.isStaff);
+    window.dispatchEvent(new CustomEvent("loggia:auth-change"));
+    location.replace("/");
   };
 
   const load = async () => {
     const { ok, status, data } = await request(siteConfig.api.endpoints.status);
     if (!ok) {
       if (status === 401) {
-        clearSession();
+        localStorage.removeItem(siteConfig.storage.accessToken);
+        localStorage.removeItem(siteConfig.storage.refreshToken);
+        localStorage.removeItem(siteConfig.storage.isStaff);
+        window.dispatchEvent(new CustomEvent("loggia:auth-change"));
+        location.replace("/?auth=required#acceso");
         return;
       }
-      statusMsg.textContent = siteConfig.texts.auth.genericError;
+      if (statusMsg) statusMsg.textContent = siteConfig.texts.auth.genericError;
       return;
+    }
+    if (typeof data.is_staff === "boolean") {
+      localStorage.setItem(siteConfig.storage.isStaff, String(data.is_staff));
+      window.dispatchEvent(new CustomEvent("loggia:auth-change"));
     }
     render(data);
   };
 
-  claimBtn.addEventListener('click', async () => {
-    claimBtn.disabled = true;
-    claimBtn.textContent = 'Registrando…';
-    const { ok, data } = await request(siteConfig.api.endpoints.claim, { method: 'POST' });
-    if (ok) {
-      render(data);
-      if (!data.unlocked) {
-        statusMsg.textContent = siteConfig.texts.dashboard.claimSuccess;
-      }
-    } else {
-      statusMsg.textContent = data.detail ?? siteConfig.texts.dashboard.claimError;
-      claimBtn.disabled = false;
-      claimBtn.textContent = siteConfig.texts.dashboard.claimButton;
+  if (access) {
+    if (claimBtn) {
+      claimBtn.onclick = async () => {
+        claimBtn.disabled = true;
+        claimBtn.innerHTML = `<span>⏳</span><span>Registrando…</span>`;
+        const { ok, data } = await request(siteConfig.api.endpoints.claim, {
+          method: "POST",
+        });
+        if (ok) {
+          render(data);
+          if (!data.unlocked && statusMsg) {
+            statusMsg.textContent = siteConfig.texts.dashboard.claimSuccess;
+          }
+        } else {
+          if (statusMsg)
+            statusMsg.textContent =
+              data.detail ?? siteConfig.texts.dashboard.claimError;
+          claimBtn.disabled = false;
+          claimBtn.innerHTML = `<span></span><span>${siteConfig.texts.dashboard.claimButton}</span>`;
+        }
+      };
     }
-  });
 
-  logoutBtn.addEventListener('click', clearSession);
-
-  load();
+    if (logoutBtn) {
+      logoutBtn.onclick = clearSession;
+    }
+    load();
+  }
 </script>

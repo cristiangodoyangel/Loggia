@@ -4,6 +4,14 @@ import { siteConfig } from '../config/site';
 import { rewardSteps } from '../data/rewards';
 
 const { auth } = siteConfig.texts;
+
+const maxBirthDate = new Date(
+  new Date().getFullYear() - 18,
+  new Date().getMonth(),
+  new Date().getDate(),
+)
+  .toISOString()
+  .slice(0, 10);
 ---
 
 <Layout>
@@ -37,6 +45,7 @@ const { auth } = siteConfig.texts;
           Empezar ahora
         </a>
         <a
+          id="hero-progress-link"
           href="/dashboard"
           class="inline-flex items-center justify-center rounded-full border border-loggia-text/20 px-7 py-3.5 text-base font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
         >
@@ -46,7 +55,7 @@ const { auth } = siteConfig.texts;
     </div>
   </section>
 
-  <section class="border-t border-white/5 bg-loggia-surface">
+  <section class="border-t border-loggia-text/5 bg-loggia-surface">
     <div class="mx-auto max-w-5xl px-4 py-20 sm:px-6">
       <div class="mx-auto max-w-2xl text-center">
         <h2 class="text-3xl font-extrabold tracking-tight text-loggia-text sm:text-4xl">
@@ -57,7 +66,7 @@ const { auth } = siteConfig.texts;
       <div class="mt-12 grid gap-6 sm:grid-cols-3">
         {
           rewardSteps.map((step, index) => (
-            <div class="rounded-2xl border border-white/5 bg-loggia-bg p-6">
+            <div class="rounded-2xl border border-loggia-text/5 bg-loggia-bg p-6">
               <span class="flex h-10 w-10 items-center justify-center rounded-full bg-loggia-accent/10 text-sm font-bold text-loggia-accent">
                 {index + 1}
               </span>
@@ -70,9 +79,18 @@ const { auth } = siteConfig.texts;
     </div>
   </section>
 
-  <section id="acceso" class="border-t border-white/5 bg-loggia-bg">
+  <section id="acceso" class="border-t border-loggia-text/5 bg-loggia-bg">
     <div class="mx-auto max-w-md px-4 py-20 sm:px-6">
-      <div class="rounded-2xl border border-white/10 bg-loggia-surface p-6 sm:p-8">
+      <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface p-6 sm:p-8">
+        <!-- Auth Required Notice Banner -->
+        <div
+          id="auth-notice"
+          class="mb-5 hidden items-center justify-center gap-2 rounded-xl border border-loggia-accent/30 bg-loggia-accent/10 p-3.5 text-center text-xs font-semibold text-loggia-accent"
+        >
+          <span>🔒</span>
+          <span>Debes iniciar sesión con tu cuenta para ver tu progreso.</span>
+        </div>
+
         <div class="flex rounded-full bg-loggia-bg p-1">
           <button
             id="tab-login"
@@ -124,14 +142,14 @@ const { auth } = siteConfig.texts;
           <div id="register-fields" class="hidden space-y-4">
             <div>
               <label for="first_name" class="mb-2 block text-sm font-medium text-loggia-text">
-                {auth.firstNameLabel}
+                {auth.fullNameLabel}
               </label>
               <input
                 id="first_name"
                 name="first_name"
                 type="text"
-                autocomplete="given-name"
-                placeholder="Tu nombre"
+                autocomplete="name"
+                placeholder="Tu nombre completo"
                 class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
               />
             </div>
@@ -148,6 +166,41 @@ const { auth } = siteConfig.texts;
                 class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
               />
             </div>
+            <div>
+              <label for="birth_date" class="mb-2 block text-sm font-medium text-loggia-text">
+                {auth.birthDateLabel}
+              </label>
+              <input
+                id="birth_date"
+                name="birth_date"
+                type="date"
+                max={maxBirthDate}
+                autocomplete="bday"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <div>
+              <label for="password2" class="mb-2 block text-sm font-medium text-loggia-text">
+                {auth.confirmPasswordLabel}
+              </label>
+              <input
+                id="password2"
+                name="password2"
+                type="password"
+                autocomplete="new-password"
+                placeholder="••••••••"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <label class="flex items-start gap-3">
+              <input
+                id="accepted_terms"
+                name="accepted_terms"
+                type="checkbox"
+                class="mt-0.5 h-5 w-5 shrink-0 rounded border-loggia-text/20 bg-loggia-bg text-loggia-accent focus:ring-loggia-accent"
+              />
+              <span class="text-sm text-loggia-muted">{auth.consentLabel}</span>
+            </label>
           </div>
 
           <button
@@ -158,7 +211,7 @@ const { auth } = siteConfig.texts;
             {auth.loginButton}
           </button>
 
-          <p id="auth-error" role="alert" class="text-center text-sm text-red-400"></p>
+          <p id="auth-error" role="alert" class="text-center text-sm text-loggia-accent"></p>
         </form>
       </div>
     </div>
@@ -172,6 +225,7 @@ const { auth } = siteConfig.texts;
   const tabLogin = document.getElementById('tab-login') as HTMLButtonElement;
   const tabRegister = document.getElementById('tab-register') as HTMLButtonElement;
   const registerFields = document.getElementById('register-fields') as HTMLDivElement;
+  const registerInputs = registerFields.querySelectorAll<HTMLInputElement>('input');
   const submit = document.getElementById('auth-submit') as HTMLButtonElement;
   const errorEl = document.getElementById('auth-error') as HTMLParagraphElement;
 
@@ -184,6 +238,9 @@ const { auth } = siteConfig.texts;
     mode = next;
     const isRegister = next === 'register';
     registerFields.classList.toggle('hidden', !isRegister);
+    registerInputs.forEach((input) => {
+      input.required = isRegister;
+    });
     submit.textContent = buttonLabel();
     tabLogin.className = `flex-1 rounded-full py-2 text-sm font-semibold ${isRegister ? 'text-loggia-muted' : 'bg-loggia-accent text-loggia-bg'}`;
     tabRegister.className = `flex-1 rounded-full py-2 text-sm font-semibold ${isRegister ? 'bg-loggia-accent text-loggia-bg' : 'text-loggia-muted'}`;
@@ -198,13 +255,22 @@ const { auth } = siteConfig.texts;
     errorEl.textContent = '';
 
     const data = new FormData(form);
-    const payload: Record<string, string> = {
+    const payload: Record<string, string | boolean> = {
       email: String(data.get('email') ?? ''),
       password: String(data.get('password') ?? ''),
     };
     if (mode === 'register') {
+      const password = String(data.get('password') ?? '');
+      const password2 = String(data.get('password2') ?? '');
+      if (password !== password2) {
+        errorEl.textContent = 'Las contraseñas no coinciden.';
+        return;
+      }
       payload.first_name = String(data.get('first_name') ?? '');
       payload.phone_number = String(data.get('phone_number') ?? '');
+      payload.birth_date = String(data.get('birth_date') ?? '');
+      payload.password2 = password2;
+      payload.accepted_terms = data.get('accepted_terms') === 'on';
     }
 
     const url =
@@ -222,14 +288,15 @@ const { auth } = siteConfig.texts;
       if (!response.ok) {
         const message =
           body.detail ??
-          (body.email ||
-            body.password ||
-            body.non_field_errors ||
-            siteConfig.texts.auth.genericError);
+          Object.values(body ?? {}).flat()[0] ??
+          siteConfig.texts.auth.genericError;
         throw new Error(Array.isArray(message) ? message[0] : message);
       }
       localStorage.setItem(siteConfig.storage.accessToken, body.access);
       localStorage.setItem(siteConfig.storage.refreshToken, body.refresh);
+      const isStaff = Boolean(body.user?.is_staff || body.user?.is_superuser);
+      localStorage.setItem(siteConfig.storage.isStaff, String(isStaff));
+      window.dispatchEvent(new CustomEvent('loggia:auth-change'));
       location.replace('/dashboard');
     } catch (err) {
       errorEl.textContent =
@@ -238,4 +305,56 @@ const { auth } = siteConfig.texts;
       submit.textContent = buttonLabel();
     }
   });
+
+  const heroProgressLink = document.getElementById('hero-progress-link') as HTMLAnchorElement | null;
+  const authNotice = document.getElementById('auth-notice') as HTMLDivElement | null;
+
+  const updateHeroProgress = () => {
+    const isLoggedIn = Boolean(localStorage.getItem(siteConfig.storage.accessToken));
+    if (heroProgressLink) {
+      heroProgressLink.href = isLoggedIn ? '/dashboard' : '#acceso';
+    }
+  };
+
+  const showAuthNoticeIfNeeded = () => {
+    const params = new URLSearchParams(window.location.search);
+    const hash = window.location.hash;
+    if (params.get('auth') === 'required' || hash === '#acceso') {
+      if (authNotice) {
+        authNotice.classList.remove('hidden');
+        authNotice.classList.add('flex');
+      }
+    }
+  };
+
+  if (heroProgressLink) {
+    heroProgressLink.addEventListener('click', (e) => {
+      const isLoggedIn = Boolean(localStorage.getItem(siteConfig.storage.accessToken));
+      if (!isLoggedIn) {
+        e.preventDefault();
+        const acceso = document.getElementById('acceso');
+        if (acceso) {
+          acceso.scrollIntoView({ behavior: 'smooth' });
+          if (authNotice) {
+            authNotice.classList.remove('hidden');
+            authNotice.classList.add('flex');
+          }
+          const emailInput = document.getElementById('email') as HTMLInputElement | null;
+          if (emailInput) emailInput.focus();
+        }
+      }
+    });
+  }
+
+  window.addEventListener('loggia:auth-requested', () => {
+    if (authNotice) {
+      authNotice.classList.remove('hidden');
+      authNotice.classList.add('flex');
+    }
+  });
+
+  updateHeroProgress();
+  showAuthNoticeIfNeeded();
+  window.addEventListener('hashchange', showAuthNoticeIfNeeded);
+  window.addEventListener('loggia:auth-change', updateHeroProgress);
 </script>

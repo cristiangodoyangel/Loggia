@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '../config/site';
+import { siteConfig } from "../config/site";
 
 const { navigation } = siteConfig;
 ---
@@ -8,7 +8,9 @@ const { navigation } = siteConfig;
   id="site-header"
   class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-loggia-bg/85 backdrop-blur-md"
 >
-  <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+  <div
+    class="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
+  >
     <a
       href="#inicio"
       class="flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-loggia-accent"
@@ -23,7 +25,10 @@ const { navigation } = siteConfig;
       />
     </a>
 
-    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegación principal">
+    <nav
+      class="hidden items-center gap-8 lg:flex"
+      aria-label="Navegación principal"
+    >
       {
         navigation.map((item) => (
           <a
@@ -106,36 +111,40 @@ const { navigation } = siteConfig;
 </header>
 
 <script>
-  const header = document.getElementById('site-header');
-  const toggle = document.getElementById('menu-toggle');
-  const panel = document.getElementById('mobile-menu-panel');
-  const iconOpen = document.getElementById('icon-open');
-  const iconClose = document.getElementById('icon-close');
+  const header = document.getElementById("site-header");
+  const toggle = document.getElementById("menu-toggle");
+  const panel = document.getElementById("mobile-menu-panel");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
 
   const setOpen = (open: boolean) => {
-    toggle?.setAttribute('aria-expanded', String(open));
-    toggle?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    panel?.classList.toggle('hidden', !open);
-    iconOpen?.classList.toggle('hidden', open);
-    iconClose?.classList.toggle('hidden', !open);
-    document.body.classList.toggle('overflow-hidden', open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    panel?.classList.toggle("hidden", !open);
+    iconOpen?.classList.toggle("hidden", open);
+    iconClose?.classList.toggle("hidden", !open);
+    document.body.classList.toggle("overflow-hidden", open);
   };
 
-  toggle?.addEventListener('click', () => {
-    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  toggle?.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
   });
 
-  panel?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setOpen(false));
+  panel?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setOpen(false));
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setOpen(false);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
   });
 
-  document.addEventListener('click', (event) => {
+  document.addEventListener("click", (event) => {
     const target = event.target as Node;
-    if (header && !header.contains(target) && toggle?.getAttribute('aria-expanded') === 'true') {
+    if (
+      header &&
+      !header.contains(target) &&
+      toggle?.getAttribute("aria-expanded") === "true"
+    ) {
       setOpen(false);
     }
   });

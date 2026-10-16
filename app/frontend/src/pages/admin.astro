@@ -1,0 +1,844 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { siteConfig } from "../config/site";
+
+const { admin, auth } = siteConfig.texts;
+---
+
+<Layout title={admin.title}>
+  <section
+    class="relative isolate overflow-hidden bg-loggia-bg min-h-[calc(100vh-6rem)]"
+  >
+    <!-- Ambient Golden Backlight -->
+    <div
+      class="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-loggia-accent/12 via-loggia-accent/5 to-transparent blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+      <!-- ==================== ADMIN LOGIN VIEW ==================== -->
+      <div id="admin-login-view" class="mx-auto max-w-md py-10">
+        <div
+          class="rounded-2xl border border-loggia-text/10 bg-loggia-surface p-6 sm:p-8"
+        >
+          <div class="text-center">
+            <div
+              class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-loggia-accent/30 bg-loggia-accent/10 text-2xl"
+            >
+            </div>
+            <h1
+              class="mt-4 text-2xl font-black tracking-tight text-loggia-text sm:text-3xl"
+            >
+              {admin.loginTitle}
+            </h1>
+            <p class="mt-2 text-sm text-loggia-muted">{admin.loginSubtitle}</p>
+          </div>
+
+          <form id="admin-login-form" class="mt-6 space-y-4">
+            <div>
+              <label
+                for="admin-email"
+                class="mb-2 block text-sm font-medium text-loggia-text"
+              >
+                {auth.emailLabel}
+              </label>
+              <input
+                id="admin-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="correo@ejemplo.cl"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <div>
+              <label
+                for="admin-password"
+                class="mb-2 block text-sm font-medium text-loggia-text"
+              >
+                {auth.passwordLabel}
+              </label>
+              <input
+                id="admin-password"
+                name="password"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-3 text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <button
+              id="admin-login-submit"
+              type="submit"
+              class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-7 py-3.5 text-base font-bold text-loggia-bg shadow-lg shadow-loggia-accent/20 transition-all hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {auth.loginButton}
+            </button>
+            <p
+              id="admin-login-error"
+              role="alert"
+              class="text-center text-sm text-loggia-accent"
+            >
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- ==================== ACCESS DENIED VIEW (Shown only to non-admins) ==================== -->
+      <div
+        id="admin-denied-view"
+        class="hidden mx-auto max-w-lg text-center py-16"
+      >
+        <div
+          class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-loggia-accent/30 bg-loggia-accent/10 shadow-[0_0_25px_rgba(212,175,55,0.25)]"
+        >
+          <span class="text-3xl"></span>
+        </div>
+        <h1 class="mt-6 text-2xl font-black text-loggia-text sm:text-3xl">
+          Acceso Restringido
+        </h1>
+        <p class="mt-3 text-sm leading-relaxed text-loggia-muted">
+          Esta sección es exclusiva para el personal administrativo y encargados
+          del local Loggia. Tu cuenta actual no cuenta con permisos de
+          administrador.
+        </p>
+        <div
+          class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        >
+          <a
+            href="/dashboard"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-6 py-3 text-sm font-bold text-loggia-bg shadow-lg shadow-loggia-accent/20 transition-all hover:brightness-110 sm:w-auto"
+          >
+            <span></span>
+            <span>Volver a Mi Progreso</span>
+          </a>
+          <button
+            id="denied-logout-btn"
+            type="button"
+            class="inline-flex w-full items-center justify-center rounded-full border border-loggia-text/15 bg-loggia-text/5 px-6 py-3 text-sm font-semibold text-loggia-text transition-colors hover:border-loggia-text/30 hover:bg-loggia-text/10 sm:w-auto"
+          >
+            Cerrar sesión
+          </button>
+        </div>
+      </div>
+
+      <!-- ==================== MAIN ADMIN DASHBOARD (Shown only to verified admins) ==================== -->
+      <div id="admin-main-view" class="hidden space-y-8">
+        <!-- Header Row: Title & Actions -->
+        <div
+          class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-b border-loggia-text/10 pb-6"
+        >
+          <div>
+            <h1
+              class="mt-3 text-3xl font-black tracking-tight text-loggia-text sm:text-4xl"
+            >
+              Gestión de Clientes
+            </h1>
+            <p class="mt-1 text-sm text-loggia-muted">
+              Monitorea clientes registrados, acredita visitas diarias y valida
+              canjes de cerveza.
+            </p>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-3 self-start sm:self-auto">
+            <button
+              id="admin-logout"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-text transition-colors hover:border-loggia-accent/50 hover:bg-loggia-accent/10 hover:text-loggia-accent"
+            >
+              <span></span>
+              <span>{admin.logout}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <!-- Total Clients -->
+          <div
+            class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-loggia-muted"
+                >Total Clientes</span
+              >
+            </div>
+            <p
+              id="kpi-total-clients"
+              class="mt-3 text-3xl font-black text-loggia-text"
+            >
+              0
+            </p>
+            <span class="text-[11px] text-loggia-muted"
+              >Registrados en Club Loggia</span
+            >
+          </div>
+
+          <!-- Visited Today -->
+          <div
+            class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-loggia-muted"
+                >Visitas Hoy</span
+              >
+            </div>
+            <p
+              id="kpi-visited-today"
+              class="mt-3 text-3xl font-black text-loggia-accent"
+            >
+              0
+            </p>
+            <span class="text-[11px] text-loggia-muted"
+              >Clientes asistieron hoy</span
+            >
+          </div>
+
+          <!-- Ready for Prize -->
+          <div
+            class="rounded-2xl border border-loggia-accent/35 bg-loggia-surface/90 p-5 shadow-lg shadow-loggia-accent/5 backdrop-blur-sm"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-loggia-accent"
+                >Premios Listos</span
+              >
+            </div>
+            <p
+              id="kpi-unlocked"
+              class="mt-3 text-3xl font-black text-loggia-accent"
+            >
+              0
+            </p>
+            <span class="text-[11px] text-loggia-accent/80"
+              >Vasos completos para canjear</span
+            >
+          </div>
+
+          <!-- Total Visits Cumulative -->
+          <div
+            class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm"
+          >
+            <div class="flex items-center justify-between">
+              <span
+                class="text-xs font-semibold uppercase tracking-wider text-loggia-muted"
+                >Visitas Totales</span
+              >
+            </div>
+            <p
+              id="kpi-total-visits"
+              class="mt-3 text-3xl font-black text-loggia-text"
+            >
+              0
+            </p>
+            <span class="text-[11px] text-loggia-muted"
+              >Visitas históricas del club</span
+            >
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div
+          class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/80 p-4 shadow-md backdrop-blur-sm"
+        >
+          <div
+            class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
+          >
+            <!-- Search Box -->
+            <div class="relative flex-1 max-w-md">
+              <span
+                class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-loggia-muted/70"
+              >
+                <svg
+                  class="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+              </span>
+              <input
+                id="admin-search"
+                type="search"
+                placeholder="Buscar por nombre, email o teléfono…"
+                class="w-full rounded-xl border border-loggia-text/10 bg-loggia-bg/80 pl-10 pr-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+
+            <!-- Filter Buttons/Dropdown -->
+            <div class="flex flex-wrap items-center gap-2">
+              <select
+                id="admin-filter"
+                class="rounded-xl border border-loggia-text/10 bg-loggia-bg/80 px-4 py-2.5 text-sm font-medium text-loggia-text transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent cursor-pointer"
+              >
+                <option value="all">Todos los clientes</option>
+                <option value="unlocked">🏆 Con premio listo (5/5)</option>
+                <option value="visited">✓ Asistieron hoy</option>
+                <option value="pending">⏳ Pendientes de registrar hoy</option>
+                <option value="cycle-1">Ciclo 1: Una cerveza 🍺</option>
+                <option value="cycle-2">Ciclo 2: Dos cervezas 🍺🍺</option>
+                <option value="cycle-3">Ciclo 3: Una tabla 🧀🥩</option>
+                <option value="cycle-4">Ciclo 4: Una pizza familiar 🍕</option>
+                <option value="cycle-5">Ciclo 5: Tabla + Cerveza 🧀🥩🍺</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status / Toast Message -->
+        <div class="min-h-[28px] flex items-center">
+          <p
+            id="admin-status"
+            role="status"
+            aria-live="polite"
+            class="text-xs sm:text-sm font-semibold empty:hidden transition-all duration-300"
+          >
+          </p>
+        </div>
+
+        <!-- Clients Table Container -->
+        <div
+          class="overflow-hidden rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 shadow-xl"
+        >
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[760px] text-left text-sm">
+              <thead>
+                <tr
+                  class="border-b border-loggia-text/10 bg-loggia-text/[0.02] text-[11px] font-bold uppercase tracking-wider text-loggia-muted"
+                >
+                  <th scope="col" class="px-5 py-3.5">Cliente</th>
+                  <th scope="col" class="px-5 py-3.5">Contacto</th>
+                  <th scope="col" class="px-5 py-3.5 text-center">Nivel / Ciclo</th>
+                  <th scope="col" class="px-5 py-3.5">Progreso en Vaso</th>
+                  <th scope="col" class="px-5 py-3.5 text-center">Estado / Premio</th>
+                  <th scope="col" class="px-5 py-3.5 text-right">Acción</th>
+                </tr>
+              </thead>
+              <tbody
+                id="admin-tbody"
+                class="divide-y divide-loggia-text/5 font-normal"
+              >
+                <tr>
+                  <td
+                    colspan="6"
+                    class="px-5 py-16 text-center text-loggia-muted"
+                  >
+                    <div
+                      class="flex flex-col items-center justify-center gap-2"
+                    >
+                      <span class="text-2xl animate-spin">⏳</span>
+                      <span class="text-sm">Cargando base de clientes…</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer Pagination -->
+          <div
+            class="flex flex-col gap-3 border-t border-loggia-text/10 bg-loggia-text/[0.01] px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <p id="page-info" class="text-xs font-medium text-loggia-muted"></p>
+            <div class="flex items-center gap-2">
+              <button
+                id="page-prev"
+                type="button"
+                class="inline-flex items-center gap-1 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-4 py-2 text-xs font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <span>←</span>
+                <span>Anterior</span>
+              </button>
+              <button
+                id="page-next"
+                type="button"
+                class="inline-flex items-center gap-1 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-4 py-2 text-xs font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <span>Siguiente</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { siteConfig } from "../config/site";
+
+  const maxPoints = siteConfig.rewards.maxPoints;
+
+  type AdminUser = {
+    id: number;
+    email: string;
+    first_name: string;
+    phone_number: string;
+    birth_date: string | null;
+    created_at: string;
+    total_visits: number;
+    cycle?: number;
+    total_cycles?: number;
+    points: number;
+    max_points: number;
+    unlocked: boolean;
+    current_prize?: string;
+    current_icon?: string;
+    current_description?: string;
+    visited_today: boolean;
+  };
+
+  let access = localStorage.getItem(siteConfig.storage.accessToken);
+
+  const loginView = document.getElementById(
+    "admin-login-view",
+  ) as HTMLDivElement;
+  const deniedView = document.getElementById(
+    "admin-denied-view",
+  ) as HTMLDivElement;
+  const mainView = document.getElementById("admin-main-view") as HTMLDivElement;
+  const deniedLogoutBtn = document.getElementById(
+    "denied-logout-btn",
+  ) as HTMLButtonElement;
+  const loginForm = document.getElementById(
+    "admin-login-form",
+  ) as HTMLFormElement;
+  const loginSubmit = document.getElementById(
+    "admin-login-submit",
+  ) as HTMLButtonElement;
+  const loginError = document.getElementById(
+    "admin-login-error",
+  ) as HTMLParagraphElement;
+
+  const showView = (view: HTMLDivElement) => {
+    loginView.classList.add("hidden");
+    deniedView.classList.add("hidden");
+    mainView.classList.add("hidden");
+    view.classList.remove("hidden");
+  };
+
+  const tbody = document.getElementById(
+    "admin-tbody",
+  ) as HTMLTableSectionElement;
+  const searchInput = document.getElementById(
+    "admin-search",
+  ) as HTMLInputElement;
+  const filterSelect = document.getElementById(
+    "admin-filter",
+  ) as HTMLSelectElement;
+  const statusEl = document.getElementById(
+    "admin-status",
+  ) as HTMLParagraphElement;
+  const pageInfo = document.getElementById("page-info") as HTMLParagraphElement;
+  const prevBtn = document.getElementById("page-prev") as HTMLButtonElement;
+  const nextBtn = document.getElementById("page-next") as HTMLButtonElement;
+  const logoutBtn = document.getElementById(
+    "admin-logout",
+  ) as HTMLButtonElement;
+
+  // KPI elements
+  const kpiClients = document.getElementById(
+    "kpi-total-clients",
+  ) as HTMLParagraphElement;
+  const kpiVisited = document.getElementById(
+    "kpi-visited-today",
+  ) as HTMLParagraphElement;
+  const kpiUnlocked = document.getElementById(
+    "kpi-unlocked",
+  ) as HTMLParagraphElement;
+  const kpiVisits = document.getElementById(
+    "kpi-total-visits",
+  ) as HTMLParagraphElement;
+
+  let users: AdminUser[] = [];
+  let query = "";
+  let filter = "all";
+  let page = 0;
+  const pageSize = 8;
+
+  const escapeHtml = (value: unknown): string =>
+    String(value ?? "").replace(/[&<>"']/g, (ch) => {
+      const map: Record<string, string> = {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      };
+      return map[ch];
+    });
+
+  let statusTimer: number | undefined;
+  const setStatus = (message: string, isError = false) => {
+    if (!message) {
+      statusEl.textContent = "";
+      statusEl.className = "empty:hidden";
+      return;
+    }
+    statusEl.innerHTML = `
+      <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 border text-xs font-semibold ${
+        isError
+          ? "bg-loggia-accent/10 border-loggia-accent/30 text-loggia-accent"
+          : "bg-loggia-accent/10 border-loggia-accent/30 text-loggia-accent shadow-[0_0_15px_rgba(212,175,55,0.2)]"
+      }">
+        <span>${isError ? "⚠️" : "✓"}</span>
+        <span>${escapeHtml(message)}</span>
+      </span>
+    `;
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = window.setTimeout(() => {
+      statusEl.innerHTML = "";
+    }, 4500);
+  };
+
+  const updateKpis = () => {
+    const total = users.length;
+    const visited = users.filter((u) => u.visited_today).length;
+    const unlocked = users.filter((u) => u.unlocked).length;
+    const cumulative = users.reduce((acc, u) => acc + (u.total_visits || 0), 0);
+
+    kpiClients.textContent = String(total);
+    kpiVisited.textContent = String(visited);
+    kpiUnlocked.textContent = String(unlocked);
+    kpiVisits.textContent = String(cumulative);
+  };
+
+  const filtered = (): AdminUser[] => {
+    const q = query.trim().toLowerCase();
+    return users.filter((u) => {
+      if (filter === "unlocked" && !u.unlocked) return false;
+      if (filter === "visited" && !u.visited_today) return false;
+      if (filter === "pending" && u.visited_today) return false;
+      if (filter.startsWith("cycle-")) {
+        const cycleNum = Number(filter.replace("cycle-", ""));
+        if ((u.cycle ?? 1) !== cycleNum) return false;
+      }
+      if (!q) return true;
+      return [u.first_name, u.email, u.phone_number].some((v) =>
+        (v ?? "").toLowerCase().includes(q),
+      );
+    });
+  };
+
+  const progressDots = (points: number): string =>
+    Array.from({ length: maxPoints }, (_, i) =>
+      i < points
+        ? '<span class="h-2.5 w-2.5 rounded-full bg-loggia-accent shadow-[0_0_6px_rgba(212,175,55,0.6)]"></span>'
+        : '<span class="h-2.5 w-2.5 rounded-full bg-loggia-text/10"></span>',
+    ).join("");
+
+  const badgeHtml = (u: AdminUser): string => {
+    if (u.unlocked) {
+      return `<span class="inline-flex items-center gap-1.5 rounded-full border border-loggia-accent/40 bg-gradient-to-r from-loggia-accent/25 via-loggia-accent/20 to-loggia-accent/10 px-3 py-1 text-xs font-black text-loggia-accent shadow-[0_0_12px_rgba(212,175,55,0.35)] animate-pulse">
+        <span>🏆</span>
+        <span>${escapeHtml(u.current_prize || "Premio Listo")}</span>
+      </span>`;
+    }
+    if (u.visited_today) {
+      return `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-accent/30 bg-loggia-accent/10 px-3 py-1 text-xs font-semibold text-loggia-accent">✓ Asistió hoy</span>`;
+    }
+    return `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-text/10 bg-loggia-text/5 px-2.5 py-0.5 text-xs font-medium text-loggia-muted">⏳ Pendiente</span>`;
+  };
+
+  const rowHtml = (u: AdminUser): string => {
+    const initials = (u.first_name || u.email || "C")
+      .split(" ")
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
+
+    const cleanPhone = (u.phone_number || "").replace(/[^\d+]/g, "");
+    const waLink = cleanPhone
+      ? `https://wa.me/${cleanPhone.replace("+", "")}`
+      : null;
+
+    return `
+    <tr class="hover:bg-loggia-text/[0.02] transition-colors">
+      <!-- Client info -->
+      <td class="px-5 py-4">
+        <div class="flex items-center gap-3">
+          <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-loggia-accent/40 bg-loggia-accent/10 text-xs font-bold text-loggia-accent">
+            ${escapeHtml(initials)}
+          </div>
+          <div>
+            <div class="font-bold text-loggia-text">${escapeHtml(u.first_name || "Sin nombre")}</div>
+            <div class="text-xs text-loggia-muted/80">${escapeHtml(u.email)}</div>
+          </div>
+        </div>
+      </td>
+
+      <!-- Phone & Contact -->
+      <td class="px-5 py-4">
+        <div class="flex items-center gap-2 text-xs">
+          <span class="text-loggia-text font-medium">${escapeHtml(u.phone_number || "—")}</span>
+          ${
+            waLink
+              ? `<a href="${escapeHtml(waLink)}" target="_blank" rel="noopener noreferrer" title="Escribir por WhatsApp" class="text-loggia-accent hover:text-loggia-accent transition-colors">💬</a>`
+              : ""
+          }
+        </div>
+        ${u.birth_date ? `<div class="text-[11px] text-loggia-muted mt-0.5">Nac: ${escapeHtml(u.birth_date)}</div>` : ""}
+      </td>
+
+      <!-- Cycle and Prize -->
+      <td class="px-5 py-4 text-center">
+        <div class="inline-flex flex-col items-center gap-1">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-loggia-accent/35 bg-loggia-accent/10 px-2.5 py-0.5 text-xs font-black text-loggia-accent">
+            <span>${escapeHtml(u.current_icon || "🍺")}</span>
+            <span>Ciclo ${u.cycle || 1}/5</span>
+          </span>
+          <span class="text-xs font-bold text-loggia-text truncate max-w-[140px]">
+            ${escapeHtml(u.current_prize || "Una cerveza")}
+          </span>
+          <span class="text-[10px] text-loggia-muted">
+            ${u.total_visits} ${u.total_visits === 1 ? "visita total" : "visitas totales"}
+          </span>
+        </div>
+      </td>
+
+      <!-- Progress inside cycle -->
+      <td class="px-5 py-4">
+        <div class="flex items-center gap-2.5">
+          <div class="flex items-center gap-1">${progressDots(u.points)}</div>
+          <span class="text-xs font-bold ${u.points === maxPoints ? "text-loggia-accent" : "text-loggia-muted"}">
+            ${u.points}/${maxPoints}
+          </span>
+        </div>
+      </td>
+
+      <!-- Status badge -->
+      <td class="px-5 py-4 text-center">
+        ${badgeHtml(u)}
+      </td>
+
+      <!-- Action Button -->
+      <td class="px-5 py-4 text-right">
+        ${
+          u.visited_today
+            ? `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-accent/20 bg-loggia-accent/5 px-3 py-1.5 text-xs font-bold text-loggia-accent/80">✓ Registrado</span>`
+            : `<button
+                type="button"
+                data-claim="${u.id}"
+                data-name="${escapeHtml(u.first_name || u.email)}"
+                class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-loggia-accent to-loggia-accent px-4 py-1.5 text-xs font-bold text-loggia-bg shadow-sm transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
+              >
+                <span>🍺</span>
+                <span>Registrar Visita</span>
+              </button>`
+        }
+      </td>
+    </tr>`;
+  };
+
+  const render = () => {
+    updateKpis();
+    const list = filtered();
+    const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+    if (page >= totalPages) page = totalPages - 1;
+    const start = page * pageSize;
+    const items = list.slice(start, start + pageSize);
+
+    if (list.length === 0) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="6" class="px-5 py-16 text-center text-loggia-muted">
+            <div class="flex flex-col items-center justify-center gap-2">
+              <span class="text-3xl">🔍</span>
+              <span class="text-sm font-semibold text-loggia-text">No se encontraron clientes</span>
+              <span class="text-xs text-loggia-muted">Prueba cambiando los términos de búsqueda o el filtro seleccionado.</span>
+            </div>
+          </td>
+        </tr>`;
+    } else {
+      tbody.innerHTML = items.map(rowHtml).join("");
+    }
+
+    const countText =
+      list.length === 1 ? "1 cliente" : `${list.length} clientes`;
+    pageInfo.textContent = `Página ${page + 1} de ${totalPages} · ${countText}`;
+    prevBtn.disabled = page <= 0;
+    nextBtn.disabled = page >= totalPages - 1;
+  };
+
+  const clearSession = () => {
+    localStorage.removeItem(siteConfig.storage.accessToken);
+    localStorage.removeItem(siteConfig.storage.refreshToken);
+    localStorage.removeItem(siteConfig.storage.isStaff);
+    window.dispatchEvent(new CustomEvent("loggia:auth-change"));
+    showView(loginView);
+  };
+
+  const load = async () => {
+    try {
+      const response = await fetch(siteConfig.api.endpoints.adminUsers, {
+        headers: { Authorization: `Bearer ${access}` },
+      });
+
+      if (response.status === 401) {
+        clearSession();
+        return;
+      }
+
+      // Check if user is not authorized (403 Forbidden)
+      if (response.status === 403) {
+        localStorage.removeItem(siteConfig.storage.isStaff);
+        window.dispatchEvent(new CustomEvent("loggia:auth-change"));
+        showView(deniedView);
+        return;
+      }
+
+      if (!response.ok) {
+        throw new Error("Error al cargar datos");
+      }
+
+      // User is verified admin!
+      localStorage.setItem(siteConfig.storage.isStaff, "true");
+      window.dispatchEvent(new CustomEvent("loggia:auth-change"));
+      showView(mainView);
+
+      const data = await response.json();
+      users = Array.isArray(data) ? data : [];
+      render();
+    } catch {
+      setStatus("No se pudo conectar con el servidor administrativo.", true);
+      tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-12 text-center text-loggia-accent text-sm">Error de conexión al cargar la lista.</td></tr>`;
+    }
+  };
+
+  tbody.addEventListener("click", async (event) => {
+    const target = event.target as HTMLElement;
+    const button = target.closest(
+      "button[data-claim]",
+    ) as HTMLButtonElement | null;
+    if (!button) return;
+
+    const id = Number(button.dataset.claim);
+    const clientName = button.dataset.name ?? "Cliente";
+    button.disabled = true;
+    button.innerHTML = `<span>⏳</span><span>Registrando…</span>`;
+
+    try {
+      const response = await fetch(
+        `${siteConfig.api.endpoints.adminUsers}${id}/claim/`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${access}`,
+          },
+        },
+      );
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setStatus(data.detail ?? "No se pudo registrar la visita.", true);
+        render();
+        return;
+      }
+      const index = users.findIndex((u) => u.id === id);
+      if (index !== -1) users[index] = data;
+      setStatus(`¡Visita registrada con éxito para ${clientName}!`);
+      render();
+    } catch {
+      setStatus("Error al registrar la visita.", true);
+      render();
+    }
+  });
+
+  let searchTimer: number | undefined;
+  searchInput.addEventListener("input", () => {
+    if (searchTimer) clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(() => {
+      query = searchInput.value;
+      page = 0;
+      render();
+    }, 200);
+  });
+
+  filterSelect.addEventListener("change", () => {
+    filter = filterSelect.value;
+    page = 0;
+    render();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    page -= 1;
+    render();
+  });
+
+  nextBtn.addEventListener("click", () => {
+    page += 1;
+    render();
+  });
+
+  logoutBtn.addEventListener("click", clearSession);
+  deniedLogoutBtn?.addEventListener("click", clearSession);
+
+  loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    loginError.textContent = "";
+
+    const data = new FormData(loginForm);
+    const email = String(data.get("email") ?? "");
+    const password = String(data.get("password") ?? "");
+
+    loginSubmit.disabled = true;
+    loginSubmit.textContent = "Entrando…";
+
+    try {
+      const response = await fetch(siteConfig.api.endpoints.login, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const body = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        const message =
+          body.detail ??
+          Object.values(body ?? {}).flat()[0] ??
+          siteConfig.texts.admin.invalidCredentials;
+        loginError.textContent = Array.isArray(message) ? message[0] : message;
+        return;
+      }
+
+      const isStaff = Boolean(body.user?.is_staff || body.user?.is_superuser);
+      if (!isStaff) {
+        loginError.textContent = siteConfig.texts.admin.notAdmin;
+        return;
+      }
+
+      access = body.access;
+      localStorage.setItem(siteConfig.storage.accessToken, body.access);
+      localStorage.setItem(siteConfig.storage.refreshToken, body.refresh);
+      localStorage.setItem(siteConfig.storage.isStaff, "true");
+      window.dispatchEvent(new CustomEvent("loggia:auth-change"));
+      loginForm.reset();
+      showView(mainView);
+      load();
+    } catch {
+      loginError.textContent = siteConfig.texts.admin.invalidCredentials;
+    } finally {
+      loginSubmit.disabled = false;
+      loginSubmit.textContent = siteConfig.texts.auth.loginButton;
+    }
+  });
+
+  if (!access) {
+    showView(loginView);
+  } else {
+    load();
+  }
+</script>

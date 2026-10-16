@@ -1,37 +1,113 @@
 ---
-import { siteConfig } from '../config/site';
+import { siteConfig } from "../config/site";
 
-const { navigation, name } = siteConfig;
+const { name } = siteConfig;
 ---
 
-<header class="sticky top-0 z-50 border-b border-white/5 bg-loggia-bg/85 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+<header
+  class="sticky top-0 z-50 border-b border-loggia-text/5 bg-loggia-bg/85 backdrop-blur-md"
+>
+  <div
+    class="mx-auto flex h-20 sm:h-24 max-w-5xl items-center justify-between px-4 sm:px-6"
+  >
     <a
       href="/"
-      class="flex items-center gap-2 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-loggia-accent"
+      class="flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-loggia-accent"
       aria-label={`${name} - Inicio`}
     >
-      <svg viewBox="0 0 24 24" class="h-6 w-6 text-loggia-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M7 3h10"></path>
-        <path d="M8 3c0 9-2 12-2 15a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2c0-3-2-6-2-15"></path>
-        <path d="M8 7h8"></path>
-      </svg>
-      <span class="text-lg font-extrabold tracking-tight text-loggia-text">
-        LOG<span class="text-loggia-accent">GIA</span>
-      </span>
+      <img
+        src="/logo.png"
+        alt="Club Loggia"
+        class="h-12 sm:h-14 w-auto object-contain transition-transform hover:scale-105"
+        loading="eager"
+        decoding="async"
+      />
     </a>
 
-    <nav class="flex items-center gap-2 sm:gap-4" aria-label="Navegación principal">
-      {
-        navigation.map((item) => (
-          <a
-            href={item.href}
-            class="rounded-md px-3 py-2 text-sm font-medium text-loggia-muted transition-colors hover:text-loggia-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
-          >
-            {item.label}
-          </a>
-        ))
-      }
+    <nav
+      class="flex items-center gap-2 sm:gap-3"
+      aria-label="Navegación principal"
+    >
+      <a
+        id="nav-home-link"
+        href="/"
+        class="rounded-md px-3 py-2 text-sm font-medium text-loggia-muted transition-colors hover:text-loggia-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+      >
+        Inicio
+      </a>
+
+      <!-- Mi progreso link: loads the dashboard with the beer glass filling up -->
+      <a
+        id="nav-progress-link"
+        href="/dashboard"
+        class="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-semibold text-loggia-muted transition-colors hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+      >
+        <span>Mi progreso</span>
+      </a>
     </nav>
   </div>
 </header>
+
+<script>
+  import { siteConfig } from "../config/site";
+
+  const updateNav = () => {
+    // 1. Highlight active route
+    const path = window.location.pathname;
+    const progressLink = document.getElementById("nav-progress-link");
+    const homeLink = document.getElementById("nav-home-link");
+
+    if (progressLink) {
+      const isProgress = path.startsWith("/dashboard");
+      progressLink.classList.toggle("text-loggia-accent", isProgress);
+      progressLink.classList.toggle("font-bold", isProgress);
+      progressLink.classList.toggle("text-loggia-muted", !isProgress);
+    }
+
+    if (homeLink) {
+      const isHome = path === "/";
+      homeLink.classList.toggle("text-loggia-text", isHome);
+      homeLink.classList.toggle("font-bold", isHome);
+      homeLink.classList.toggle("text-loggia-muted", !isHome);
+    }
+
+    // 2. Mi progreso destination
+    const isLoggedIn = Boolean(
+      localStorage.getItem(siteConfig.storage.accessToken),
+    );
+    if (progressLink) {
+      progressLink.setAttribute(
+        "href",
+        isLoggedIn ? "/dashboard" : "/?auth=required#acceso",
+      );
+    }
+  };
+
+  const progressLink = document.getElementById("nav-progress-link");
+  if (progressLink) {
+    progressLink.addEventListener("click", (e) => {
+      const isLoggedIn = Boolean(
+        localStorage.getItem(siteConfig.storage.accessToken),
+      );
+      if (!isLoggedIn) {
+        if (window.location.pathname === "/") {
+          e.preventDefault();
+          const accesoSection = document.getElementById("acceso");
+          if (accesoSection) {
+            accesoSection.scrollIntoView({ behavior: "smooth" });
+            window.location.hash = "acceso";
+            window.dispatchEvent(new CustomEvent("loggia:auth-requested"));
+            const emailInput = document.getElementById(
+              "email",
+            ) as HTMLInputElement | null;
+            if (emailInput) emailInput.focus();
+          }
+        }
+      }
+    });
+  }
+
+  updateNav();
+  window.addEventListener("storage", updateNav);
+  window.addEventListener("loggia:auth-change", updateNav);
+</script>

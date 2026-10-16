@@ -8,9 +8,18 @@ export interface ApiConfig {
   endpoints: {
     register: string;
     login: string;
+    me: string;
     status: string;
     claim: string;
+    adminUsers: string;
   };
+}
+
+export interface RewardCycle {
+  cycle: number;
+  prize: string;
+  icon: string;
+  description: string;
 }
 
 export interface SiteConfig {
@@ -20,12 +29,16 @@ export interface SiteConfig {
   api: ApiConfig;
   rewards: {
     maxPoints: number;
+    totalCycles: number;
+    cycles: RewardCycle[];
     prize: string;
     cycleLabel: string;
   };
   storage: {
     accessToken: string;
     refreshToken: string;
+    isStaff: string;
+    user: string;
   };
   navigation: NavItem[];
   texts: {
@@ -34,8 +47,11 @@ export interface SiteConfig {
       registerTitle: string;
       emailLabel: string;
       passwordLabel: string;
-      firstNameLabel: string;
+      confirmPasswordLabel: string;
+      fullNameLabel: string;
       phoneLabel: string;
+      birthDateLabel: string;
+      consentLabel: string;
       loginButton: string;
       registerButton: string;
       switchToRegister: string;
@@ -53,6 +69,35 @@ export interface SiteConfig {
       unlockedDescription: string;
       logout: string;
     };
+    admin: {
+      title: string;
+      subtitle: string;
+      searchPlaceholder: string;
+      filterAll: string;
+      filterUnlocked: string;
+      filterVisitedToday: string;
+      colClient: string;
+      colPhone: string;
+      colVisits: string;
+      colProgress: string;
+      colStatus: string;
+      colActions: string;
+      claimButton: string;
+      claimed: string;
+      unlockedBadge: string;
+      visitedTodayBadge: string;
+      empty: string;
+      unauthorized: string;
+      error: string;
+      loading: string;
+      loginTitle: string;
+      loginSubtitle: string;
+      notAdmin: string;
+      invalidCredentials: string;
+      prev: string;
+      next: string;
+      logout: string;
+    };
   };
 }
 
@@ -68,18 +113,55 @@ export const siteConfig: SiteConfig = {
     endpoints: {
       register: `${API_BASE_URL}/auth/register/`,
       login: `${API_BASE_URL}/auth/login/`,
+      me: `${API_BASE_URL}/auth/me/`,
       status: `${API_BASE_URL}/rewards/status/`,
       claim: `${API_BASE_URL}/rewards/claim/`,
+      adminUsers: `${API_BASE_URL}/admin/users/`,
     },
   },
   rewards: {
     maxPoints: 5,
-    prize: 'Cerveza de regalo',
+    totalCycles: 5,
+    prize: 'Recompensas Loggia',
     cycleLabel: 'visitas',
+    cycles: [
+      {
+        cycle: 1,
+        prize: 'Una cerveza',
+        icon: '🍺',
+        description: '1 schop artesanal de la casa',
+      },
+      {
+        cycle: 2,
+        prize: 'Dos cervezas',
+        icon: '🍺🍺',
+        description: '2 schops artesanales para compartir',
+      },
+      {
+        cycle: 3,
+        prize: 'Una tabla',
+        icon: '🧀🥩',
+        description: 'Tabla de picoteo y fiambres Loggia',
+      },
+      {
+        cycle: 4,
+        prize: 'Una pizza familiar',
+        icon: '🍕',
+        description: 'Pizza familiar artesanal a elección',
+      },
+      {
+        cycle: 5,
+        prize: 'Tabla + Cerveza',
+        icon: '🧀🥩🍺',
+        description: 'Gran tabla de la casa + schops de cortesía',
+      },
+    ],
   },
   storage: {
     accessToken: 'loggia_access',
     refreshToken: 'loggia_refresh',
+    isStaff: 'loggia_is_staff',
+    user: 'loggia_user',
   },
   navigation: [
     { label: 'Inicio', href: '/' },
@@ -91,8 +173,12 @@ export const siteConfig: SiteConfig = {
       registerTitle: 'Crea tu cuenta',
       emailLabel: 'Email',
       passwordLabel: 'Contraseña',
-      firstNameLabel: 'Nombre',
+      confirmPasswordLabel: 'Confirmar contraseña',
+      fullNameLabel: 'Nombre completo',
       phoneLabel: 'Teléfono',
+      birthDateLabel: 'Fecha de nacimiento',
+      consentLabel:
+        'Acepto el tratamiento de mis datos personales según la política de privacidad.',
       loginButton: 'Entrar',
       registerButton: 'Registrarme',
       switchToRegister: '¿No tienes cuenta? Regístrate',
@@ -108,6 +194,35 @@ export const siteConfig: SiteConfig = {
       claimError: 'Ya reclamaste tu visita de hoy.',
       unlockedTitle: '¡Premio desbloqueado!',
       unlockedDescription: 'Mostra esta pantalla en la barra para canjear tu premio.',
+      logout: 'Cerrar sesión',
+    },
+    admin: {
+      title: 'Panel de administración',
+      subtitle: 'Gestiona a los clientes y registra sus visitas.',
+      searchPlaceholder: 'Buscar por nombre, email o teléfono…',
+      filterAll: 'Todos',
+      filterUnlocked: 'Premio desbloqueado',
+      filterVisitedToday: 'Visitó hoy',
+      colClient: 'Cliente',
+      colPhone: 'Teléfono',
+      colVisits: 'Visitas',
+      colProgress: 'Progreso',
+      colStatus: 'Estado',
+      colActions: 'Acciones',
+      claimButton: 'Registrar visita',
+      claimed: 'Visita registrada',
+      unlockedBadge: 'Premio desbloqueado',
+      visitedTodayBadge: 'Visitó hoy',
+      empty: 'No hay clientes que coincidan.',
+      unauthorized: 'Acceso restringido: solo administradores.',
+      error: 'No se pudieron cargar los clientes.',
+      loading: 'Cargando clientes…',
+      loginTitle: 'Acceso de administrador',
+      loginSubtitle: 'Ingresa con tu cuenta de administrador para gestionar el club.',
+      notAdmin: 'Tu cuenta no tiene permisos de administrador.',
+      invalidCredentials: 'Credenciales inválidas. Inténtalo de nuevo.',
+      prev: 'Anterior',
+      next: 'Siguiente',
       logout: 'Cerrar sesión',
     },
   },

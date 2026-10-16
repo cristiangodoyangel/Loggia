@@ -13,7 +13,7 @@ export const rewardSteps: RewardStep[] = [
     description: 'Cada día que nos acompañes suma una visita a tu vaso.',
   },
   {
-    title: 'Completa el vaso',
-    description: 'Con 5 visitas desbloqueas tu premio y vuelve a empezar.',
+    title: 'Completa cada ciclo',
+    description: 'Con cada 5 visitas llenas el vaso y desbloqueas un premio mayor a lo largo de 5 niveles.',
   },
 ];
