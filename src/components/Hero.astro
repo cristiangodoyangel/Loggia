@@ -23,19 +23,21 @@ const whatsappHref = whatsAppMessageUrl(
   <div
     class="mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-4 pb-16 pt-32 sm:px-6 lg:px-8"
   >
-    <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-10">
-      <div class="max-w-xl">
-        <h1
-          class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-loggia-text sm:text-5xl lg:text-6xl"
-        >
-          Cerveza artesanal y <span class="text-loggia-accent"
-            >pizza al horno</span
-          > en La Serena
-        </h1>
+    <div class="grid items-center gap-14 lg:grid-cols-2 lg:items-stretch lg:gap-10">
+      <div class="flex flex-col justify-between max-w-xl">
+        <div>
+          <h1
+            class="text-4xl font-extrabold leading-tight tracking-tight text-loggia-text sm:text-5xl lg:text-6xl"
+          >
+            Cerveza artesanal y <span class="text-loggia-accent"
+              >pizza al horno</span
+            > en La Serena
+          </h1>
 
-        <p class="mt-6 text-lg leading-relaxed text-loggia-muted">
-          {siteConfig.description}
-        </p>
+          <p class="mt-6 text-lg leading-relaxed text-loggia-muted">
+            {siteConfig.description}
+          </p>
+        </div>
 
         <div class="mt-9 flex flex-col gap-4 sm:flex-row">
           <a
@@ -65,21 +67,21 @@ const whatsappHref = whatsAppMessageUrl(
         </div>
       </div>
 
-      <div class="relative mx-auto w-full max-w-md lg:max-w-lg">
+      <div class="relative mx-auto w-full max-w-md lg:mx-0 lg:ml-auto lg:h-full lg:max-w-md">
         <div
           class="absolute -inset-3 rounded-[2rem] border border-loggia-accent/20 sm:-inset-4"
           aria-hidden="true"
         >
         </div>
         <div
-          class="relative overflow-hidden rounded-[1.75rem] bg-loggia-surface shadow-2xl"
+          class="relative overflow-hidden rounded-[1.75rem] bg-loggia-surface shadow-2xl lg:absolute lg:inset-0"
         >
           <Image
             src={cerveza}
             alt="Pinta de cerveza artesanal servida en Bar Loggia, La Serena"
             widths={[400, 600, 800]}
             sizes="(max-width: 1023px) 90vw, 480px"
-            class="aspect-[4/5] w-full object-cover"
+            class="aspect-[4/5] w-full object-cover lg:aspect-auto lg:h-full lg:w-full"
             loading="eager"
             fetchpriority="high"
           />
