@@ -232,7 +232,17 @@ const maxBirthDate = new Date(
                 type="checkbox"
                 class="mt-0.5 h-5 w-5 shrink-0 rounded border-loggia-text/20 bg-loggia-bg text-loggia-accent focus:ring-loggia-accent"
               />
-              <span class="text-sm text-loggia-muted">{auth.consentLabel}</span>
+              <span class="text-sm text-loggia-muted">
+                {auth.consentLabel}{" "}
+                <a
+                  href="/terminos"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-loggia-accent underline-offset-2 hover:underline"
+                >
+                  Ver política de privacidad
+                </a>
+              </span>
             </label>
           </div>
 

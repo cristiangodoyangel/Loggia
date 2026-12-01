@@ -70,7 +70,18 @@ Tareas:
 
 ---
 
-## 5. (Opcional) Imágenes en el menú
+## 5. Datos legales de la política de privacidad
+
+Completar en las páginas `/terminos` (web raíz y app):
+- Nombre legal (`[NOMBRE LEGAL]`)
+- RUT (`[RUT]`)
+
+Revisar el texto de la política con un abogado antes de producción (es un borrador
+estándar basado en la Ley 19.628 y Ley 21.719, no asesoría legal).
+
+---
+
+## 6. (Opcional) Imágenes en el menú
 
 El modelo `MenuItem` tiene `image_url`, pero ni el menú público ni el admin lo muestran
 (la carta es texto + emoji). Si se quieren fotos por producto, conectar ese campo en
@@ -78,6 +89,6 @@ El modelo `MenuItem` tiene `image_url`, pero ni el menú público ni el admin lo
 
 ---
 
-## 6. Ver detalle completo
+## 7. Ver detalle completo
 
 El paso a paso completo de despliegue está en [`deploy.md`](deploy.md) (§1.6 y Parte 2).

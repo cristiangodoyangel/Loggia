@@ -33,6 +33,8 @@ const { navigation } = siteConfig;
         navigation.map((item) => (
           <a
             href={item.href}
+            target={item.href.startsWith("http") ? "_blank" : undefined}
+            rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
             class="text-sm font-medium text-loggia-muted transition-colors hover:text-loggia-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-loggia-accent"
           >
             {item.label}
@@ -94,6 +96,8 @@ const { navigation } = siteConfig;
         navigation.map((item) => (
           <a
             href={item.href}
+            target={item.href.startsWith("http") ? "_blank" : undefined}
+            rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
             class="block rounded-lg px-4 py-3 text-base font-medium text-loggia-muted transition-colors hover:bg-loggia-surface hover:text-loggia-text"
           >
             {item.label}

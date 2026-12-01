@@ -7,6 +7,9 @@ from rest_framework import serializers
 from .models import CustomUser, MenuCategory, MenuItem, Reservation
 
 
+TERMS_VERSION = '2026-01'
+
+
 class RegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(
         write_only=True,
@@ -74,6 +77,7 @@ class RegisterSerializer(serializers.ModelSerializer):
         user = CustomUser(**validated_data)
         user.set_password(password)
         user.accepted_terms_at = timezone.now()
+        user.accepted_terms_version = TERMS_VERSION
         user.save()
         return user
 

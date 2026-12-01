@@ -8,7 +8,7 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from .models import DailyReward, MenuCategory, MenuItem, Reservation
-from .serializers import RegisterSerializer
+from .serializers import TERMS_VERSION, RegisterSerializer
 from .utils import calculate_cycle_data, get_reward_status
 
 User = get_user_model()
@@ -147,6 +147,7 @@ class SerializerTests(APITestCase):
         self.assertTrue(serializer.is_valid(), serializer.errors)
         user = serializer.save()
         self.assertIsNotNone(user.accepted_terms_at)
+        self.assertEqual(user.accepted_terms_version, TERMS_VERSION)
         self.assertTrue(user.check_password('password123'))
 
     def test_register_serializer_password_mismatch(self):

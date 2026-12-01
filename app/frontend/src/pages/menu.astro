@@ -517,36 +517,29 @@ const pageDesc =
             const isAvailable = item.is_available;
             const priceHtml = formatCLP(item.price);
             const badgeHtml = item.badge
-              ? `<span class="inline-flex items-center gap-1 rounded-md border border-loggia-accent/30 bg-loggia-accent/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-loggia-accent">${item.badge}</span>`
+              ? `<span class="inline-flex shrink-0 items-center rounded-full border border-loggia-accent/30 bg-loggia-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-loggia-accent">${item.badge}</span>`
+              : "";
+            const outHtml = !isAvailable
+              ? '<span class="inline-flex shrink-0 items-center rounded-full border border-loggia-text/20 bg-loggia-text/5 px-2 py-0.5 text-[10px] font-bold text-loggia-muted">Agotado</span>'
               : "";
 
             return `
-              <div class="product-card group relative flex flex-col justify-between rounded-2xl border ${
-                isAvailable
-                  ? "border-loggia-text/10 bg-loggia-surface/70 hover:border-loggia-accent/40 hover:bg-loggia-surface/90"
-                  : "border-loggia-text/5 bg-loggia-surface/30 opacity-60"
-              } p-4 sm:p-5 backdrop-blur-sm transition-all duration-300">
-                <div>
-                  <div class="flex items-start justify-between gap-3">
-                    <h4 class="text-base font-bold text-loggia-text group-hover:text-loggia-accent transition-colors leading-snug">
-                      ${item.name}
-                    </h4>
-                    <span class="shrink-0 text-base font-black text-loggia-accent tracking-tight">
-                      ${priceHtml}
-                    </span>
-                  </div>
-
-                  <div class="mt-1 flex items-center gap-2">
-                    ${badgeHtml}
-                    ${!isAvailable ? '<span class="inline-flex rounded-md border border-loggia-text/20 bg-loggia-text/5 px-2 py-0.5 text-[10px] font-bold text-loggia-muted">Agotado por hoy</span>' : ""}
-                  </div>
-
-                  ${
-                    item.description
-                      ? `<p class="mt-2 text-sm text-loggia-muted/90 leading-relaxed">${item.description}</p>`
-                      : ""
-                  }
+              <div class="menu-item group ${isAvailable ? "" : "opacity-50"}">
+                <div class="flex items-baseline gap-2">
+                  <h4 class="text-[15px] font-bold leading-snug text-loggia-text transition-colors group-hover:text-loggia-accent">
+                    ${item.name}
+                  </h4>
+                  <span class="leader flex-1 translate-y-[-3px] border-b border-dotted border-loggia-text/25"></span>
+                  <span class="shrink-0 text-[15px] font-black tabular-nums tracking-tight text-loggia-accent">${priceHtml}</span>
                 </div>
+                <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                  ${badgeHtml}${outHtml}
+                </div>
+                ${
+                  item.description
+                    ? `<p class="mt-1.5 text-[15px] leading-relaxed text-loggia-muted/80">${item.description}</p>`
+                    : ""
+                }
               </div>
             `;
           })
@@ -554,16 +547,19 @@ const pageDesc =
 
         return `
           <section class="category-section" id="cat-${cat.id}">
-            <div class="mb-5 flex items-center gap-2.5 border-b border-loggia-text/10 pb-3">
-              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-loggia-accent/10 text-loggia-accent border border-loggia-accent/30 shadow-[0_0_10px_rgba(212,175,55,0.15)]">
-                ${categoryIcon(cat.name, "h-5 w-5")}
+            <div class="mb-5 flex items-center gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-loggia-accent/25 bg-loggia-accent/10 text-loggia-accent">
+                ${categoryIcon(cat.name, "h-6 w-6")}
               </span>
-              <div>
-                <h3 class="text-xl font-black text-loggia-text tracking-tight">${cat.name}</h3>
-                <span class="text-[11px] text-loggia-muted">${matchingItems.length} opciones disponibles</span>
+              <div class="min-w-0">
+                <h3 class="text-lg font-black uppercase tracking-wide text-loggia-text sm:text-xl">${cat.name}</h3>
+                <span class="text-[11px] font-medium uppercase tracking-wider text-loggia-muted">
+                  ${matchingItems.length} ${matchingItems.length === 1 ? "producto" : "productos"}
+                </span>
               </div>
+              <span class="hidden h-px flex-1 bg-gradient-to-r from-loggia-accent/40 to-transparent sm:block"></span>
             </div>
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2">
+            <div class="grid grid-cols-1 gap-x-12 gap-y-3 lg:grid-cols-2">
               ${itemsCards}
             </div>
           </section>

@@ -48,6 +48,7 @@ export interface SiteConfig {
   tagline: string;
   description: string;
   url: string;
+  appUrl: string;
   logo: string;
   favicon: string;
   ogImage: string;
@@ -112,6 +113,8 @@ const longitude = -71.25034;
 const API_BASE_URL =
   import.meta.env.PUBLIC_API_URL ?? 'http://localhost:8000/api';
 
+const APP_URL = import.meta.env.PUBLIC_APP_URL ?? 'https://app.loggia.cl';
+
 export const siteConfig: SiteConfig = {
   name: 'Club Loggia',
   legalName: 'Club Loggia SpA',
@@ -119,8 +122,9 @@ export const siteConfig: SiteConfig = {
   description:
     'Club Loggia es un bar de cerveza artesanal y pizza al horno en La Serena. Reserva tu mesa, disfruta de coctelería de autor, tablas para compartir y un ambiente cálido en Avenida Cuatro Esquinas 1201.',
   url: 'https://loggia.cl',
+  appUrl: APP_URL,
   logo: '/logo.png',
-  favicon: '/favicon.svg',
+  favicon: '/loggia.ico',
   ogImage: '/logo.png',
 
   contact: {
@@ -251,7 +255,7 @@ export const siteConfig: SiteConfig = {
     { label: 'Bar', href: '#bar' },
     { label: 'Galería', href: '#galeria' },
     { label: 'Menú QR', href: '/menu' },
-    { label: 'Club Recompensas', href: '#club-loggia' },
+    { label: 'Club Recompensas', href: APP_URL },
     { label: 'Ubicación', href: '#ubicacion' },
     { label: 'Contacto', href: '#contacto' },
   ],
@@ -260,7 +264,7 @@ export const siteConfig: SiteConfig = {
     { label: 'Inicio', href: '#inicio' },
     { label: 'Bar', href: '#bar' },
     { label: 'Galería', href: '#galeria' },
-    { label: 'Club Recompensas', href: '#club-loggia' },
+    { label: 'Club Recompensas', href: APP_URL },
     { label: 'Ubicación', href: '#ubicacion' },
     { label: 'Contacto', href: '#contacto' },
   ],
