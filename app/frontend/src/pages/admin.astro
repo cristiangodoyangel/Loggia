@@ -149,7 +149,7 @@ const { admin, auth } = siteConfig.texts;
               target="_blank"
               class="inline-flex items-center gap-1.5 rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-4 py-2 text-xs sm:text-sm font-bold text-loggia-accent hover:bg-loggia-accent hover:text-loggia-bg transition-all"
             >
-              <span>📱</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
               <span>Ver Menú QR</span>
             </a>
             <button
@@ -169,7 +169,7 @@ const { admin, auth } = siteConfig.texts;
             type="button"
             class="admin-main-tab active inline-flex items-center gap-2 rounded-full border border-loggia-accent bg-loggia-accent px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all"
           >
-            <span>👥</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             <span>Clientes & Recompensas</span>
           </button>
           <button
@@ -177,7 +177,7 @@ const { admin, auth } = siteConfig.texts;
             type="button"
             class="admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all"
           >
-            <span>🍽️</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Z"/><path d="M21 15v7"/></svg>
             <span>Gestión Menú QR</span>
           </button>
           <button
@@ -185,7 +185,7 @@ const { admin, auth } = siteConfig.texts;
             type="button"
             class="admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all"
           >
-            <span>📱</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
             <span>Código QR para Mesas</span>
           </button>
         </div>
@@ -319,14 +319,14 @@ const { admin, auth } = siteConfig.texts;
                 class="rounded-xl border border-loggia-text/10 bg-loggia-bg/80 px-4 py-2.5 text-sm font-medium text-loggia-text transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent cursor-pointer"
               >
                 <option value="all">Todos los clientes</option>
-                <option value="unlocked">🏆 Con premio listo (5/5)</option>
-                <option value="visited">✓ Asistieron hoy</option>
-                <option value="pending">⏳ Pendientes de registrar hoy</option>
-                <option value="cycle-1">Ciclo 1: Una cerveza 🍺</option>
-                <option value="cycle-2">Ciclo 2: Dos cervezas 🍺🍺</option>
-                <option value="cycle-3">Ciclo 3: Una tabla 🧀🥩</option>
-                <option value="cycle-4">Ciclo 4: Una pizza familiar 🍕</option>
-                <option value="cycle-5">Ciclo 5: Tabla + Cerveza 🧀🥩🍺</option>
+                <option value="unlocked">Con premio listo (5/5)</option>
+                <option value="visited">Asistieron hoy</option>
+                <option value="pending">Pendientes de registrar hoy</option>
+                <option value="cycle-1">Ciclo 1: Una cerveza</option>
+                <option value="cycle-2">Ciclo 2: Dos cervezas</option>
+                <option value="cycle-3">Ciclo 3: Una tabla</option>
+                <option value="cycle-4">Ciclo 4: Una pizza familiar</option>
+                <option value="cycle-5">Ciclo 5: Tabla + Cerveza</option>
               </select>
             </div>
           </div>
@@ -373,7 +373,7 @@ const { admin, auth } = siteConfig.texts;
                     <div
                       class="flex flex-col items-center justify-center gap-2"
                     >
-                      <span class="text-2xl animate-spin">⏳</span>
+                      <svg class="h-6 w-6 animate-spin text-loggia-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
                       <span class="text-sm">Cargando base de clientes…</span>
                     </div>
                   </td>
@@ -439,14 +439,14 @@ const { admin, auth } = siteConfig.texts;
               <p id="kpi-menu-total" class="mt-2 text-3xl font-black text-loggia-text">0</p>
               <span class="text-[11px] text-loggia-muted">En la base de datos</span>
             </div>
-            <div class="rounded-2xl border border-emerald-500/30 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
-              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Disponibles</span>
-              <p id="kpi-menu-available" class="mt-2 text-3xl font-black text-emerald-400">0</p>
+            <div class="rounded-2xl border border-loggia-accent/30 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
+              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-accent">Disponibles</span>
+              <p id="kpi-menu-available" class="mt-2 text-3xl font-black text-loggia-accent">0</p>
               <span class="text-[11px] text-loggia-muted">Visibles para pedir</span>
             </div>
-            <div class="rounded-2xl border border-amber-500/30 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
-              <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Fuera de Stock</span>
-              <p id="kpi-menu-out" class="mt-2 text-3xl font-black text-amber-400">0</p>
+            <div class="rounded-2xl border border-loggia-text/20 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
+              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-muted">Fuera de Stock</span>
+              <p id="kpi-menu-out" class="mt-2 text-3xl font-black text-loggia-muted">0</p>
               <span class="text-[11px] text-loggia-muted">Marcados como agotados</span>
             </div>
             <div class="rounded-2xl border border-loggia-accent/30 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
@@ -579,7 +579,7 @@ const { admin, auth } = siteConfig.texts;
                 type="button"
                 class="inline-flex items-center gap-2 rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-accent hover:bg-loggia-accent hover:text-loggia-bg transition-all cursor-pointer"
               >
-                <span>🖨️</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
                 <span>Imprimir Tarjeta</span>
               </button>
               <a
@@ -588,7 +588,7 @@ const { admin, auth } = siteConfig.texts;
                 target="_blank"
                 class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-md shadow-loggia-accent/20 hover:brightness-110 transition-all cursor-pointer"
               >
-                <span>⬇️</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
                 <span>Descargar PNG</span>
               </a>
             </div>
@@ -619,9 +619,9 @@ const { admin, auth } = siteConfig.texts;
               </div>
 
               <div class="flex items-center justify-center gap-2 text-xs font-semibold text-loggia-accent">
-                <span>✨</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
                 <span>Suma visitas en cada pedido y gana cervezas de regalo</span>
-                <span>✨</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
               </div>
               <p id="admin-qr-url-label" class="mt-3 text-[11px] font-mono text-loggia-muted/80 break-all bg-loggia-bg/60 p-2 rounded-xl border border-loggia-text/10">
                 https://loggia.cl/menu
@@ -732,7 +732,7 @@ const { admin, auth } = siteConfig.texts;
             </label>
           </div>
 
-          <p id="modal-item-error" class="text-xs font-medium text-red-400 empty:hidden"></p>
+          <p id="modal-item-error" class="text-xs font-medium text-loggia-muted empty:hidden"></p>
 
           <div class="flex items-center justify-end gap-3 pt-3 border-t border-loggia-text/10">
             <button
@@ -792,12 +792,12 @@ const { admin, auth } = siteConfig.texts;
           <div class="grid grid-cols-2 gap-4">
             <div>
               <label for="modal-category-icon" class="mb-1 block text-xs font-semibold text-loggia-text">
-                Icono (emoji)
+                Icono (opcional)
               </label>
               <input
                 id="modal-category-icon"
                 type="text"
-                placeholder="🍺"
+                placeholder="Opcional"
                 class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
               />
             </div>
@@ -828,7 +828,7 @@ const { admin, auth } = siteConfig.texts;
             </label>
           </div>
 
-          <p id="modal-category-error" class="text-xs font-medium text-red-400 empty:hidden"></p>
+          <p id="modal-category-error" class="text-xs font-medium text-loggia-muted empty:hidden"></p>
 
           <div class="flex items-center justify-end gap-3 pt-3 border-t border-loggia-text/10">
             <button
@@ -854,6 +854,7 @@ const { admin, auth } = siteConfig.texts;
 
 <script>
   import { siteConfig } from "../config/site";
+  import { icon, iconKeyForCategory, rewardIcon } from "../lib/icons";
 
   const maxPoints = siteConfig.rewards.maxPoints;
 
@@ -969,7 +970,7 @@ const { admin, auth } = siteConfig.texts;
           ? "bg-loggia-accent/10 border-loggia-accent/30 text-loggia-accent"
           : "bg-loggia-accent/10 border-loggia-accent/30 text-loggia-accent shadow-[0_0_15px_rgba(212,175,55,0.2)]"
       }">
-        <span>${isError ? "⚠️" : "✓"}</span>
+        ${isError ? icon("triangle-alert", "h-3.5 w-3.5") : icon("check", "h-3.5 w-3.5")}
         <span>${escapeHtml(message)}</span>
       </span>
     `;
@@ -1018,14 +1019,14 @@ const { admin, auth } = siteConfig.texts;
   const badgeHtml = (u: AdminUser): string => {
     if (u.unlocked) {
       return `<span class="inline-flex items-center gap-1.5 rounded-full border border-loggia-accent/40 bg-gradient-to-r from-loggia-accent/25 via-loggia-accent/20 to-loggia-accent/10 px-3 py-1 text-xs font-black text-loggia-accent shadow-[0_0_12px_rgba(212,175,55,0.35)] animate-pulse">
-        <span>🏆</span>
+        ${icon("trophy", "h-3.5 w-3.5")}
         <span>${escapeHtml(u.current_prize || "Premio Listo")}</span>
       </span>`;
     }
     if (u.visited_today) {
-      return `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-accent/30 bg-loggia-accent/10 px-3 py-1 text-xs font-semibold text-loggia-accent">✓ Asistió hoy</span>`;
+      return `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-accent/30 bg-loggia-accent/10 px-3 py-1 text-xs font-semibold text-loggia-accent">${icon("check", "h-3 w-3")} Asistió hoy</span>`;
     }
-    return `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-text/10 bg-loggia-text/5 px-2.5 py-0.5 text-xs font-medium text-loggia-muted">⏳ Pendiente</span>`;
+    return `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-text/10 bg-loggia-text/5 px-2.5 py-0.5 text-xs font-medium text-loggia-muted">${icon("loader-circle", "h-3 w-3")} Pendiente</span>`;
   };
 
   const rowHtml = (u: AdminUser): string => {
@@ -1062,7 +1063,7 @@ const { admin, auth } = siteConfig.texts;
           <span class="text-loggia-text font-medium">${escapeHtml(u.phone_number || "—")}</span>
           ${
             waLink
-              ? `<a href="${escapeHtml(waLink)}" target="_blank" rel="noopener noreferrer" title="Escribir por WhatsApp" class="text-loggia-accent hover:text-loggia-accent transition-colors">💬</a>`
+              ? `<a href="${escapeHtml(waLink)}" target="_blank" rel="noopener noreferrer" title="Escribir por WhatsApp" class="inline-flex text-loggia-accent hover:text-loggia-accent transition-colors">${icon("message-circle", "h-4 w-4")}</a>`
               : ""
           }
         </div>
@@ -1073,7 +1074,7 @@ const { admin, auth } = siteConfig.texts;
       <td class="px-5 py-4 text-center">
         <div class="inline-flex flex-col items-center gap-1">
           <span class="inline-flex items-center gap-1.5 rounded-full border border-loggia-accent/35 bg-loggia-accent/10 px-2.5 py-0.5 text-xs font-black text-loggia-accent">
-            <span>${escapeHtml(u.current_icon || "🍺")}</span>
+            <span class="text-loggia-accent">${rewardIcon(u.cycle || 1, "h-4 w-4")}</span>
             <span>Ciclo ${u.cycle || 1}/5</span>
           </span>
           <span class="text-xs font-bold text-loggia-text truncate max-w-[140px]">
@@ -1104,14 +1105,14 @@ const { admin, auth } = siteConfig.texts;
       <td class="px-5 py-4 text-right">
         ${
           u.visited_today
-            ? `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-accent/20 bg-loggia-accent/5 px-3 py-1.5 text-xs font-bold text-loggia-accent/80">✓ Registrado</span>`
+            ? `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-accent/20 bg-loggia-accent/5 px-3 py-1.5 text-xs font-bold text-loggia-accent/80">${icon("check", "h-3 w-3")} Registrado</span>`
             : `<button
                 type="button"
                 data-claim="${u.id}"
                 data-name="${escapeHtml(u.first_name || u.email)}"
                 class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-loggia-accent to-loggia-accent px-4 py-1.5 text-xs font-bold text-loggia-bg shadow-sm transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
               >
-                <span>🍺</span>
+                ${icon("beer", "h-3.5 w-3.5")}
                 <span>Registrar Visita</span>
               </button>`
         }
@@ -1132,7 +1133,7 @@ const { admin, auth } = siteConfig.texts;
         <tr>
           <td colspan="6" class="px-5 py-16 text-center text-loggia-muted">
             <div class="flex flex-col items-center justify-center gap-2">
-              <span class="text-3xl">🔍</span>
+              <svg class="h-8 w-8 text-loggia-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <span class="text-sm font-semibold text-loggia-text">No se encontraron clientes</span>
               <span class="text-xs text-loggia-muted">Prueba cambiando los términos de búsqueda o el filtro seleccionado.</span>
             </div>
@@ -1204,7 +1205,7 @@ const { admin, auth } = siteConfig.texts;
     const id = Number(button.dataset.claim);
     const clientName = button.dataset.name ?? "Cliente";
     button.disabled = true;
-    button.innerHTML = `<span>⏳</span><span>Registrando…</span>`;
+    button.innerHTML = `${icon("loader-circle", "h-3.5 w-3.5 animate-spin")}<span>Registrando…</span>`;
 
     try {
       const response = await fetch(
@@ -1424,9 +1425,9 @@ const { admin, auth } = siteConfig.texts;
     }
     menuFeedback.innerHTML = `
       <div class="rounded-xl border ${
-        isError ? "border-red-500/40 bg-red-500/10 text-red-300" : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+        isError ? "border-loggia-text/20 bg-loggia-text/5 text-loggia-muted" : "border-loggia-accent/40 bg-loggia-accent/10 text-loggia-accent"
       } px-4 py-2 text-xs font-semibold flex items-center gap-2">
-        <span>${isError ? "⚠️" : "✓"}</span>
+        ${isError ? icon("triangle-alert", "h-3.5 w-3.5") : icon("check", "h-3.5 w-3.5")}
         <span>${escapeHtml(msg)}</span>
       </div>
     `;
@@ -1535,7 +1536,7 @@ const { admin, auth } = siteConfig.texts;
               }
             </td>
             <td class="py-3 px-4 text-xs text-loggia-muted whitespace-nowrap">
-              <span>${item.category_icon || "🍽️"}</span>
+              <span>${icon(iconKeyForCategory(item.category_name || ""), "h-4 w-4")}</span>
               <span class="ml-1">${escapeHtml(item.category_name || "General")}</span>
             </td>
             <td class="py-3 px-4 text-xs font-black text-loggia-accent whitespace-nowrap">
@@ -1548,11 +1549,11 @@ const { admin, auth } = siteConfig.texts;
                 data-current-avail="${isAvail}"
                 class="toggle-avail-btn inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer ${
                   isAvail
-                    ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20"
-                    : "border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20"
+                    ? "border border-loggia-accent/40 bg-loggia-accent/10 text-loggia-accent hover:bg-loggia-accent/20"
+                    : "border border-loggia-text/20 bg-loggia-text/5 text-loggia-muted hover:bg-loggia-text/10"
                 }"
               >
-                <span>${isAvail ? "✓" : "✕"}</span>
+                ${isAvail ? icon("check", "h-3.5 w-3.5") : icon("x", "h-3.5 w-3.5")}
                 <span>${isAvail ? "Disponible" : "Agotado"}</span>
               </button>
             </td>
@@ -1563,14 +1564,14 @@ const { admin, auth } = siteConfig.texts;
                   data-edit-item-id="${item.id}"
                   class="edit-item-btn rounded-lg border border-loggia-text/15 bg-loggia-text/5 px-2.5 py-1 text-xs font-semibold text-loggia-text hover:border-loggia-accent hover:text-loggia-accent transition-colors cursor-pointer"
                 >
-                  ✏️ Editar
+                  ${icon("pencil", "h-3.5 w-3.5")} Editar
                 </button>
                 <button
                   type="button"
                   data-delete-item-id="${item.id}"
-                  class="delete-item-btn rounded-lg border border-red-500/20 bg-red-500/5 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                  class="delete-item-btn rounded-lg border border-loggia-text/20 bg-loggia-text/5 px-2.5 py-1 text-xs font-semibold text-loggia-muted hover:bg-loggia-text/5 transition-colors cursor-pointer"
                 >
-                  🗑️
+                  ${icon("trash-2", "h-3.5 w-3.5")}
                 </button>
               </div>
             </td>
@@ -1808,7 +1809,7 @@ const { admin, auth } = siteConfig.texts;
           <td class="py-3 px-4 text-center">
             ${
               c.is_active
-                ? '<span class="inline-flex rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">Activa</span>'
+                ? '<span class="inline-flex rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-2.5 py-0.5 text-[10px] font-bold text-loggia-accent">Activa</span>'
                 : '<span class="inline-flex rounded-full border border-loggia-text/15 bg-loggia-text/5 px-2.5 py-0.5 text-[10px] font-bold text-loggia-muted">Oculta</span>'
             }
           </td>
@@ -1819,14 +1820,14 @@ const { admin, auth } = siteConfig.texts;
                 data-edit-category-id="${c.id}"
                 class="edit-category-btn rounded-lg border border-loggia-text/15 bg-loggia-text/5 px-2.5 py-1 text-xs font-semibold text-loggia-text hover:border-loggia-accent hover:text-loggia-accent transition-colors cursor-pointer"
               >
-                ✏️ Editar
+                ${icon("pencil", "h-3.5 w-3.5")} Editar
               </button>
               <button
                 type="button"
                 data-delete-category-id="${c.id}"
-                class="delete-category-btn rounded-lg border border-red-500/20 bg-red-500/5 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                class="delete-category-btn rounded-lg border border-loggia-text/20 bg-loggia-text/5 px-2.5 py-1 text-xs font-semibold text-loggia-muted hover:bg-loggia-text/5 transition-colors cursor-pointer"
               >
-                🗑️
+                ${icon("trash-2", "h-3.5 w-3.5")}
               </button>
             </div>
           </td>
@@ -1863,9 +1864,9 @@ const { admin, auth } = siteConfig.texts;
     }
     categoryFeedback.innerHTML = `
       <div class="rounded-xl border ${
-        isError ? "border-red-500/40 bg-red-500/10 text-red-300" : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+        isError ? "border-loggia-text/20 bg-loggia-text/5 text-loggia-muted" : "border-loggia-accent/40 bg-loggia-accent/10 text-loggia-accent"
       } px-4 py-2 text-xs font-semibold flex items-center gap-2">
-        <span>${isError ? "⚠️" : "✓"}</span>
+        ${isError ? icon("triangle-alert", "h-3.5 w-3.5") : icon("check", "h-3.5 w-3.5")}
         <span>${escapeHtml(msg)}</span>
       </div>
     `;

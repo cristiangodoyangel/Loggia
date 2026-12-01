@@ -16,6 +16,7 @@ from .serializers import (
     RegisterSerializer,
     ReservationSerializer,
     UserSerializer,
+    UserUpdateSerializer,
 )
 from .throttles import ReservationRateThrottle
 from .utils import get_admin_user_data, get_reward_status
@@ -107,6 +108,12 @@ class CurrentUserView(APIView):
 
     def get(self, request):
         return Response(UserSerializer(request.user).data)
+
+    def patch(self, request):
+        serializer = UserUpdateSerializer(request.user, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        return Response(UserSerializer(user).data)
 
 
 from .management.commands.seed_menu import MENU_DATA

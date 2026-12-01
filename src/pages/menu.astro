@@ -11,6 +11,13 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
 
 <Layout title={pageTitle} description={pageDesc}>
   <section class="relative isolate overflow-hidden bg-loggia-bg min-h-screen pb-28">
+    <!-- Subtle golden lines pattern -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 -z-10"
+      style="background-image: repeating-linear-gradient(45deg, rgba(212,175,55,0.02) 0, rgba(212,175,55,0.02) 1px, transparent 1px, transparent 44px);"
+    ></div>
+
     <!-- Ambient Golden Glow behind header -->
     <div
       class="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-loggia-accent/15 via-loggia-accent/5 to-transparent blur-3xl"
@@ -282,7 +289,7 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
   const categoryDropdownBtn = document.getElementById("category-dropdown-btn") as HTMLButtonElement;
   const categoryDropdownLabel = document.getElementById("category-dropdown-label") as HTMLSpanElement;
   const categoryDropdownPanel = document.getElementById("category-dropdown-panel") as HTMLDivElement;
-  const categoryDropdownChevron = document.getElementById("category-dropdown-chevron") as SVGElement;
+  const categoryDropdownChevron = document.getElementById("category-dropdown-chevron") as HTMLElement;
   const emptyFilterEl = document.getElementById("menu-empty-filter") as HTMLDivElement;
   const searchInput = document.getElementById("menu-search-input") as HTMLInputElement;
 

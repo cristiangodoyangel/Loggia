@@ -30,8 +30,19 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="border-t border-loggia-text/5">
-    <div class="mx-auto flex max-w-5xl items-center justify-center px-4 py-4 sm:px-6">
-      <p class="text-xs text-loggia-muted">© {year} {name}. Todos los derechos reservados.</p>
+    <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-loggia-muted sm:flex-row sm:px-6">
+      <p>© {year} {name}. Todos los derechos reservados.</p>
+      <p>
+        Desarrollado por{' '}
+        <a
+          href="https://www.cgasistemas.cl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-colors hover:text-loggia-accent"
+        >
+          www.cgasistemas.cl
+        </a>
+      </p>
     </div>
   </div>
 </footer>

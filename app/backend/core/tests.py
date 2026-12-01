@@ -227,6 +227,30 @@ class AuthApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data['email'], 'cliente@loggia.cl')
 
+    def test_me_patch_updates_profile(self):
+        user = make_user()
+        self.client.force_authenticate(user=user)
+        response = self.client.patch(ME_ENDPOINT, {
+            'first_name': 'Nombre Editado',
+            'phone_number': '+56987654321',
+            'birth_date': '1995-06-15',
+        }, format='json')
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data['first_name'], 'Nombre Editado')
+        user.refresh_from_db()
+        self.assertEqual(user.first_name, 'Nombre Editado')
+        self.assertEqual(user.phone_number, '+56987654321')
+
+    def test_me_patch_requires_auth(self):
+        response = self.client.patch(ME_ENDPOINT, {'first_name': 'X'}, format='json')
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_me_patch_rejects_underage(self):
+        user = make_user()
+        self.client.force_authenticate(user=user)
+        response = self.client.patch(ME_ENDPOINT, {'birth_date': '2015-01-01'}, format='json')
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
     def test_refresh_valid_token_returns_new_access(self):
         make_user()
         login = self.client.post(LOGIN_ENDPOINT, {

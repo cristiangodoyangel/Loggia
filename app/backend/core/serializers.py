@@ -105,6 +105,19 @@ class UserSerializer(serializers.ModelSerializer):
         )
 
 
+class UserUpdateSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CustomUser
+        fields = ('first_name', 'phone_number', 'birth_date')
+
+    def validate_birth_date(self, value):
+        today = date.today()
+        age = today.year - value.year - ((today.month, today.day) < (value.month, value.day))
+        if age < 18:
+            raise serializers.ValidationError('Debes ser mayor de 18 años.')
+        return value
+
+
 class RewardStatusSerializer(serializers.Serializer):
     cycle = serializers.IntegerField(default=1)
     total_cycles = serializers.IntegerField(default=5)
