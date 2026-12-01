@@ -73,7 +73,7 @@ class MenuItem(models.Model):
     category = models.ForeignKey(MenuCategory, on_delete=models.CASCADE, related_name='items')
     name = models.CharField(max_length=150)
     description = models.TextField(blank=True)
-    price = models.PositiveIntegerField(help_text='Precio en CLP')
+    price = models.PositiveIntegerField(null=True, blank=True, help_text='Precio en CLP (vacío = cortesía)')
     image_url = models.CharField(max_length=500, blank=True)
     badge = models.CharField(max_length=50, blank=True, help_text='Ej: Popular, De la casa, Nuevo, Veggie')
     is_available = models.BooleanField(default=True)

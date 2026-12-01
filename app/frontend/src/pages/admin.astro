@@ -683,12 +683,11 @@ const { admin, auth } = siteConfig.texts;
 
             <div>
               <label for="modal-item-price" class="mb-1 block text-xs font-semibold text-loggia-text">
-                Precio (CLP) *
+                Precio (CLP) <span class="text-loggia-muted">(vacío = cortesía)</span>
               </label>
               <input
                 id="modal-item-price"
                 type="number"
-                required
                 min="0"
                 step="100"
                 placeholder="Ej: 4900"
@@ -1357,7 +1356,7 @@ const { admin, auth } = siteConfig.texts;
     category_icon: string;
     name: string;
     description: string;
-    price: number;
+    price: number | null;
     image_url: string;
     badge: string;
     is_available: boolean;
@@ -1407,7 +1406,8 @@ const { admin, auth } = siteConfig.texts;
   const modalItemCancel = document.getElementById("modal-item-cancel") as HTMLButtonElement;
   const modalItemSubmit = document.getElementById("modal-item-submit") as HTMLButtonElement;
 
-  const formatCLP = (price: number) => {
+  const formatCLP = (price: number | null) => {
+    if (price === null || price === undefined) return "Cortesía";
     return new Intl.NumberFormat("es-CL", {
       style: "currency",
       currency: "CLP",
@@ -1668,7 +1668,7 @@ const { admin, auth } = siteConfig.texts;
       modalItemId.value = String(item.id);
       modalItemName.value = item.name;
       modalItemCat.value = String(item.category);
-      modalItemPrice.value = String(item.price);
+      modalItemPrice.value = item.price === null || item.price === undefined ? "" : String(item.price);
       modalItemBadge.value = item.badge || "";
       modalItemDesc.value = item.description || "";
       modalItemAvailable.checked = item.is_available;
@@ -1704,7 +1704,7 @@ const { admin, auth } = siteConfig.texts;
     const payload = {
       name: modalItemName.value.trim(),
       category: Number(modalItemCat.value),
-      price: Number(modalItemPrice.value),
+      price: modalItemPrice.value.trim() === "" ? null : Number(modalItemPrice.value),
       badge: modalItemBadge.value.trim(),
       description: modalItemDesc.value.trim(),
       is_available: modalItemAvailable.checked,

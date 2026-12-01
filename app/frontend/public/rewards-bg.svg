@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a1a"/>
+      <stop offset="100%" stop-color="#0d0d0d"/>
+    </linearGradient>
+    <linearGradient id="beer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2c14e"/>
+      <stop offset="100%" stop-color="#d4af37"/>
+    </linearGradient>
+    <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2f0eb"/>
+    </linearGradient>
+    <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0a13c"/>
+      <stop offset="100%" stop-color="#c9842a"/>
+    </linearGradient>
+    <linearGradient id="cheese" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5d76e"/>
+      <stop offset="100%" stop-color="#e9c04a"/>
+    </linearGradient>
+
+    <g id="beer-mug">
+      <ellipse cx="100" cy="40" rx="62" ry="14" fill="#f2f0eb" opacity="0.95"/>
+      <path d="M38 44 L62 176 Q100 190 138 176 L162 44 Z" fill="url(#beer)"/>
+      <ellipse cx="100" cy="44" rx="62" ry="14" fill="url(#foam)"/>
+      <path d="M138 60 Q186 58 194 96 Q200 132 172 150 Q168 120 170 96 Q172 74 138 72 Z" fill="#f2f0eb" opacity="0.55"/>
+      <path d="M138 64 Q182 62 190 96 Q196 128 170 146" fill="none" stroke="#f2f0eb" stroke-width="8" opacity="0.7"/>
+      <ellipse cx="100" cy="182" rx="44" ry="8" fill="#d4af37" opacity="0.5"/>
+      <path d="M52 46 L60 168" stroke="#ffffff" stroke-width="4" opacity="0.35" stroke-linecap="round"/>
+    </g>
+
+    <g id="pizza-slice">
+      <path d="M40 200 A140 140 0 0 1 300 90 L40 200 Z" fill="url(#crust)"/>
+      <path d="M48 200 A128 128 0 0 1 290 96 L48 200 Z" fill="url(#cheese)"/>
+      <path d="M40 200 A140 140 0 0 1 300 90" fill="none" stroke="#a9641c" stroke-width="12"/>
+      <circle cx="120" cy="176" r="16" fill="#b03a2e"/>
+      <circle cx="175" cy="150" r="16" fill="#b03a2e"/>
+      <circle cx="225" cy="124" r="16" fill="#b03a2e"/>
+      <circle cx="200" cy="150" r="9" fill="#8f2f24"/>
+      <circle cx="150" cy="186" r="9" fill="#8f2f24"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bgGrad)"/>
+
+  <g opacity="0.9">
+    <use href="#beer-mug" transform="translate(120 120) scale(1.3)"/>
+    <use href="#beer-mug" transform="translate(700 60) scale(1.0)"/>
+    <use href="#beer-mug" transform="translate(980 360) scale(0.85)"/>
+    <use href="#pizza-slice" transform="translate(360 420) scale(1.15)"/>
+    <use href="#pizza-slice" transform="translate(60 460) scale(0.9)"/>
+    <use href="#pizza-slice" transform="translate(820 560) scale(0.95)"/>
+  </g>
+
+  <g opacity="0.12" fill="none" stroke="#d4af37" stroke-width="2">
+    <circle cx="1040" cy="180" r="80"/>
+    <circle cx="160" cy="700" r="110"/>
+    <circle cx="560" cy="40" r="60"/>
+  </g>
+</svg>

@@ -1,0 +1,244 @@
+{
+  "restaurant": "Club Loggia",
+  "categories": [
+    {
+      "name": "PIZZA",
+      "items": [
+        { "name": "CABRA LOCA", "description": "Pomodoro, Mozzarella, alcachofa, cebolla morada, queso cabra. (opcional Albahaca o...", "price": 14900 },
+        { "name": "CHILENCIS", "description": "Pomodoro, Mozzarella, Chorizo, Cebolla irish red, pimenton rojo, BBQ", "price": 12900 },
+        { "name": "CICCILIANA", "description": "Pomodoro, Mozarrella, Jamon serrano, rucula, Tomate cherry, Alioli.", "price": 14900 },
+        { "name": "IPA QUE PICA", "description": "Pomodoro, Mozarrella, Pollo en salsa ipa citrica, champiñones, jalapeños, choclo.", "price": 14900 },
+        { "name": "IRISH MECHADA PALTA", "description": "Pomodoro, Mozzarella, Mechda en salsa Irish, Palta, tocino.", "price": 14900 },
+        { "name": "MARGARETTI", "description": "Pomodoro, Mozzarella, Albahaca", "price": 11900 },
+        { "name": "NAPOLI", "description": "Pomodoro, Mozarrella, Jamon pierna cocido, Tomate cherry.", "price": 11900 },
+        { "name": "PAPAYERA", "description": "Pomodoro, Mozzarella, tomate Cherry asado y chutney papaya.", "price": 14900 },
+        { "name": "VERDE PERONI", "description": "Pomodoro, Mozzarella, Peperoni, Tocino.", "price": 13900 }
+      ]
+    },
+    {
+      "name": "SANDWICH",
+      "items": [
+        { "name": "CASI GRINGA", "description": "Queso Chedar, Tocino, Cebolla Iris red, lechuga hidroponica pepino encurtido.", "price": 12900 },
+        { "name": "CHACAREBRIO", "description": "Poroto verde, jalapeño, Tomate.", "price": 11900 },
+        { "name": "ITALIANI", "description": "Tomate, Palta, mayo.", "price": 11900 },
+        { "name": "VARIOS LUCOS", "description": "Mucho queso", "price": 11900 },
+        { "name": "LA TRINI", "description": "Champiñones bbq, tomate planchado, lechuga hidroponica, zucchini....", "price": 10900 },
+        { "name": "hamburguesa Extra", "description": "hamburguesa Extra", "price": 3500 }
+      ]
+    },
+    {
+      "name": "PICOTEOS",
+      "items": [
+        { "name": "ENSALADA", "description": "ENSALADA", "price": 12500 },
+        { "name": "PAPA CARNIVORA", "description": "papa 700 carne mechada, cebollin/ajo crispi.", "price": 13900 },
+        { "name": "PAPA CLASICA", "description": "papa 700", "price": 8900 },
+        { "name": "MIX DE EMPANADA", "description": "2 napolitana, 2mechada queso, 2 queso cabra, albahaca,chery.", "price": 9900 },
+        { "name": "PAPA CHEDAR", "description": "papa 700 salsa chedar y tocino, cebollin.", "price": 12900 },
+        { "name": "PAPA POLLO", "description": "papa 700, queso, cebolla irish, pollo salsa citrica, provenzal", "price": 13900 },
+        { "name": "POLLO CRISPY", "description": "crispy de pollo, soya y ananaky.", "price": 10900 },
+        { "name": "QUESADILLAS BIEN CHIDAS", "description": "masa de pizza, pollo en salsa citrica, queso y quacamole/salsa verde.", "price": 10900 },
+        { "name": "QUESADILLAS CALLAMPA", "description": "champiñon, queso, guacamole/salsa verde.", "price": 10900 }
+      ]
+    },
+    {
+      "name": "SANDWICH DE TEMPORADA",
+      "items": [
+        { "name": "CHELERO", "description": "Pan Sopaipilla, mechada, Palta, cebolla y pimenton caramelizado.", "price": 13900 }
+      ]
+    },
+    {
+      "name": "BAR - MOCKTAIL",
+      "items": [
+        { "name": "Detox", "description": "Piña, Albahaca, limón y soda.", "price": 6500 },
+        { "name": "Mango Free", "description": "Sandia, mango, limón borde de tajín.", "price": 6500 },
+        { "name": "Mary bloody", "description": "Jugo de tomate, pepino, limón, sal de apio.", "price": 6500 },
+        { "name": "Papaya pop", "description": "Jugo de papaya, jugo de mango, jugo de limón. (Palomita salada)", "price": 7500 },
+        { "name": "Rubi", "description": "Syrup de frambuesa, frutilla, limón, fentimans rosse", "price": 6500 },
+        { "name": "Tonicafé", "description": "Cold brew de café, frambuesa, miel y tónica", "price": 6500 }
+      ]
+    },
+    {
+      "name": "BAR - DE AUTOR",
+      "items": [
+        { "name": "Elqui Real", "description": "Cerveza Belgian Strong, Licor de sauco y jugo de uva.", "price": 8500 },
+        { "name": "Ipa Brava", "description": "Cerveza IPA, Tequila, Mango y Tajin.", "price": 8000 },
+        { "name": "Noche Pirata", "description": "Cerveza Milky Stout, Ron añejo, Biter de cacao y naranja.", "price": 8500 },
+        { "name": "Papaya CLub", "description": "Cerveza Kolsch, Papaya, pisco y limón.", "price": 8000 },
+        { "name": "Roja Prohibida", "description": "Cerveza Irish Red, Bourbon de manzana asada", "price": 8500 }
+      ]
+    },
+    {
+      "name": "BAR - SCHOP 500",
+      "items": [
+        { "name": "Blondie 500", "description": "Cerveza a base de maltas pilsen, cuerpo ligero, notas frutales, amargor moderado...", "price": 5000 },
+        { "name": "CHELADA", "description": "CHELADA", "price": 1000 },
+        { "name": "Ipa 500", "description": "Cerveza tipo Ale, refrescante con intensidad en amargor y aromas citricos.", "price": 5000 },
+        { "name": "Lily 500", "description": "Cerveza de perfil maltoso, con toques de caramelo, amargor suave, final seco y...", "price": 5000 },
+        { "name": "Kolsh 500", "description": "Cerveza rubia tipo ale, refrescante y equilibrada. Sueves notas de malta, lúpulo..", "price": 5000 },
+        { "name": "Milky 500", "description": "Cerveza oscura con toques a café y chocolate. Cuerpo y espuma consistentes...", "price": 5000 }
+      ]
+    },
+    {
+      "name": "BAR - SCHOP 1L",
+      "items": [
+        { "name": "Blondie 1000", "description": "Cerveza a base de maltas pilsen, cuerpo ligero, notas frutales, amargor moderado...", "price": 9000 },
+        { "name": "Ipa 1000", "description": "Cerveza tipo Ale, refrescante con intensidad en amargor y aromas citricos.", "price": 9000 },
+        { "name": "Kolsh 1000", "description": "Cerveza rubia tipo ale, refrescante y equilibrada. Sueves notas de malta, lúpulo...", "price": 9000 },
+        { "name": "Lily 1000", "description": "Cerveza de perfil maltoso, con toques de caramelo, amargor suave, final seco y...", "price": 9000 },
+        { "name": "Milky 1000", "description": "Cerveza oscura con toques a café y chocolate. Cuerpo y espuma consistentes.....", "price": 9000 }
+      ]
+    },
+    {
+      "name": "BAR - CLASICOS",
+      "items": [
+        { "name": "Aperol", "description": "Aperol, espumante brut y soda", "price": 6500 },
+        { "name": "Catedral", "description": "Catedral", "price": 8900 },
+        { "name": "Caipiriña", "description": "Cachaca, limon y almibar simple", "price": 6000 },
+        { "name": "Clavo Oxidado", "description": "Bourbon y Drambuie.", "price": 8000 },
+        { "name": "Daiquiri", "description": "Ron blanco, jugo de limon, almibar simple.", "price": 6000 },
+        { "name": "Dry Marini", "description": "vermouth extra dry, gin Bickens y aceitunas sevillanas.", "price": 7400 },
+        { "name": "Espresso Martini", "description": "Vodka, Licor de café, almibar simple y café espreso.", "price": 7400 },
+        { "name": "Gin Tonic", "description": "Gin Bickens y tonica", "price": 6500 },
+        { "name": "Margarita", "description": "Tequila, Triple sec, jugo de limon, borde de sal", "price": 7500 },
+        { "name": "Mojito Cubano", "description": "Ron blanco, jugo de limon, almibar simple, soda y menta fresca", "price": 6400 },
+        { "name": "Moscow mule", "description": "Vodka, jugo de limon y fermentado de jengibre", "price": 7400 },
+        { "name": "Negroni", "description": "Gin bickens, vermouth rosso y campari", "price": 7400 },
+        { "name": "Old Fashioned", "description": "Bourbon, Angostura y azucar rubia.", "price": 7400 },
+        { "name": "PISCO SOUR", "description": "PISCO SOUR", "price": 4500 },
+        { "name": "Paloma", "description": "Tequila, jugo de pomelo y jugo de limon con borde de tajin", "price": 7500 },
+        { "name": "Piña Colada", "description": "Piña Colada", "price": 7500 },
+        { "name": "Ramazzotti", "description": "Ramazzotti, Espumante brut y soda.", "price": 6500 },
+        { "name": "Sauco Spritz", "description": "Sauco Spritz", "price": 8500 },
+        { "name": "Tequila Sunrise", "description": "Tequila, jugo de naranja y granadina.", "price": 7500 },
+        { "name": "Tom Collins", "description": "Gin Bickens, jugo de limon, almibar simple y soda.", "price": 6400 }
+      ]
+    },
+    {
+      "name": "BEBIDAS",
+      "items": [
+        { "name": "AGUA CON GAS", "description": "AGUA CON GAS", "price": 3000 },
+        { "name": "AGUA SIN GAS", "description": "AGUA SINGAS", "price": 3000 },
+        { "name": "Coca-Cola 350", "description": "Coca-Cola 350", "price": 3400 },
+        { "name": "Coca-Ligth 350", "description": "Coca-Ligth 350", "price": 3400 },
+        { "name": "Coca-Zero 350", "description": "Coca-Zero 350", "price": 3400 },
+        { "name": "Fanta 350", "description": "Fanta 350", "price": 3400 },
+        { "name": "Fernecito", "description": "Fernecito", "price": 6500 },
+        { "name": "Jugo", "description": "Jugos de fruta", "price": 3990 },
+        { "name": "Ginger ale 350", "description": "Ginger ale 350", "price": 3400 },
+        { "name": "Limodana", "description": "Jugo de limon, almibar simple y soda", "price": 4800 },
+        { "name": "Limonada menta", "description": "Jugo de limon, almibar simple, menta y soda", "price": 4900 },
+        { "name": "Limonada menta jengibre", "description": "Jugo de limon, almibar simple, menta jengibre y soda", "price": 5000 },
+        { "name": "Red Bull", "description": "Energetica", "price": 3500 },
+        { "name": "Tonica 350", "description": "Tonica 350", "price": 3400 },
+        { "name": "Sprite 350", "description": "Sprite 350", "price": 3400 }
+      ]
+    },
+    {
+      "name": "BAR - CAFETERIA",
+      "items": [
+        { "name": "Espreso", "description": "Espreso", "price": 3900 },
+        { "name": "Té", "description": "Té", "price": 2900 },
+        { "name": "Espreso Doble", "description": "Espreso Doble", "price": 7500 }
+      ]
+    },
+    {
+      "name": "BAR - PROMO SHOP",
+      "items": [
+        { "name": "PISCO PROMO", "description": "PISCO PROMO", "price": 4000 },
+        { "name": "BLONDIE PROMO", "description": "BLONDIE PROMO", "price": 4000 },
+        { "name": "IPA PROMO", "description": "IPA PROMO", "price": 4000 },
+        { "name": "KOLSH PROMO", "description": "KOLSH PROMO", "price": 4000 },
+        { "name": "LILY PROMO", "description": "LILY PROMO", "price": 4000 },
+        { "name": "MILKY PROMO", "description": "MILKY PROMO", "price": 4000 },
+        { "name": "PISCOLA PROMO", "description": "PISCOLA PROMO", "price": 4000 }
+      ]
+    },
+    {
+      "name": "DESTILADOS - PISCOS",
+      "items": [
+        { "name": "Alto del carmen 35", "description": "Alto del carmen 35", "price": 5000 },
+        { "name": "Alto doble destilado 40", "description": "Alto doble destilado 40", "price": 5500 },
+        { "name": "Endemico blend", "description": "Endemico blend", "price": 6000 },
+        { "name": "Mistral Nobel 40", "description": "Mistral Nobel 40", "price": 6000 },
+        { "name": "Somerville", "description": "Somerville", "price": 5000 },
+        { "name": "Mistral 35", "description": "Mistral 35", "price": 5500 },
+        { "name": "Norterra transparente 35", "description": "Norterra transparente 35", "price": 6500 },
+        { "name": "Tololo blue", "description": "Tololo blue", "price": 9000 },
+        { "name": "Waqar", "description": "Waqar", "price": 9000 }
+      ]
+    },
+    {
+      "name": "DESTILADOS - GIN",
+      "items": [
+        { "name": "Bickens", "description": "Bickens", "price": 5500 },
+        { "name": "TROPICAL GIN", "description": "Gin, Maracuya y Redbull", "price": 13500 },
+        { "name": "Hendricks", "description": "Hendricks", "price": 7500 },
+        { "name": "Tanqueray 0.0", "description": "Tanqueray 0.0", "price": 7500 },
+        { "name": "Tanqueray Bosa Nova", "description": "Tanqueray Bosa Nova", "price": 7500 },
+        { "name": "Tanqueray London dry gin", "description": "Tanqueray London dry gin", "price": 7500 },
+        { "name": "Tanqueray Sevilla", "description": "Tanqueray Sevilla", "price": 7500 }
+      ]
+    },
+    {
+      "name": "DESTILADOS - RON",
+      "items": [
+        { "name": "Havana club especial", "description": "Havana club especial", "price": 5900 }
+      ]
+    },
+    {
+      "name": "DESTILADOS - VODKA",
+      "items": [
+        { "name": "Stoli", "description": "Stoli", "price": 4900 },
+        { "name": "Jagermeister", "description": "Jagermeister", "price": 7000 }
+      ]
+    },
+    {
+      "name": "DESTILADOS - WHISKY Y BOURBON",
+      "items": [
+        { "name": "Fireball", "description": "Fireball", "price": 7500 },
+        { "name": "Jack Daniel's Apple", "description": "Jack Daniel's Apple", "price": 7500 },
+        { "name": "Jack Daniel's Honey", "description": "Jack Daniel's Honey", "price": 7500 },
+        { "name": "Jack Daniel's N°7", "description": "Jack Daniel's N°7", "price": 7500 },
+        { "name": "Johnnie Walker Black", "description": "Johnnie Walker Black", "price": 8000 },
+        { "name": "Johnnie Walker Red", "description": "Johnnie Walker Red", "price": 5900 }
+      ]
+    },
+    {
+      "name": "VINOS - VINOS TINTOS",
+      "items": [
+        { "name": "COPA DE VINO", "description": "Tinto o blanco", "price": 4500 },
+        { "name": "OVEJA NEGRA FRANC / CRMENERE", "description": "OVEJA NEGRA FRANC/CRMENERE", "price": 13500 },
+        { "name": "OVEJA NEGRA C/S SYRAH", "description": "OVEJA NEGRA C/S SYRAH", "price": 13500 }
+      ]
+    },
+    {
+      "name": "VINOS - VINOS BLANCOS",
+      "items": [
+        { "name": "OVEJA NEGRA CH/ VIOGNIER", "description": "OVEJA NEGRA CH/VIOGNIER", "price": 13500 },
+        { "name": "OVEJA NEGRA SB", "description": "OVEJA NEGRA SB", "price": 13500 },
+        { "name": "OVEJA NEGRA", "description": "OVEJA NEGRA", "price": 13500 }
+      ]
+    },
+    {
+      "name": "VINOS - COPA ESPUMANTE",
+      "items": [
+        { "name": "Copa de vino", "description": "Copa de vino", "price": 3900 }
+      ]
+    },
+    {
+      "name": "VINOS - BOTELLA ESPUMANTE",
+      "items": [
+        { "name": "ESPUMANTE BRUT", "description": "ESPUMANTE BRUT", "price": 7500 }
+      ]
+    },
+    {
+      "name": "CORTESÍA",
+      "items": [
+        { "name": "Baileys", "description": "Baileys", "price": null },
+        { "name": "COVER MUSICO", "description": "Piscola o Schop", "price": 7000 },
+        { "name": "SALSA EXTRA", "description": "SALSA EXTRA", "price": 800 },
+        { "name": "SOPAIPILLAS CORTESÍA", "description": "SOPAIPILLAS CORTESÍA", "price": null }
+      ]
+    }
+  ]
+}

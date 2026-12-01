@@ -59,24 +59,57 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
           type="button"
           class="inline-flex items-center justify-center gap-2 rounded-2xl border border-loggia-text/15 bg-loggia-surface/80 px-4 py-3 text-xs font-bold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-accent transition-all"
         >
-          <span>📱</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="5" height="5" x="3" y="3" rx="1"></rect>
+            <rect width="5" height="5" x="16" y="3" rx="1"></rect>
+            <rect width="5" height="5" x="3" y="16" rx="1"></rect>
+            <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+            <path d="M21 21v.01"></path>
+            <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+            <path d="M3 12h.01"></path>
+            <path d="M12 3h.01"></path>
+            <path d="M12 16v.01"></path>
+            <path d="M16 12h1"></path>
+            <path d="M21 12v.01"></path>
+            <path d="M12 21v-1"></path>
+          </svg>
           <span>Compartir QR</span>
         </button>
       </div>
     </div>
 
-    <!-- Category Pills Navigation (Sticky) -->
+    <!-- Category Dropdown Navigation (Sticky) -->
     <div class="sticky top-20 z-30 border-y border-loggia-text/10 bg-loggia-bg/95 backdrop-blur-md shadow-lg">
       <div class="mx-auto max-w-5xl px-4 py-3 sm:px-6">
-        <div id="category-pills-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth py-1">
+        <div class="relative">
           <button
+            id="category-dropdown-btn"
             type="button"
-            data-category-id="all"
-            class="category-pill active shrink-0 inline-flex items-center gap-1.5 rounded-full border border-loggia-accent bg-loggia-accent px-4 py-2 text-xs font-black text-loggia-bg transition-all shadow-[0_0_12px_rgba(212,175,55,0.3)]"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            class="inline-flex items-center gap-2 rounded-xl border border-loggia-text/15 bg-loggia-surface/80 px-4 py-2.5 text-sm font-bold text-loggia-text transition-colors hover:border-loggia-accent/40"
           >
-            <span>🍽️</span>
-            <span>Todos</span>
+            <span>☰</span>
+            <span id="category-dropdown-label">Todas las categorías</span>
+            <svg
+              id="category-dropdown-chevron"
+              class="h-4 w-4 text-loggia-muted transition-transform"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
           </button>
+          <div
+            id="category-dropdown-panel"
+            role="listbox"
+            class="absolute left-0 top-full z-40 mt-2 hidden max-h-[60vh] w-72 overflow-y-auto rounded-2xl border border-loggia-text/15 bg-loggia-surface p-1.5 shadow-2xl"
+          ></div>
         </div>
       </div>
     </div>
@@ -167,7 +200,20 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
           ✕
         </button>
 
-        <span class="text-3xl">📱</span>
+        <svg class="mx-auto h-8 w-8 text-loggia-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="5" height="5" x="3" y="3" rx="1"></rect>
+          <rect width="5" height="5" x="16" y="3" rx="1"></rect>
+          <rect width="5" height="5" x="3" y="16" rx="1"></rect>
+          <path d="M21 16h-3a2 2 0 0 0-2 2v3"></path>
+          <path d="M21 21v.01"></path>
+          <path d="M12 7v3a2 2 0 0 1-2 2H7"></path>
+          <path d="M3 12h.01"></path>
+          <path d="M12 3h.01"></path>
+          <path d="M12 16v.01"></path>
+          <path d="M16 12h1"></path>
+          <path d="M21 12v.01"></path>
+          <path d="M12 21v-1"></path>
+        </svg>
         <h3 class="mt-2 text-xl font-black text-loggia-text">Código QR del Menú</h3>
         <p class="mt-1 text-xs text-loggia-muted">
           Escanea para abrir la carta digital en cualquier teléfono.
@@ -210,7 +256,7 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
     category_icon: string;
     name: string;
     description: string;
-    price: number;
+    price: number | null;
     image_url: string;
     badge: string;
     is_available: boolean;
@@ -233,7 +279,10 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
   const menuError = document.getElementById("menu-error") as HTMLDivElement;
   const menuRetryBtn = document.getElementById("menu-retry-btn") as HTMLButtonElement;
   const categoriesList = document.getElementById("menu-categories-list") as HTMLDivElement;
-  const categoryPillsBar = document.getElementById("category-pills-bar") as HTMLDivElement;
+  const categoryDropdownBtn = document.getElementById("category-dropdown-btn") as HTMLButtonElement;
+  const categoryDropdownLabel = document.getElementById("category-dropdown-label") as HTMLSpanElement;
+  const categoryDropdownPanel = document.getElementById("category-dropdown-panel") as HTMLDivElement;
+  const categoryDropdownChevron = document.getElementById("category-dropdown-chevron") as SVGElement;
   const emptyFilterEl = document.getElementById("menu-empty-filter") as HTMLDivElement;
   const searchInput = document.getElementById("menu-search-input") as HTMLInputElement;
 
@@ -245,7 +294,42 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
   const qrUrlText = document.getElementById("qr-url-text") as HTMLParagraphElement;
   const copyQrUrlBtn = document.getElementById("copy-qr-url-btn") as HTMLButtonElement;
 
-  const formatCLP = (price: number) => {
+  const ICON_PATHS: Record<string, string> = {
+    pizza: '<path d="M15 11h.01"/><path d="M11 15h.01"/><path d="M16 16h.01"/><path d="m2 16 20 6-6-20A20 20 0 0 0 2 16"/><path d="M5.71 17.11a17.04 17.04 0 0 1 11.4-11.4"/>',
+    sandwich: '<path d="M3 11v3a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-3"/><path d="M12 19H4a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1h-3.83"/><path d="m3 11 1.29-5.15A2 2 0 0 1 6.23 4h11.54a2 2 0 0 1 1.94 1.85L21 11"/><path d="m8.5 13.5 1.5-1.5 1.5 1.5-1.5 1.5-1.5-1.5"/><path d="m13 13.5 1.5-1.5 1.5 1.5-1.5 1.5-1.5-1.5"/>',
+    utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Z"/><path d="M21 15v7"/>',
+    beer: '<path d="M17 11h1a3 3 0 0 1 0 6h-1"/><path d="M9 12v6"/><path d="M13 12v6"/><path d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"/><path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/>',
+    wine: '<path d="M8 22h8"/><path d="M7 10h10"/><path d="M12 15v7"/><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z"/>',
+    martini: '<path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8Z"/>',
+    coffee: '<path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>',
+    "cup-soda": '<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0"/><path d="m12 8 1-6h2"/>',
+    gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/>',
+    "badge-percent": '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/>',
+  };
+
+  const iconKeyForCategory = (name: string): string => {
+    const n = name.toUpperCase();
+    if (n.includes("PIZZA")) return "pizza";
+    if (n.includes("SANDWICH")) return "sandwich";
+    if (n.includes("SCHOP")) return "beer";
+    if (n.includes("MOCKTAIL") || n.includes("BEBIDA")) return "cup-soda";
+    if (n.includes("AUTOR") || n.includes("CLASICO")) return "martini";
+    if (n.includes("CAFETERIA")) return "coffee";
+    if (n.includes("PROMO")) return "badge-percent";
+    if (n.includes("VINO") || n.includes("ESPUMANTE")) return "wine";
+    if (n.includes("DESTILADO") || n.includes("PISCO") || n.includes("RON") || n.includes("VODKA") || n.includes("WHISKY")) return "wine";
+    if (n.includes("CORTES")) return "gift";
+    return "utensils";
+  };
+
+  const categoryIcon = (name: string, className = "h-5 w-5"): string => {
+    const key = iconKeyForCategory(name);
+    const body = ICON_PATHS[key] ?? ICON_PATHS.utensils;
+    return `<svg class="${className}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  };
+
+  const formatCLP = (price: number | null) => {
+    if (price === null || price === undefined) return "Cortesía";
     return new Intl.NumberFormat("es-CL", {
       style: "currency",
       currency: "CLP",
@@ -263,7 +347,7 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
       if (!res.ok) throw new Error("Error al obtener menú");
       const data = await res.json();
       allCategories = data.categories || [];
-      renderCategoryPills();
+      renderCategoryDropdown();
       renderMenu();
       menuLoading.classList.add("hidden");
     } catch (err) {
@@ -272,49 +356,95 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
     }
   };
 
-  const renderCategoryPills = () => {
-    const dynamicPills = allCategories.map((c) => {
-      const activeClass = currentFilter === String(c.id)
-        ? "border-loggia-accent bg-loggia-accent text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] font-black"
-        : "border-loggia-text/15 bg-loggia-surface text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text font-bold";
+  const closeCategoryDropdown = () => {
+    categoryDropdownPanel?.classList.add("hidden");
+    categoryDropdownBtn?.setAttribute("aria-expanded", "false");
+    categoryDropdownChevron?.classList.remove("rotate-180");
+  };
 
+  const toggleCategoryDropdown = () => {
+    const isOpen = !categoryDropdownPanel?.classList.contains("hidden");
+    if (isOpen) {
+      closeCategoryDropdown();
+    } else {
+      categoryDropdownPanel?.classList.remove("hidden");
+      categoryDropdownBtn?.setAttribute("aria-expanded", "true");
+      categoryDropdownChevron?.classList.add("rotate-180");
+    }
+  };
+
+  const renderCategoryDropdown = () => {
+    const allActive = currentFilter === "all"
+      ? "bg-loggia-accent text-loggia-bg"
+      : "text-loggia-muted hover:bg-loggia-text/5 hover:text-loggia-text";
+
+    const options = allCategories.map((c) => {
+      const isActive = currentFilter === String(c.id);
+      const activeCls = isActive
+        ? "bg-loggia-accent text-loggia-bg"
+        : "text-loggia-muted hover:bg-loggia-text/5 hover:text-loggia-text";
       return `
         <button
           type="button"
+          role="option"
+          aria-selected="${isActive}"
           data-category-id="${c.id}"
-          class="category-pill shrink-0 inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-all ${activeClass}"
+          class="category-option flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-colors ${activeCls}"
         >
-          <span>${c.icon}</span>
-          <span>${c.name}</span>
-          <span class="ml-1 text-[10px] opacity-70">(${c.items?.length || 0})</span>
+          <span class="shrink-0">${categoryIcon(c.name, "h-5 w-5")}</span>
+          <span class="flex-1 truncate">${c.name}</span>
+          <span class="text-[11px] opacity-70">${c.items?.length || 0}</span>
+          ${isActive ? '<span class="text-xs">✓</span>' : ""}
         </button>
       `;
     }).join("");
 
-    const allPillActive = currentFilter === "all"
-      ? "border-loggia-accent bg-loggia-accent text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] font-black"
-      : "border-loggia-text/15 bg-loggia-surface text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text font-bold";
-
-    categoryPillsBar.innerHTML = `
+    categoryDropdownPanel.innerHTML = `
       <button
         type="button"
+        role="option"
+        aria-selected="${currentFilter === "all"}"
         data-category-id="all"
-        class="category-pill shrink-0 inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs transition-all ${allPillActive}"
+        class="category-option flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-colors ${allActive}"
       >
-        <span>🍽️</span>
-        <span>Todos</span>
+        <span class="shrink-0">${categoryIcon("Todos", "h-5 w-5")}</span>
+        <span class="flex-1 truncate">Todas las categorías</span>
+        ${currentFilter === "all" ? '<span class="text-xs">✓</span>' : ""}
       </button>
-      ${dynamicPills}
+      ${options}
     `;
 
-    categoryPillsBar.querySelectorAll<HTMLButtonElement>(".category-pill").forEach((btn) => {
+    categoryDropdownPanel.querySelectorAll<HTMLButtonElement>(".category-option").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentFilter = btn.dataset.categoryId ?? "all";
-        renderCategoryPills();
+        const label = currentFilter === "all"
+          ? "Todas las categorías"
+          : (allCategories.find((c) => String(c.id) === currentFilter)?.name ?? "Categorías");
+        if (categoryDropdownLabel) categoryDropdownLabel.textContent = label;
+        closeCategoryDropdown();
+        renderCategoryDropdown();
         renderMenu();
       });
     });
   };
+
+  categoryDropdownBtn?.addEventListener("click", toggleCategoryDropdown);
+
+  document.addEventListener("click", (event) => {
+    const target = event.target as Node;
+    if (
+      categoryDropdownBtn &&
+      categoryDropdownPanel &&
+      !categoryDropdownBtn.contains(target) &&
+      !categoryDropdownPanel.contains(target)
+    ) {
+      closeCategoryDropdown();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeCategoryDropdown();
+  });
 
   const renderMenu = () => {
     const q = searchQuery.toLowerCase().trim();
@@ -340,48 +470,29 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
             const isAvailable = item.is_available;
             const priceHtml = formatCLP(item.price);
             const badgeHtml = item.badge
-              ? `<span class="inline-flex items-center gap-1 rounded-md border border-loggia-accent/30 bg-loggia-accent/15 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-loggia-accent">${item.badge}</span>`
+              ? `<span class="inline-flex shrink-0 items-center rounded-full border border-loggia-accent/30 bg-loggia-accent/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-loggia-accent">${item.badge}</span>`
+              : "";
+            const outHtml = !isAvailable
+              ? '<span class="inline-flex shrink-0 items-center rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 text-[10px] font-bold text-red-400">Agotado</span>'
               : "";
 
             return `
-              <div class="product-card group relative flex flex-col justify-between rounded-2xl border ${
-                isAvailable
-                  ? "border-loggia-text/10 bg-loggia-surface/70 hover:border-loggia-accent/40 hover:bg-loggia-surface/90"
-                  : "border-loggia-text/5 bg-loggia-surface/30 opacity-60"
-              } p-4 sm:p-5 backdrop-blur-sm transition-all duration-300">
-                <div>
-                  <div class="flex items-start justify-between gap-3">
-                    <h4 class="text-base font-bold text-loggia-text group-hover:text-loggia-accent transition-colors leading-snug">
-                      ${item.name}
-                    </h4>
-                    <span class="shrink-0 text-base font-black text-loggia-accent tracking-tight">
-                      ${priceHtml}
-                    </span>
-                  </div>
-
-                  <div class="mt-1 flex items-center gap-2">
-                    ${badgeHtml}
-                    ${!isAvailable ? '<span class="inline-flex rounded-md border border-red-500/30 bg-red-500/10 px-2 py-0.5 text-[10px] font-bold text-red-400">Agotado por hoy</span>' : ''}
-                  </div>
-
-                  ${
-                    item.description
-                      ? `<p class="mt-2 text-xs text-loggia-muted/90 leading-relaxed">${item.description}</p>`
-                      : ""
-                  }
+              <div class="menu-item group ${isAvailable ? "" : "opacity-50"}">
+                <div class="flex items-baseline gap-2">
+                  <h4 class="text-[15px] font-bold leading-snug text-loggia-text transition-colors group-hover:text-loggia-accent">
+                    ${item.name}
+                  </h4>
+                  <span class="leader flex-1 translate-y-[-3px] border-b border-dotted border-loggia-text/25"></span>
+                  <span class="shrink-0 text-[15px] font-black tabular-nums tracking-tight text-loggia-accent">${priceHtml}</span>
                 </div>
-
-                <div class="mt-4 pt-3 border-t border-loggia-text/5 flex items-center justify-between text-[11px] text-loggia-muted/60">
-                  <span class="flex items-center gap-1">
-                    <span>${cat.icon}</span>
-                    <span>${cat.name}</span>
-                  </span>
-                  ${
-                    isAvailable
-                      ? '<span class="text-emerald-400/80 font-medium flex items-center gap-1">● Disponible</span>'
-                      : '<span class="text-amber-400/70 font-medium">○ Fuera de stock</span>'
-                  }
+                <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                  ${badgeHtml}${outHtml}
                 </div>
+                ${
+                  item.description
+                    ? `<p class="mt-1.5 text-[15px] leading-relaxed text-loggia-muted/80">${item.description}</p>`
+                    : ""
+                }
               </div>
             `;
           })
@@ -389,16 +500,19 @@ const waiterWhatsAppHref = whatsAppMessageUrl(
 
         return `
           <section class="category-section" id="cat-${cat.id}">
-            <div class="mb-5 flex items-center gap-2.5 border-b border-loggia-text/10 pb-3">
-              <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-loggia-accent/10 text-xl border border-loggia-accent/30 shadow-[0_0_10px_rgba(212,175,55,0.15)]">
-                ${cat.icon}
+            <div class="mb-5 flex items-center gap-3">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-loggia-accent/25 bg-loggia-accent/10 text-loggia-accent">
+                ${categoryIcon(cat.name, "h-6 w-6")}
               </span>
-              <div>
-                <h3 class="text-xl font-black text-loggia-text tracking-tight">${cat.name}</h3>
-                <span class="text-[11px] text-loggia-muted">${matchingItems.length} opciones disponibles</span>
+              <div class="min-w-0">
+                <h3 class="text-lg font-black uppercase tracking-wide text-loggia-text sm:text-xl">${cat.name}</h3>
+                <span class="text-[11px] font-medium uppercase tracking-wider text-loggia-muted">
+                  ${matchingItems.length} ${matchingItems.length === 1 ? "producto" : "productos"}
+                </span>
               </div>
+              <span class="hidden h-px flex-1 bg-gradient-to-r from-loggia-accent/40 to-transparent sm:block"></span>
             </div>
-            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2">
+            <div class="grid grid-cols-1 gap-x-12 gap-y-3 lg:grid-cols-2">
               ${itemsCards}
             </div>
           </section>
