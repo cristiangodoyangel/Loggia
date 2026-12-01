@@ -22,7 +22,7 @@ export const productos: Producto[] = [
     descripcion:
       'Selección de lagers, IPA y stout de cervecerías locales y nacionales, servidas a la temperatura justa.',
     imagen: cerveza,
-    alt: 'Pinta de cerveza artesanal servida en Bar Loggia',
+    alt: 'Pinta de cerveza artesanal servida en Club Loggia',
   },
   {
     id: 'pizzas',
@@ -30,7 +30,7 @@ export const productos: Producto[] = [
     descripcion:
       'Masa madre fermentada 48 horas, ingredientes frescos y horneado a la piedra. De la margarita clásica a propuestas de autor.',
     imagen: plato,
-    alt: 'Pizza artesanal horneada a la piedra en Bar Loggia',
+    alt: 'Pizza artesanal horneada a la piedra en Club Loggia',
   },
   {
     id: 'cocteles',
@@ -38,7 +38,7 @@ export const productos: Producto[] = [
     descripcion:
       'Coctelería clásica y de autor con destilados premium, fruta fresca y técnicas de barra contemporáneas.',
     imagen: coctel,
-    alt: 'Cóctel de autor preparado en la barra de Bar Loggia',
+    alt: 'Cóctel de autor preparado en la barra de Club Loggia',
   },
   {
     id: 'tablas',
@@ -54,7 +54,7 @@ export const productos: Producto[] = [
     descripcion:
       'Hamburguesas de carne a la parrilla con pan brioche, quesos fundidos y salsas de elaboración propia.',
     imagen: burguer,
-    alt: 'Hamburguesa artesanal con pan brioche en Bar Loggia',
+    alt: 'Hamburguesa artesanal con pan brioche en Club Loggia',
   },
   {
     id: 'vinos',
@@ -62,7 +62,7 @@ export const productos: Producto[] = [
     descripcion:
       'Vinos chilenos seleccionados, desde cepas emblemáticas hasta etiquetas de autor para maridar tu velada.',
     imagen: vino,
-    alt: 'Copa de vino tinto de la carta de Bar Loggia',
+    alt: 'Copa de vino tinto de la carta de Club Loggia',
   },
   {
     id: 'destilados',
@@ -70,6 +70,6 @@ export const productos: Producto[] = [
     descripcion:
       'Whisky, gin, ron y pisco: una barra de destilados para los paladares más exigentes.',
     imagen: destilados,
-    alt: 'Botellas de destilados premium en la barra de Bar Loggia',
+    alt: 'Botellas de destilados premium en la barra de Club Loggia',
   },
 ];

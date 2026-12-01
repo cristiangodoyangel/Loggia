@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 
-from .models import CustomUser, DailyReward
+from .models import CustomUser, DailyReward, Reservation
 
 
 class CustomUserCreationForm(UserCreationForm):
@@ -40,3 +40,11 @@ class DailyRewardAdmin(admin.ModelAdmin):
     list_display = ('user', 'date', 'points_earned')
     list_filter = ('date',)
     search_fields = ('user__email',)
+
+
+@admin.register(Reservation)
+class ReservationAdmin(admin.ModelAdmin):
+    list_display = ('name', 'email', 'phone', 'date', 'time', 'created_at')
+    list_filter = ('date',)
+    search_fields = ('name', 'email', 'phone')
+    ordering = ('-created_at',)

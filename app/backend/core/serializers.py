@@ -4,7 +4,7 @@ from django.contrib.auth import authenticate
 from django.utils import timezone
 from rest_framework import serializers
 
-from .models import CustomUser
+from .models import CustomUser, MenuCategory, MenuItem, Reservation
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -28,9 +28,27 @@ class RegisterSerializer(serializers.ModelSerializer):
             'accepted_terms',
         )
         extra_kwargs = {
-            'first_name': {'required': True, 'allow_blank': False},
-            'phone_number': {'required': True, 'allow_blank': False},
-            'birth_date': {'required': True},
+            'email': {
+                'required': True,
+                'error_messages': {
+                    'unique': 'Ya existe una cuenta con este correo. Por favor inicia sesión.',
+                    'invalid': 'Ingresa un correo electrónico válido.',
+                },
+            },
+            'first_name': {
+                'required': True,
+                'allow_blank': False,
+                'error_messages': {'required': 'El nombre es obligatorio.', 'blank': 'El nombre no puede estar vacío.'},
+            },
+            'phone_number': {
+                'required': True,
+                'allow_blank': False,
+                'error_messages': {'required': 'El teléfono es obligatorio.', 'blank': 'El teléfono no puede estar vacío.'},
+            },
+            'birth_date': {
+                'required': True,
+                'error_messages': {'required': 'La fecha de nacimiento es obligatoria.', 'invalid': 'Fecha inválida.'},
+            },
         }
 
     def validate(self, attrs):
@@ -98,3 +116,111 @@ class RewardStatusSerializer(serializers.Serializer):
     current_icon = serializers.CharField(required=False)
     current_description = serializers.CharField(required=False)
     all_cycles = serializers.ListField(child=serializers.DictField(), required=False)
+
+
+class MenuItemSerializer(serializers.ModelSerializer):
+    category_name = serializers.CharField(source='category.name', read_only=True)
+    category_icon = serializers.CharField(source='category.icon', read_only=True)
+
+    class Meta:
+        model = MenuItem
+        fields = (
+            'id',
+            'category',
+            'category_name',
+            'category_icon',
+            'name',
+            'description',
+            'price',
+            'image_url',
+            'badge',
+            'is_available',
+            'order',
+            'created_at',
+            'updated_at',
+        )
+
+
+class MenuCategorySerializer(serializers.ModelSerializer):
+    items_count = serializers.IntegerField(source='items.count', read_only=True)
+
+    class Meta:
+        model = MenuCategory
+        fields = (
+            'id',
+            'name',
+            'icon',
+            'order',
+            'is_active',
+            'items_count',
+            'created_at',
+        )
+
+
+class PublicMenuCategorySerializer(serializers.ModelSerializer):
+    items = serializers.SerializerMethodField()
+
+    class Meta:
+        model = MenuCategory
+        fields = (
+            'id',
+            'name',
+            'icon',
+            'order',
+            'items',
+        )
+
+    def get_items(self, obj):
+        available_items = obj.items.filter(is_available=True)
+        return MenuItemSerializer(available_items, many=True).data
+
+
+class ReservationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Reservation
+        fields = (
+            'id',
+            'name',
+            'email',
+            'phone',
+            'date',
+            'time',
+            'comments',
+            'created_at',
+        )
+        read_only_fields = ('id', 'created_at')
+        extra_kwargs = {
+            'name': {
+                'required': True,
+                'allow_blank': False,
+                'error_messages': {
+                    'required': 'El nombre es obligatorio.',
+                    'blank': 'El nombre no puede estar vacío.',
+                },
+            },
+            'phone': {
+                'required': True,
+                'allow_blank': False,
+                'error_messages': {
+                    'required': 'El teléfono es obligatorio.',
+                    'blank': 'El teléfono no puede estar vacío.',
+                },
+            },
+            'email': {
+                'required': True,
+                'error_messages': {'required': 'El email es obligatorio.'},
+            },
+            'date': {
+                'required': True,
+                'error_messages': {'required': 'La fecha es obligatoria.'},
+            },
+            'time': {
+                'required': True,
+                'error_messages': {'required': 'La hora es obligatoria.'},
+            },
+        }
+
+    def validate_date(self, value):
+        if value < date.today():
+            raise serializers.ValidationError('La fecha no puede ser pasada.')
+        return value

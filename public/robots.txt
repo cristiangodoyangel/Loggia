@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://barloggia.cl/sitemap-index.xml
+Sitemap: https://loggia.cl/sitemap-index.xml

@@ -1,6 +1,6 @@
 # Guía SEO — Bar Loggia
 
-Guía práctica para dejar el sitio **Bar Loggia** (`https://barloggia.cl`) completamente
+Guía práctica para dejar el sitio **Bar Loggia** (`https://loggia.cl`) completamente
 optimizado para buscadores, SEO local y Google Maps. Está pensada para que cualquier persona
 pueda implementar el SEO del proyecto sin preguntar nada adicional.
 
@@ -16,14 +16,14 @@ pueda implementar el SEO del proyecto sin preguntar nada adicional.
 
 | Dato | Valor actual (placeholder) | Dónde cambiarlo |
 | --- | --- | --- |
-| Dominio | `https://barloggia.cl` | `siteConfig.url` y `astro.config.mjs` |
+| Dominio | `https://loggia.cl` | `siteConfig.url` y `astro.config.mjs` |
 | Teléfono | `+5699999999` | `phoneRaw` en `site.ts` |
 | WhatsApp | `+5699999999` | `whatsappRaw` en `site.ts` |
 | Email | `correo@correo.cl` | `emailRaw` en `site.ts` |
 | Dirección | `Avda Argentina 3256, La Serena` | `siteConfig.address` |
 | Coordenadas | `-29.9028, -71.252` | `siteConfig.address.latitude/longitude` |
 | Redes sociales | cuentas de ejemplo | `siteConfig.social` |
-| `robots.txt` → Sitemap | `https://barloggia.cl/sitemap-index.xml` | `public/robots.txt` |
+| `robots.txt` → Sitemap | `https://loggia.cl/sitemap-index.xml` | `public/robots.txt` |
 
 ⚠️ La **consistencia NAP** (Name, Address, Phone) es crítica: usa exactamente la misma
 dirección y teléfono en el sitio, el JSON-LD, Google Business Profile y los directorios.
@@ -88,7 +88,7 @@ dirección y teléfono en el sitio, el JSON-LD, Google Business Profile y los di
 User-agent: *
 Allow: /
 
-Sitemap: https://barloggia.cl/sitemap-index.xml
+Sitemap: https://loggia.cl/sitemap-index.xml
 ```
 
 ### 2.3 Canonical y meta robots
@@ -123,7 +123,7 @@ Sitemap: https://barloggia.cl/sitemap-index.xml
 ## 3. Google Search Console (paso a paso)
 
 1. Entra en https://search.google.com/search-console.
-2. **Agregar propiedad** → elige **Prefijo de URL** (`https://barloggia.cl/`) o **Dominio**
+2. **Agregar propiedad** → elige **Prefijo de URL** (`https://loggia.cl/`) o **Dominio**
    (recomendado: verifica con DNS).
 3. **Verificar el dominio**: con el método "Dominio", añade el registro TXT/DNS en tu
    proveedor (Cloudflare, GoDaddy, etc.) y pulsa *Verificar*.
@@ -144,7 +144,7 @@ Sitemap: https://barloggia.cl/sitemap-index.xml
 3. **Categoría principal**: `Bar` o `Bar y pub`. Secundarias: `Pizzería`, `Cervecería`.
 4. **Dirección**: `Avda Argentina 3256, La Serena, Coquimbo, Chile` (idéntica a `site.ts`).
 5. **Teléfono**: el mismo `+5699999999` de la web (consistencia NAP).
-6. **Sitio web**: `https://barloggia.cl`.
+6. **Sitio web**: `https://loggia.cl`.
 7. **Horarios**: los mismos de `siteConfig.hours` (Lun–Jue 18–00, Vie–Sáb 18–02:30, Dom 18–00).
 8. **Fotografías**: sube fotos reales del local, la carta y los platos (mejoran el CTR).
 9. **Descripción**: usa la descripción de `siteConfig.description` y menciona La Serena.
@@ -233,11 +233,11 @@ gtag('event', 'generate_lead', { event_category: 'reserva', event_label: 'formul
 ## 8. Indexación
 
 ### 8.1 Comprobar con `site:`
-- Busca en Google: `site:barloggia.cl` para ver qué páginas están indexadas.
-- También `site:barloggia.cl inurl:sitemap` para confirmar.
+- Busca en Google: `site:loggia.cl` para ver qué páginas están indexadas.
+- También `site:loggia.cl inurl:sitemap` para confirmar.
 
 ### 8.2 Solicitar indexación (Search Console)
-1. Ve a *Inspección de URL* y pega `https://barloggia.cl/`.
+1. Ve a *Inspección de URL* y pega `https://loggia.cl/`.
 2. Pulsa *Solicitar indexación* tras publicar o hacer cambios importantes.
 3. Envío del sitemap (sección 3) para que Google descubra las URLs.
 
@@ -335,5 +335,5 @@ gtag('event', 'generate_lead', { event_category: 'reserva', event_label: 'formul
 - [ ] Galería en `src/data/gallery.ts` con fotos reales
 
 ### Indexación
-- [ ] `site:barloggia.cl` devuelve la home
+- [ ] `site:loggia.cl` devuelve la home
 - [ ] Indexación solicitada en Search Console

@@ -143,7 +143,7 @@ const labelClass = 'mb-2 block text-sm font-medium text-loggia-text';
           </span>
           <h3 class="mt-5 text-2xl font-bold text-loggia-text">¡Reserva enviada!</h3>
           <p class="mt-2 text-loggia-muted">
-            Te confirmaremos tu mesa a la brevedad. ¡Gracias por elegir Bar Loggia!
+            Te confirmaremos tu mesa a la brevedad. ¡Gracias por elegir Club Loggia!
           </p>
         </div>
       </div>
@@ -278,7 +278,7 @@ const labelClass = 'mb-2 block text-sm font-medium text-loggia-text';
     const endpoint = form.dataset.endpoint || '';
     const data: Record<string, string> = {};
     new FormData(form).forEach((value, key) => {
-      if (key !== 'website' && key !== 'privacidad') {
+      if (key !== 'privacidad') {
         data[key] = String(value);
       }
     });
@@ -296,8 +296,6 @@ const labelClass = 'mb-2 block text-sm font-medium text-loggia-text';
           body: JSON.stringify(data),
         });
         if (!response.ok) throw new Error('Request failed');
-      } else {
-        await new Promise((resolve) => setTimeout(resolve, 900));
       }
 
       fields?.setAttribute('hidden', '');

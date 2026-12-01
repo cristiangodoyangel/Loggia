@@ -12,6 +12,9 @@ export interface ApiConfig {
     status: string;
     claim: string;
     adminUsers: string;
+    menu: string;
+    adminMenuItems: string;
+    adminMenuCategories: string;
   };
 }
 
@@ -104,7 +107,7 @@ export interface SiteConfig {
 const API_BASE_URL = import.meta.env.PUBLIC_API_URL ?? 'http://localhost:8000/api';
 
 export const siteConfig: SiteConfig = {
-  name: 'Loggia',
+  name: 'Club Loggia',
   tagline: 'Programa de fidelidad',
   description:
     'Suma una visita cada día que nos acompañes y desbloquea una cerveza de regalo al completar tu vaso.',
@@ -117,6 +120,9 @@ export const siteConfig: SiteConfig = {
       status: `${API_BASE_URL}/rewards/status/`,
       claim: `${API_BASE_URL}/rewards/claim/`,
       adminUsers: `${API_BASE_URL}/admin/users/`,
+      menu: `${API_BASE_URL}/menu/`,
+      adminMenuItems: `${API_BASE_URL}/admin/menu/items/`,
+      adminMenuCategories: `${API_BASE_URL}/admin/menu/categories/`,
     },
   },
   rewards: {
@@ -166,6 +172,7 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { label: 'Inicio', href: '/' },
     { label: 'Mi progreso', href: '/dashboard' },
+    { label: 'Menú QR', href: '/menu' },
   ],
   texts: {
     auth: {

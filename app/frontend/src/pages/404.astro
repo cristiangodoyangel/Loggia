@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const title = "Página no encontrada";
+---
+
+<Layout title={title}>
+  <section class="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-loggia-bg px-4">
+    <div
+      class="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[38rem] w-[38rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-loggia-accent/15 via-loggia-accent/5 to-transparent blur-3xl"
+      aria-hidden="true"
+    ></div>
+
+    <div class="mx-auto max-w-xl text-center">
+      <p class="text-7xl font-black text-loggia-accent sm:text-8xl">404</p>
+      <h1 class="mt-4 text-2xl font-black tracking-tight text-loggia-text sm:text-3xl">
+        Página no encontrada
+      </h1>
+      <p class="mx-auto mt-3 max-w-md text-sm text-loggia-muted sm:text-base">
+        La página que buscas no existe o fue movida.
+      </p>
+      <a
+        href="/"
+        class="mt-8 inline-flex items-center justify-center rounded-full bg-loggia-accent px-7 py-3.5 text-base font-semibold text-loggia-bg transition-colors hover:bg-loggia-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+      >
+        Volver al inicio
+      </a>
+    </div>
+  </section>
+</Layout>

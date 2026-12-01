@@ -35,6 +35,10 @@ export interface ApiConfig {
     status: string;
     claim: string;
     adminUsers: string;
+    menu: string;
+    adminMenuItems: string;
+    adminMenuCategories: string;
+    reservations: string;
   };
 }
 
@@ -93,28 +97,28 @@ export interface SiteConfig {
   };
 }
 
-const phoneRaw = '+5699999999';
-const whatsappRaw = '+5699999999';
-const emailRaw = 'correo@correo.cl';
+const phoneRaw = '+56 9 3665 0633';
+const whatsappRaw = '+56 9 3665 0633';
+const emailRaw = 'contacto@loggia.cl';
 
 const toTelHref = (p: string): string => `tel:${p.replace(/[^\d+]/g, '')}`;
 const toWhatsAppHref = (p: string): string =>
   `https://wa.me/${p.replace(/\D/g, '')}`;
 const toMailtoHref = (e: string): string => `mailto:${e}`;
 
-const latitude = -29.9028;
-const longitude = -71.252;
+const latitude = -29.938739;
+const longitude = -71.25034;
 
 const API_BASE_URL =
   import.meta.env.PUBLIC_API_URL ?? 'http://localhost:8000/api';
 
 export const siteConfig: SiteConfig = {
-  name: 'Bar Loggia',
-  legalName: 'Bar Loggia SpA',
-  tagline: 'Cerveza artesanal y pizza al horno',
+  name: 'Club Loggia',
+  legalName: 'Club Loggia SpA',
+  tagline: 'Se parte del club 🍻',
   description:
-    'Bar Loggia es un bar de cerveza artesanal y pizza al horno en La Serena. Reserva tu mesa, disfruta de coctelería de autor, tablas para compartir y un ambiente cálido en el centro de la ciudad.',
-  url: 'https://barloggia.cl',
+    'Club Loggia es un bar de cerveza artesanal y pizza al horno en La Serena. Reserva tu mesa, disfruta de coctelería de autor, tablas para compartir y un ambiente cálido en Avenida Cuatro Esquinas 1201.',
+  url: 'https://loggia.cl',
   logo: '/logo.png',
   favicon: '/favicon.svg',
   ogImage: '/logo.png',
@@ -126,9 +130,9 @@ export const siteConfig: SiteConfig = {
   },
 
   address: {
-    street: 'Avda Argentina 3256',
+    street: 'Avenida Cuatro Esquinas 1201',
     city: 'La Serena',
-    region: 'Coquimbo',
+    region: 'Región de Coquimbo',
     country: 'Chile',
     postalCode: '1700000',
     latitude,
@@ -136,39 +140,36 @@ export const siteConfig: SiteConfig = {
   },
 
   hours: [
-    { days: 'Lunes a Jueves', time: '18:00 – 00:00' },
-    { days: 'Viernes y Sábado', time: '18:00 – 02:30' },
-    { days: 'Domingo', time: '18:00 – 00:00' },
+    { days: 'Miércoles y Jueves', time: '18:00 – 02:00 hrs' },
+    { days: 'Viernes y Sábado', time: '13:00 – 02:00 hrs' },
+    { days: 'Domingo a Martes', time: 'CERRADO' },
   ],
 
   openingHoursSpecification: [
     {
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      dayOfWeek: ['Wednesday', 'Thursday'],
       opens: '18:00',
-      closes: '00:00',
+      closes: '02:00',
     },
     {
       dayOfWeek: ['Friday', 'Saturday'],
-      opens: '18:00',
-      closes: '02:30',
-    },
-    {
-      dayOfWeek: ['Sunday'],
-      opens: '18:00',
-      closes: '00:00',
+      opens: '13:00',
+      closes: '02:00',
     },
   ],
 
   social: [
-    { name: 'Instagram', href: 'https://www.instagram.com/barloggia' },
-    { name: 'Facebook', href: 'https://www.facebook.com/barloggia' },
-    { name: 'TikTok', href: 'https://www.tiktok.com/@barloggia' },
+    { name: 'Instagram', href: 'https://www.instagram.com/club.loggia/' },
+    {
+      name: 'Facebook',
+      href: 'https://www.facebook.com/profile.php?id=61595625590828',
+    },
   ],
 
   seo: {
-    title: 'Bar Loggia | Bar de Cerveza Artesanal y Pizza en La Serena, Chile',
+    title: 'Club Loggia | Bar de Cerveza Artesanal y Pizza en La Serena, Chile',
     description:
-      'Bar Loggia, bar de cerveza artesanal y pizza al horno en La Serena, Chile. Reserva tu mesa, coctelería de autor y tablas para compartir. Avda Argentina 3256.',
+      'Club Loggia, bar de cerveza artesanal y pizza al horno en La Serena, Chile. Reserva tu mesa, coctelería de autor y tablas para compartir. Avenida Cuatro Esquinas 1201.',
     keywords: [
       'bar la serena',
       'cerveza artesanal la serena',
@@ -176,6 +177,7 @@ export const siteConfig: SiteConfig = {
       'bar cerveza pizza',
       'reservas bar la serena',
       'coctelería la serena',
+      'club loggia',
       'bar loggia',
     ],
     locale: 'es_CL',
@@ -192,6 +194,10 @@ export const siteConfig: SiteConfig = {
       status: `${API_BASE_URL}/rewards/status/`,
       claim: `${API_BASE_URL}/rewards/claim/`,
       adminUsers: `${API_BASE_URL}/admin/users/`,
+      menu: `${API_BASE_URL}/menu/`,
+      adminMenuItems: `${API_BASE_URL}/admin/menu/items/`,
+      adminMenuCategories: `${API_BASE_URL}/admin/menu/categories/`,
+      reservations: `${API_BASE_URL}/reservations/`,
     },
   },
 
@@ -244,6 +250,7 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { label: 'Bar', href: '#bar' },
     { label: 'Galería', href: '#galeria' },
+    { label: 'Menú QR', href: '/menu' },
     { label: 'Club Recompensas', href: '#club-loggia' },
     { label: 'Ubicación', href: '#ubicacion' },
     { label: 'Contacto', href: '#contacto' },
@@ -259,13 +266,17 @@ export const siteConfig: SiteConfig = {
   ],
 
   forms: {
-    endpoint: '',
+    // Reservas enviadas al backend Django (Opción B) con honeypot anti-bots.
+    // El backend además notifica por email/WhatsApp si está habilitado.
+    endpoint: `${API_BASE_URL}/reservations/`,
   },
 };
 
-export const mapsEmbedUrl = `https://www.google.com/maps?q=${latitude},${longitude}&z=16&output=embed`;
-export const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`;
-export const wazeDirectionsUrl = `https://waze.com/ul?ll=${latitude},${longitude}&navigate=yes`;
+const fullAddress = `${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.region}, ${siteConfig.address.country}`;
+
+export const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(fullAddress)}&ll=${latitude},${longitude}&z=16&output=embed`;
+export const mapsDirectionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(fullAddress)}`;
+export const wazeDirectionsUrl = `https://waze.com/ul?ll=${latitude},${longitude}&q=${encodeURIComponent(fullAddress)}&navigate=yes`;
 
 export const whatsAppMessageUrl = (message: string): string =>
   `${siteConfig.contact.whatsapp.href}?text=${encodeURIComponent(message)}`;

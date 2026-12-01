@@ -4,12 +4,8 @@ import { siteConfig } from "../config/site";
 const { name } = siteConfig;
 ---
 
-<header
-  class="sticky top-0 z-50 border-b border-loggia-text/5 bg-loggia-bg/85 backdrop-blur-md"
->
-  <div
-    class="mx-auto flex h-20 sm:h-24 max-w-5xl items-center justify-between px-4 sm:px-6"
-  >
+<header class="sticky top-0 z-50 border-b border-loggia-text/5 bg-loggia-bg/85 backdrop-blur-md">
+  <div class="mx-auto flex h-20 sm:h-24 max-w-5xl items-center justify-between px-4 sm:px-6">
     <a
       href="/"
       class="flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-loggia-accent"
@@ -36,6 +32,15 @@ const { name } = siteConfig;
         Inicio
       </a>
 
+      <!-- Menú QR Link -->
+      <a
+        id="nav-menu-link"
+        href="/menu"
+        class="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-loggia-muted transition-colors hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+      >
+        <span>Menú</span>
+      </a>
+
       <!-- Mi progreso link: loads the dashboard with the beer glass filling up -->
       <a
         id="nav-progress-link"
@@ -57,11 +62,20 @@ const { name } = siteConfig;
     const progressLink = document.getElementById("nav-progress-link");
     const homeLink = document.getElementById("nav-home-link");
 
+    const menuLink = document.getElementById("nav-menu-link");
+
     if (progressLink) {
       const isProgress = path.startsWith("/dashboard");
       progressLink.classList.toggle("text-loggia-accent", isProgress);
       progressLink.classList.toggle("font-bold", isProgress);
       progressLink.classList.toggle("text-loggia-muted", !isProgress);
+    }
+
+    if (menuLink) {
+      const isMenu = path.startsWith("/menu");
+      menuLink.classList.toggle("text-loggia-accent", isMenu);
+      menuLink.classList.toggle("font-bold", isMenu);
+      menuLink.classList.toggle("text-loggia-muted", !isMenu);
     }
 
     if (homeLink) {

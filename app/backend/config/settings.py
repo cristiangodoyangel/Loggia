@@ -110,6 +110,9 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.AllowAny',
     ),
+    'DEFAULT_THROTTLE_RATES': {
+        'reservation': '5/min',
+    },
 }
 
 SIMPLE_JWT = {
@@ -120,6 +123,33 @@ SIMPLE_JWT = {
 
 CORS_ALLOWED_ORIGINS = [
     origin.strip()
-    for origin in os.environ.get('CORS_ALLOWED_ORIGINS', 'http://localhost:4321').split(',')
+    for origin in os.environ.get(
+        'CORS_ALLOWED_ORIGINS',
+        'http://localhost:4321,http://localhost:4322,http://127.0.0.1:4321,http://127.0.0.1:4322',
+    ).split(',')
 ]
 CORS_ALLOW_CREDENTIALS = True
+
+# --- Notificaciones de reservas (email + WhatsApp) ---
+# Apagadas por defecto. Para activarlas, define estas variables en .env.
+ENABLE_RESERVATION_NOTIFICATIONS = (
+    os.environ.get('ENABLE_RESERVATION_NOTIFICATIONS', 'False') == 'True'
+)
+RESERVATION_NOTIFY_EMAIL = os.environ.get('RESERVATION_NOTIFY_EMAIL', '')
+RESERVATION_NOTIFY_WHATSAPP = os.environ.get('RESERVATION_NOTIFY_WHATSAPP', '')
+
+# --- Email (SMTP) ---
+EMAIL_BACKEND = os.environ.get(
+    'EMAIL_BACKEND', 'django.core.mail.backends.console.EmailBackend'
+)
+EMAIL_HOST = os.environ.get('EMAIL_HOST', '')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '587'))
+EMAIL_USE_TLS = os.environ.get('EMAIL_USE_TLS', 'True') == 'True'
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'reservas@loggia.cl')
+
+# --- Twilio (WhatsApp) ---
+TWILIO_ACCOUNT_SID = os.environ.get('TWILIO_ACCOUNT_SID', '')
+TWILIO_AUTH_TOKEN = os.environ.get('TWILIO_AUTH_TOKEN', '')
+TWILIO_WHATSAPP_FROM = os.environ.get('TWILIO_WHATSAPP_FROM', '')

@@ -135,29 +135,65 @@ const { admin, auth } = siteConfig.texts;
             <h1
               class="mt-3 text-3xl font-black tracking-tight text-loggia-text sm:text-4xl"
             >
-              Gestión de Clientes
+              Panel de Administración
             </h1>
             <p class="mt-1 text-sm text-loggia-muted">
-              Monitorea clientes registrados, acredita visitas diarias y valida
-              canjes de cerveza.
+              Gestión del Club de Fidelidad, carta digital QR y mesas de Club Loggia.
             </p>
           </div>
 
           <!-- Actions -->
           <div class="flex items-center gap-3 self-start sm:self-auto">
+            <a
+              href="/menu"
+              target="_blank"
+              class="inline-flex items-center gap-1.5 rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-4 py-2 text-xs sm:text-sm font-bold text-loggia-accent hover:bg-loggia-accent hover:text-loggia-bg transition-all"
+            >
+              <span>📱</span>
+              <span>Ver Menú QR</span>
+            </a>
             <button
               id="admin-logout"
               type="button"
-              class="inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-text transition-colors hover:border-loggia-accent/50 hover:bg-loggia-accent/10 hover:text-loggia-accent"
+              class="inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-4 py-2 text-xs sm:text-sm font-semibold text-loggia-text transition-colors hover:border-loggia-accent/50 hover:bg-loggia-accent/10 hover:text-loggia-accent"
             >
-              <span></span>
               <span>{admin.logout}</span>
             </button>
           </div>
         </div>
 
-        <!-- KPI Summary Cards -->
-        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <!-- Admin Main Navigation Tabs -->
+        <div class="flex items-center gap-2 border-b border-loggia-text/10 pb-2 overflow-x-auto no-scrollbar">
+          <button
+            id="admin-tab-clients"
+            type="button"
+            class="admin-main-tab active inline-flex items-center gap-2 rounded-full border border-loggia-accent bg-loggia-accent px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all"
+          >
+            <span>👥</span>
+            <span>Clientes & Recompensas</span>
+          </button>
+          <button
+            id="admin-tab-menu"
+            type="button"
+            class="admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all"
+          >
+            <span>🍽️</span>
+            <span>Gestión Menú QR</span>
+          </button>
+          <button
+            id="admin-tab-qr"
+            type="button"
+            class="admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all"
+          >
+            <span>📱</span>
+            <span>Código QR para Mesas</span>
+          </button>
+        </div>
+
+        <!-- ==================== TAB 1: CLIENTS & LOYALTY VIEW ==================== -->
+        <div id="section-clients-view" class="space-y-8">
+          <!-- KPI Summary Cards -->
+          <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
           <!-- Total Clients -->
           <div
             class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm"
@@ -371,6 +407,447 @@ const { admin, auth } = siteConfig.texts;
             </div>
           </div>
         </div>
+        </div>
+        <!-- End of #section-clients-view -->
+
+        <!-- ==================== TAB 2: MENU MANAGEMENT VIEW ==================== -->
+        <div id="section-menu-view" class="hidden space-y-8">
+          <!-- Menu Header Row -->
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-loggia-text/10 pb-4">
+            <div>
+              <h2 class="text-2xl font-black tracking-tight text-loggia-text sm:text-3xl">
+                Productos de la Carta QR
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-loggia-muted">
+                Agrega, edita precios, modifica descripciones y actualiza la disponibilidad de productos en la carta en tiempo real.
+              </p>
+            </div>
+            <button
+              id="menu-add-item-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-6 py-3 text-xs sm:text-sm font-bold text-loggia-bg shadow-lg shadow-loggia-accent/20 hover:brightness-110 transition-all self-start sm:self-auto cursor-pointer"
+            >
+              <span>+</span>
+              <span>Nuevo Producto</span>
+            </button>
+          </div>
+
+          <!-- Menu Stats Row -->
+          <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
+              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-muted">Total Productos</span>
+              <p id="kpi-menu-total" class="mt-2 text-3xl font-black text-loggia-text">0</p>
+              <span class="text-[11px] text-loggia-muted">En la base de datos</span>
+            </div>
+            <div class="rounded-2xl border border-emerald-500/30 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Disponibles</span>
+              <p id="kpi-menu-available" class="mt-2 text-3xl font-black text-emerald-400">0</p>
+              <span class="text-[11px] text-loggia-muted">Visibles para pedir</span>
+            </div>
+            <div class="rounded-2xl border border-amber-500/30 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
+              <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Fuera de Stock</span>
+              <p id="kpi-menu-out" class="mt-2 text-3xl font-black text-amber-400">0</p>
+              <span class="text-[11px] text-loggia-muted">Marcados como agotados</span>
+            </div>
+            <div class="rounded-2xl border border-loggia-accent/30 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
+              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-accent">Categorías</span>
+              <p id="kpi-menu-categories" class="mt-2 text-3xl font-black text-loggia-accent">0</p>
+              <span class="text-[11px] text-loggia-muted">Secciones activas</span>
+            </div>
+          </div>
+
+          <!-- Categories Management -->
+          <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface p-4 sm:p-5 shadow-lg space-y-4">
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-loggia-text/10 pb-4">
+              <div>
+                <h3 class="text-lg font-black tracking-tight text-loggia-text">
+                  Categorías de la Carta
+                </h3>
+                <p class="mt-0.5 text-xs text-loggia-muted">
+                  Crea, renombra, reordena o desactiva las secciones del menú QR.
+                </p>
+              </div>
+              <button
+                id="category-add-btn"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-accent hover:bg-loggia-accent hover:text-loggia-bg transition-all cursor-pointer"
+              >
+                <span>+</span>
+                <span>Nueva Categoría</span>
+              </button>
+            </div>
+
+            <div id="category-feedback" class="empty:hidden min-h-[28px]"></div>
+
+            <div class="overflow-x-auto rounded-xl border border-loggia-text/10">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="border-b border-loggia-text/10 bg-loggia-bg/60 text-xs font-black uppercase tracking-wider text-loggia-muted">
+                  <tr>
+                    <th scope="col" class="py-3 px-4">Categoría</th>
+                    <th scope="col" class="py-3 px-4 text-center">Orden</th>
+                    <th scope="col" class="py-3 px-4 text-center">Productos</th>
+                    <th scope="col" class="py-3 px-4 text-center">Estado</th>
+                    <th scope="col" class="py-3 px-4 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-categories-tbody" class="divide-y divide-loggia-text/5 bg-loggia-surface/40">
+                  <!-- Injected via script -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Menu Filter & Search Bar -->
+          <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface p-4 sm:p-5 shadow-lg space-y-4">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div class="relative flex-1">
+                <input
+                  id="menu-admin-search"
+                  type="search"
+                  placeholder="Buscar producto por nombre o descripción…"
+                  class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 pl-10 text-xs sm:text-sm text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+                />
+                <svg
+                  class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-loggia-muted"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <select
+                  id="menu-admin-cat-filter"
+                  class="rounded-xl border border-loggia-text/15 bg-loggia-bg px-3 py-2.5 text-xs font-medium text-loggia-text transition-colors focus:border-loggia-accent focus:outline-none"
+                >
+                  <option value="all">Todas las Categorías</option>
+                </select>
+
+                <select
+                  id="menu-admin-avail-filter"
+                  class="rounded-xl border border-loggia-text/15 bg-loggia-bg px-3 py-2.5 text-xs font-medium text-loggia-text transition-colors focus:border-loggia-accent focus:outline-none"
+                >
+                  <option value="all">Todos los Estados</option>
+                  <option value="available">Solo Disponibles</option>
+                  <option value="unavailable">Solo Agotados</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Feedback Alert for Menu -->
+            <div id="menu-admin-feedback" class="empty:hidden min-h-[28px]"></div>
+
+            <!-- Menu Table -->
+            <div class="overflow-x-auto rounded-xl border border-loggia-text/10">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="border-b border-loggia-text/10 bg-loggia-bg/60 text-xs font-black uppercase tracking-wider text-loggia-muted">
+                  <tr>
+                    <th scope="col" class="py-3 px-4">Producto</th>
+                    <th scope="col" class="py-3 px-4">Categoría</th>
+                    <th scope="col" class="py-3 px-4">Precio</th>
+                    <th scope="col" class="py-3 px-4 text-center">Estado (Click para cambiar)</th>
+                    <th scope="col" class="py-3 px-4 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="menu-admin-tbody" class="divide-y divide-loggia-text/5 bg-loggia-surface/40">
+                  <!-- Injected via script -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: TABLE QR CODE VIEW ==================== -->
+        <div id="section-qr-view" class="hidden space-y-8">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-loggia-text/10 pb-4">
+            <div>
+              <h2 class="text-2xl font-black tracking-tight text-loggia-text sm:text-3xl">
+                Código QR para Mesas y Barra
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-loggia-muted">
+                Genera, descarga o imprime los códigos QR oficiales para que los clientes escaneen desde sus mesas.
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                id="print-table-qr-btn"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-accent hover:bg-loggia-accent hover:text-loggia-bg transition-all cursor-pointer"
+              >
+                <span>🖨️</span>
+                <span>Imprimir Tarjeta</span>
+              </button>
+              <a
+                id="download-qr-btn"
+                href="#"
+                target="_blank"
+                class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-md shadow-loggia-accent/20 hover:brightness-110 transition-all cursor-pointer"
+              >
+                <span>⬇️</span>
+                <span>Descargar PNG</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Printable Table Stand Preview Card -->
+          <div id="printable-qr-card" class="mx-auto max-w-sm rounded-3xl border-2 border-loggia-accent/30 bg-loggia-surface p-8 text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-16 left-1/2 -z-0 h-40 w-40 -translate-x-1/2 rounded-full bg-loggia-accent/20 blur-2xl"></div>
+
+            <div class="relative z-10">
+              <span class="inline-block rounded-full bg-loggia-accent px-4 py-1 text-[11px] font-black uppercase tracking-widest text-loggia-bg shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                CLUB LOGGIA
+              </span>
+              <h3 class="mt-3 text-2xl font-black text-loggia-text">
+                Carta Digital & Menú
+              </h3>
+              <p class="mt-1 text-xs text-loggia-muted">
+                Escanea con la cámara de tu celular para ver nuestras cervezas, pizzas y tablas
+              </p>
+
+              <!-- QR Code Display Frame -->
+              <div class="my-6 inline-block rounded-3xl border-4 border-loggia-accent bg-white p-4 shadow-2xl">
+                <img
+                  id="admin-qr-image"
+                  alt="Código QR del Menú"
+                  class="h-56 w-56 object-contain"
+                />
+              </div>
+
+              <div class="flex items-center justify-center gap-2 text-xs font-semibold text-loggia-accent">
+                <span>✨</span>
+                <span>Suma visitas en cada pedido y gana cervezas de regalo</span>
+                <span>✨</span>
+              </div>
+              <p id="admin-qr-url-label" class="mt-3 text-[11px] font-mono text-loggia-muted/80 break-all bg-loggia-bg/60 p-2 rounded-xl border border-loggia-text/10">
+                https://loggia.cl/menu
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MENU ITEM ADD/EDIT MODAL ==================== -->
+    <div
+      id="item-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+    >
+      <div class="relative w-full max-w-lg rounded-3xl border border-loggia-text/15 bg-loggia-surface p-6 sm:p-8 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-loggia-text/10 pb-4">
+          <h3 id="item-modal-title" class="text-xl font-black text-loggia-text">
+            Nuevo Producto
+          </h3>
+          <button
+            id="item-modal-close"
+            type="button"
+            class="rounded-full p-2 text-loggia-muted hover:text-loggia-text transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="item-modal-form" class="mt-5 space-y-4">
+          <input type="hidden" id="modal-item-id" />
+
+          <div>
+            <label for="modal-item-name" class="mb-1 block text-xs font-semibold text-loggia-text">
+              Nombre del producto *
+            </label>
+            <input
+              id="modal-item-name"
+              type="text"
+              required
+              placeholder="Ej: Schop IPA Loggia (500cc)"
+              class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="modal-item-category" class="mb-1 block text-xs font-semibold text-loggia-text">
+                Categoría *
+              </label>
+              <select
+                id="modal-item-category"
+                required
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-3 py-2.5 text-sm text-loggia-text focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              >
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <div>
+              <label for="modal-item-price" class="mb-1 block text-xs font-semibold text-loggia-text">
+                Precio (CLP) *
+              </label>
+              <input
+                id="modal-item-price"
+                type="number"
+                required
+                min="0"
+                step="100"
+                placeholder="Ej: 4900"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="modal-item-badge" class="mb-1 block text-xs font-semibold text-loggia-text">
+              Etiqueta / Badge (Opcional)
+            </label>
+            <input
+              id="modal-item-badge"
+              type="text"
+              placeholder="Ej: De la casa, Popular, Veggie, Nuevo"
+              class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+            />
+          </div>
+
+          <div>
+            <label for="modal-item-desc" class="mb-1 block text-xs font-semibold text-loggia-text">
+              Descripción / Ingredientes
+            </label>
+            <textarea
+              id="modal-item-desc"
+              rows="3"
+              placeholder="Describe los ingredientes, notas de sabor, ABV, maridaje…"
+              class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1">
+            <input
+              id="modal-item-available"
+              type="checkbox"
+              checked
+              class="h-4 w-4 rounded border-loggia-text/20 bg-loggia-bg text-loggia-accent focus:ring-loggia-accent"
+            />
+            <label for="modal-item-available" class="text-xs font-semibold text-loggia-text cursor-pointer">
+              Disponible en la carta inmediatamente
+            </label>
+          </div>
+
+          <p id="modal-item-error" class="text-xs font-medium text-red-400 empty:hidden"></p>
+
+          <div class="flex items-center justify-end gap-3 pt-3 border-t border-loggia-text/10">
+            <button
+              id="modal-item-cancel"
+              type="button"
+              class="rounded-full border border-loggia-text/15 bg-loggia-text/5 px-5 py-2.5 text-xs font-bold text-loggia-muted hover:text-loggia-text transition-colors cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              id="modal-item-submit"
+              type="submit"
+              class="rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-6 py-2.5 text-xs font-bold text-loggia-bg shadow-md shadow-loggia-accent/25 hover:brightness-110 transition-all cursor-pointer"
+            >
+              Guardar Producto
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== CATEGORY ADD/EDIT MODAL ==================== -->
+    <div
+      id="category-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+    >
+      <div class="relative w-full max-w-md rounded-3xl border border-loggia-text/15 bg-loggia-surface p-6 sm:p-8 shadow-2xl">
+        <div class="flex items-center justify-between border-b border-loggia-text/10 pb-4">
+          <h3 id="category-modal-title" class="text-xl font-black text-loggia-text">
+            Nueva Categoría
+          </h3>
+          <button
+            id="category-modal-close"
+            type="button"
+            class="rounded-full p-2 text-loggia-muted hover:text-loggia-text transition-colors"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="category-modal-form" class="mt-5 space-y-4">
+          <input type="hidden" id="modal-category-id" />
+
+          <div>
+            <label for="modal-category-name" class="mb-1 block text-xs font-semibold text-loggia-text">
+              Nombre de la categoría *
+            </label>
+            <input
+              id="modal-category-name"
+              type="text"
+              required
+              placeholder="Ej: Cervezas de Barril"
+              class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+            />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="modal-category-icon" class="mb-1 block text-xs font-semibold text-loggia-text">
+                Icono (emoji)
+              </label>
+              <input
+                id="modal-category-icon"
+                type="text"
+                placeholder="🍺"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <div>
+              <label for="modal-category-order" class="mb-1 block text-xs font-semibold text-loggia-text">
+                Orden
+              </label>
+              <input
+                id="modal-category-order"
+                type="number"
+                min="0"
+                step="1"
+                value="0"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1">
+            <input
+              id="modal-category-active"
+              type="checkbox"
+              checked
+              class="h-4 w-4 rounded border-loggia-text/20 bg-loggia-bg text-loggia-accent focus:ring-loggia-accent"
+            />
+            <label for="modal-category-active" class="text-xs font-semibold text-loggia-text cursor-pointer">
+              Visible en la carta
+            </label>
+          </div>
+
+          <p id="modal-category-error" class="text-xs font-medium text-red-400 empty:hidden"></p>
+
+          <div class="flex items-center justify-end gap-3 pt-3 border-t border-loggia-text/10">
+            <button
+              id="modal-category-cancel"
+              type="button"
+              class="rounded-full border border-loggia-text/15 bg-loggia-text/5 px-5 py-2.5 text-xs font-bold text-loggia-muted hover:text-loggia-text transition-colors cursor-pointer"
+            >
+              Cancelar
+            </button>
+            <button
+              id="modal-category-submit"
+              type="submit"
+              class="rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-6 py-2.5 text-xs font-bold text-loggia-bg shadow-md shadow-loggia-accent/25 hover:brightness-110 transition-all cursor-pointer"
+            >
+              Guardar Categoría
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </section>
@@ -834,6 +1311,690 @@ const { admin, auth } = siteConfig.texts;
       loginSubmit.disabled = false;
       loginSubmit.textContent = siteConfig.texts.auth.loginButton;
     }
+  });
+
+  // ==================== ADMIN TABS LOGIC ====================
+  const tabClients = document.getElementById("admin-tab-clients") as HTMLButtonElement;
+  const tabMenu = document.getElementById("admin-tab-menu") as HTMLButtonElement;
+  const tabQr = document.getElementById("admin-tab-qr") as HTMLButtonElement;
+  const sectionClients = document.getElementById("section-clients-view") as HTMLDivElement;
+  const sectionMenu = document.getElementById("section-menu-view") as HTMLDivElement;
+  const sectionQr = document.getElementById("section-qr-view") as HTMLDivElement;
+
+  type AdminTab = "clients" | "menu" | "qr";
+  let currentAdminTab: AdminTab = "clients";
+
+  const setAdminTab = (tab: AdminTab) => {
+    currentAdminTab = tab;
+    void currentAdminTab;
+    sectionClients.classList.toggle("hidden", tab !== "clients");
+    sectionMenu.classList.toggle("hidden", tab !== "menu");
+    sectionQr.classList.toggle("hidden", tab !== "qr");
+
+    const activeStyle = "admin-main-tab active inline-flex items-center gap-2 rounded-full border border-loggia-accent bg-loggia-accent px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all";
+    const inactiveStyle = "admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all";
+
+    if (tabClients) tabClients.className = tab === "clients" ? activeStyle : inactiveStyle;
+    if (tabMenu) tabMenu.className = tab === "menu" ? activeStyle : inactiveStyle;
+    if (tabQr) tabQr.className = tab === "qr" ? activeStyle : inactiveStyle;
+
+    if (tab === "menu") {
+      loadAdminMenu();
+    } else if (tab === "qr") {
+      renderQrSection();
+    }
+  };
+
+  tabClients?.addEventListener("click", () => setAdminTab("clients"));
+  tabMenu?.addEventListener("click", () => setAdminTab("menu"));
+  tabQr?.addEventListener("click", () => setAdminTab("qr"));
+
+  // ==================== MENU MANAGEMENT LOGIC ====================
+  type AdminMenuItem = {
+    id: number;
+    category: number;
+    category_name: string;
+    category_icon: string;
+    name: string;
+    description: string;
+    price: number;
+    image_url: string;
+    badge: string;
+    is_available: boolean;
+    order: number;
+  };
+
+  type AdminMenuCategory = {
+    id: number;
+    name: string;
+    icon: string;
+    order: number;
+    is_active: boolean;
+    items_count: number;
+  };
+
+  let menuItems: AdminMenuItem[] = [];
+  let menuCategories: AdminMenuCategory[] = [];
+  let menuQuery = "";
+  let menuCatFilterVal = "all";
+  let menuAvailFilterVal = "all";
+
+  const kpiMenuTotal = document.getElementById("kpi-menu-total") as HTMLParagraphElement;
+  const kpiMenuAvailable = document.getElementById("kpi-menu-available") as HTMLParagraphElement;
+  const kpiMenuOut = document.getElementById("kpi-menu-out") as HTMLParagraphElement;
+  const kpiMenuCategories = document.getElementById("kpi-menu-categories") as HTMLParagraphElement;
+
+  const menuSearch = document.getElementById("menu-admin-search") as HTMLInputElement;
+  const menuCatFilter = document.getElementById("menu-admin-cat-filter") as HTMLSelectElement;
+  const menuAvailFilter = document.getElementById("menu-admin-avail-filter") as HTMLSelectElement;
+  const menuFeedback = document.getElementById("menu-admin-feedback") as HTMLDivElement;
+  const menuTbody = document.getElementById("menu-admin-tbody") as HTMLTableSectionElement;
+  const menuAddItemBtn = document.getElementById("menu-add-item-btn") as HTMLButtonElement;
+
+  // Modal elements
+  const itemModal = document.getElementById("item-modal") as HTMLDivElement;
+  const itemModalTitle = document.getElementById("item-modal-title") as HTMLHeadingElement;
+  const itemModalClose = document.getElementById("item-modal-close") as HTMLButtonElement;
+  const itemModalForm = document.getElementById("item-modal-form") as HTMLFormElement;
+  const modalItemId = document.getElementById("modal-item-id") as HTMLInputElement;
+  const modalItemName = document.getElementById("modal-item-name") as HTMLInputElement;
+  const modalItemCat = document.getElementById("modal-item-category") as HTMLSelectElement;
+  const modalItemPrice = document.getElementById("modal-item-price") as HTMLInputElement;
+  const modalItemBadge = document.getElementById("modal-item-badge") as HTMLInputElement;
+  const modalItemDesc = document.getElementById("modal-item-desc") as HTMLTextAreaElement;
+  const modalItemAvailable = document.getElementById("modal-item-available") as HTMLInputElement;
+  const modalItemError = document.getElementById("modal-item-error") as HTMLParagraphElement;
+  const modalItemCancel = document.getElementById("modal-item-cancel") as HTMLButtonElement;
+  const modalItemSubmit = document.getElementById("modal-item-submit") as HTMLButtonElement;
+
+  const formatCLP = (price: number) => {
+    return new Intl.NumberFormat("es-CL", {
+      style: "currency",
+      currency: "CLP",
+      maximumFractionDigits: 0,
+    }).format(price);
+  };
+
+  let menuFeedbackTimer: number | undefined;
+  const setMenuFeedback = (msg: string, isError = false) => {
+    if (!menuFeedback) return;
+    if (!msg) {
+      menuFeedback.innerHTML = "";
+      return;
+    }
+    menuFeedback.innerHTML = `
+      <div class="rounded-xl border ${
+        isError ? "border-red-500/40 bg-red-500/10 text-red-300" : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+      } px-4 py-2 text-xs font-semibold flex items-center gap-2">
+        <span>${isError ? "⚠️" : "✓"}</span>
+        <span>${escapeHtml(msg)}</span>
+      </div>
+    `;
+    if (menuFeedbackTimer) clearTimeout(menuFeedbackTimer);
+    menuFeedbackTimer = window.setTimeout(() => {
+      menuFeedback.innerHTML = "";
+    }, 4500);
+  };
+
+  const loadAdminMenu = async () => {
+    if (!access) return;
+    try {
+      const res = await fetch(siteConfig.api.endpoints.adminMenuItems, {
+        headers: {
+          Authorization: `Bearer ${access}`,
+          "Content-Type": "application/json",
+        },
+      });
+      if (res.status === 401 || res.status === 403) {
+        clearSession();
+        return;
+      }
+      if (!res.ok) throw new Error("Error al cargar productos del menú");
+      const data = await res.json();
+      menuItems = data.items || [];
+      menuCategories = data.categories || [];
+
+      // Update KPIs
+      const total = menuItems.length;
+      const available = menuItems.filter((i) => i.is_available).length;
+      const outOfStock = total - available;
+      if (kpiMenuTotal) kpiMenuTotal.textContent = String(total);
+      if (kpiMenuAvailable) kpiMenuAvailable.textContent = String(available);
+      if (kpiMenuOut) kpiMenuOut.textContent = String(outOfStock);
+      if (kpiMenuCategories) kpiMenuCategories.textContent = String(menuCategories.length);
+
+      // Populate category filters
+      if (menuCatFilter) {
+        const currentSelected = menuCatFilter.value;
+        menuCatFilter.innerHTML = `
+          <option value="all">Todas las Categorías</option>
+          ${menuCategories.map((c) => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join("")}
+        `;
+        menuCatFilter.value = currentSelected || "all";
+      }
+
+      // Populate modal categories
+      if (modalItemCat) {
+        modalItemCat.innerHTML = menuCategories
+          .map((c) => `<option value="${c.id}">${c.icon} ${c.name}</option>`)
+          .join("");
+      }
+
+      renderAdminMenu();
+      renderAdminCategories();
+    } catch (err) {
+      setMenuFeedback(err instanceof Error ? err.message : "Error al cargar productos", true);
+    }
+  };
+
+  const renderAdminMenu = () => {
+    if (!menuTbody) return;
+    const q = menuQuery.toLowerCase().trim();
+
+    const filteredItems = menuItems.filter((item) => {
+      if (menuCatFilterVal !== "all" && String(item.category) !== menuCatFilterVal) return false;
+      if (menuAvailFilterVal === "available" && !item.is_available) return false;
+      if (menuAvailFilterVal === "unavailable" && item.is_available) return false;
+      if (!q) return true;
+      return (
+        item.name.toLowerCase().includes(q) ||
+        (item.description && item.description.toLowerCase().includes(q)) ||
+        (item.badge && item.badge.toLowerCase().includes(q))
+      );
+    });
+
+    if (filteredItems.length === 0) {
+      menuTbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="py-10 text-center text-xs text-loggia-muted">
+            No se encontraron productos con los filtros seleccionados.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    menuTbody.innerHTML = filteredItems
+      .map((item) => {
+        const isAvail = item.is_available;
+        const badge = item.badge
+          ? `<span class="inline-flex rounded-md border border-loggia-accent/30 bg-loggia-accent/10 px-2 py-0.5 text-[10px] font-bold text-loggia-accent">${escapeHtml(item.badge)}</span>`
+          : "";
+
+        return `
+          <tr class="hover:bg-loggia-text/[0.02] transition-colors">
+            <td class="py-3 px-4">
+              <div class="font-bold text-loggia-text flex items-center gap-2">
+                <span>${escapeHtml(item.name)}</span>
+                ${badge}
+              </div>
+              ${
+                item.description
+                  ? `<p class="mt-0.5 text-xs text-loggia-muted/80 max-w-sm line-clamp-2">${escapeHtml(item.description)}</p>`
+                  : ""
+              }
+            </td>
+            <td class="py-3 px-4 text-xs text-loggia-muted whitespace-nowrap">
+              <span>${item.category_icon || "🍽️"}</span>
+              <span class="ml-1">${escapeHtml(item.category_name || "General")}</span>
+            </td>
+            <td class="py-3 px-4 text-xs font-black text-loggia-accent whitespace-nowrap">
+              ${formatCLP(item.price)}
+            </td>
+            <td class="py-3 px-4 text-center whitespace-nowrap">
+              <button
+                type="button"
+                data-toggle-avail-id="${item.id}"
+                data-current-avail="${isAvail}"
+                class="toggle-avail-btn inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer ${
+                  isAvail
+                    ? "border border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20"
+                    : "border border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20"
+                }"
+              >
+                <span>${isAvail ? "✓" : "✕"}</span>
+                <span>${isAvail ? "Disponible" : "Agotado"}</span>
+              </button>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <div class="flex items-center justify-end gap-1.5">
+                <button
+                  type="button"
+                  data-edit-item-id="${item.id}"
+                  class="edit-item-btn rounded-lg border border-loggia-text/15 bg-loggia-text/5 px-2.5 py-1 text-xs font-semibold text-loggia-text hover:border-loggia-accent hover:text-loggia-accent transition-colors cursor-pointer"
+                >
+                  ✏️ Editar
+                </button>
+                <button
+                  type="button"
+                  data-delete-item-id="${item.id}"
+                  class="delete-item-btn rounded-lg border border-red-500/20 bg-red-500/5 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                >
+                  🗑️
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    // Attach Toggle Availability listener
+    menuTbody.querySelectorAll<HTMLButtonElement>(".toggle-avail-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = Number(btn.dataset.toggleAvailId);
+        const current = btn.dataset.currentAvail === "true";
+        await updateItemAvailability(id, !current);
+      });
+    });
+
+    // Attach Edit listener
+    menuTbody.querySelectorAll<HTMLButtonElement>(".edit-item-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.editItemId);
+        const item = menuItems.find((i) => i.id === id);
+        if (item) openItemModal(item);
+      });
+    });
+
+    // Attach Delete listener
+    menuTbody.querySelectorAll<HTMLButtonElement>(".delete-item-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = Number(btn.dataset.deleteItemId);
+        const item = menuItems.find((i) => i.id === id);
+        if (!item) return;
+        const confirmDelete = window.confirm(`¿Estás seguro de eliminar "${item.name}" del menú?`);
+        if (confirmDelete) {
+          await deleteMenuItem(id);
+        }
+      });
+    });
+  };
+
+  const updateItemAvailability = async (id: number, nextStatus: boolean) => {
+    if (!access) return;
+    try {
+      const res = await fetch(`${siteConfig.api.endpoints.adminMenuItems}${id}/`, {
+        method: "PATCH",
+        headers: {
+          Authorization: `Bearer ${access}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ is_available: nextStatus }),
+      });
+      if (!res.ok) throw new Error("No se pudo actualizar la disponibilidad.");
+      const updated = await res.json();
+      const idx = menuItems.findIndex((i) => i.id === id);
+      if (idx !== -1) menuItems[idx] = updated;
+
+      // Update KPIs & Table
+      const total = menuItems.length;
+      const available = menuItems.filter((i) => i.is_available).length;
+      if (kpiMenuAvailable) kpiMenuAvailable.textContent = String(available);
+      if (kpiMenuOut) kpiMenuOut.textContent = String(total - available);
+
+      renderAdminMenu();
+      setMenuFeedback(`"${updated.name}" ahora está ${nextStatus ? "DISPONIBLE" : "AGOTADO"}.`);
+    } catch (err) {
+      setMenuFeedback(err instanceof Error ? err.message : "Error al actualizar", true);
+    }
+  };
+
+  const deleteMenuItem = async (id: number) => {
+    if (!access) return;
+    try {
+      const res = await fetch(`${siteConfig.api.endpoints.adminMenuItems}${id}/`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${access}`,
+        },
+      });
+      if (!res.ok) throw new Error("No se pudo eliminar el producto.");
+      menuItems = menuItems.filter((i) => i.id !== id);
+      renderAdminMenu();
+      setMenuFeedback("Producto eliminado con éxito.");
+    } catch (err) {
+      setMenuFeedback(err instanceof Error ? err.message : "Error al eliminar", true);
+    }
+  };
+
+  // Modal open / close
+  const openItemModal = (item?: AdminMenuItem) => {
+    if (!itemModal) return;
+    modalItemError.textContent = "";
+
+    if (item) {
+      itemModalTitle.textContent = "Editar Producto";
+      modalItemId.value = String(item.id);
+      modalItemName.value = item.name;
+      modalItemCat.value = String(item.category);
+      modalItemPrice.value = String(item.price);
+      modalItemBadge.value = item.badge || "";
+      modalItemDesc.value = item.description || "";
+      modalItemAvailable.checked = item.is_available;
+      modalItemSubmit.textContent = "Guardar Cambios";
+    } else {
+      itemModalTitle.textContent = "Nuevo Producto";
+      itemModalForm.reset();
+      modalItemId.value = "";
+      modalItemAvailable.checked = true;
+      modalItemSubmit.textContent = "Crear Producto";
+    }
+
+    itemModal.classList.remove("hidden");
+    itemModal.classList.add("flex");
+  };
+
+  const closeItemModal = () => {
+    if (!itemModal) return;
+    itemModal.classList.add("hidden");
+    itemModal.classList.remove("flex");
+    modalItemError.textContent = "";
+  };
+
+  menuAddItemBtn?.addEventListener("click", () => openItemModal());
+  itemModalClose?.addEventListener("click", closeItemModal);
+  modalItemCancel?.addEventListener("click", closeItemModal);
+
+  itemModalForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    modalItemError.textContent = "";
+
+    const id = modalItemId.value ? Number(modalItemId.value) : null;
+    const payload = {
+      name: modalItemName.value.trim(),
+      category: Number(modalItemCat.value),
+      price: Number(modalItemPrice.value),
+      badge: modalItemBadge.value.trim(),
+      description: modalItemDesc.value.trim(),
+      is_available: modalItemAvailable.checked,
+    };
+
+    modalItemSubmit.disabled = true;
+    modalItemSubmit.textContent = "Guardando…";
+
+    try {
+      const url = id
+        ? `${siteConfig.api.endpoints.adminMenuItems}${id}/`
+        : siteConfig.api.endpoints.adminMenuItems;
+      const method = id ? "PATCH" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: {
+          Authorization: `Bearer ${access}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg = body.detail ?? Object.values(body ?? {}).flat()[0] ?? "Error al guardar el producto.";
+        throw new Error(Array.isArray(msg) ? msg[0] : String(msg));
+      }
+
+      closeItemModal();
+      await loadAdminMenu();
+      setMenuFeedback(`Producto "${payload.name}" guardado con éxito.`);
+    } catch (err) {
+      modalItemError.textContent = err instanceof Error ? err.message : "Error al guardar.";
+    } finally {
+      modalItemSubmit.disabled = false;
+      modalItemSubmit.textContent = id ? "Guardar Cambios" : "Crear Producto";
+    }
+  });
+
+  menuSearch?.addEventListener("input", (e) => {
+    menuQuery = (e.target as HTMLInputElement).value;
+    renderAdminMenu();
+  });
+
+  menuCatFilter?.addEventListener("change", (e) => {
+    menuCatFilterVal = (e.target as HTMLSelectElement).value;
+    renderAdminMenu();
+  });
+
+  menuAvailFilter?.addEventListener("change", (e) => {
+    menuAvailFilterVal = (e.target as HTMLSelectElement).value;
+    renderAdminMenu();
+  });
+
+  // ==================== CATEGORY MANAGEMENT LOGIC ====================
+  const categoriesTbody = document.getElementById(
+    "admin-categories-tbody",
+  ) as HTMLTableSectionElement;
+  const categoryFeedback = document.getElementById(
+    "category-feedback",
+  ) as HTMLDivElement;
+  const categoryAddBtn = document.getElementById(
+    "category-add-btn",
+  ) as HTMLButtonElement;
+
+  const categoryModal = document.getElementById("category-modal") as HTMLDivElement;
+  const categoryModalTitle = document.getElementById("category-modal-title") as HTMLHeadingElement;
+  const categoryModalClose = document.getElementById("category-modal-close") as HTMLButtonElement;
+  const categoryModalForm = document.getElementById("category-modal-form") as HTMLFormElement;
+  const modalCategoryId = document.getElementById("modal-category-id") as HTMLInputElement;
+  const modalCategoryName = document.getElementById("modal-category-name") as HTMLInputElement;
+  const modalCategoryIcon = document.getElementById("modal-category-icon") as HTMLInputElement;
+  const modalCategoryOrder = document.getElementById("modal-category-order") as HTMLInputElement;
+  const modalCategoryActive = document.getElementById("modal-category-active") as HTMLInputElement;
+  const modalCategoryError = document.getElementById("modal-category-error") as HTMLParagraphElement;
+  const modalCategoryCancel = document.getElementById("modal-category-cancel") as HTMLButtonElement;
+  const modalCategorySubmit = document.getElementById("modal-category-submit") as HTMLButtonElement;
+
+  const renderAdminCategories = () => {
+    if (!categoriesTbody) return;
+    if (menuCategories.length === 0) {
+      categoriesTbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="py-10 text-center text-xs text-loggia-muted">
+            No hay categorías. Crea la primera para organizar la carta.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    categoriesTbody.innerHTML = menuCategories
+      .map((c) => `
+        <tr class="hover:bg-loggia-text/[0.02] transition-colors">
+          <td class="py-3 px-4">
+            <span class="font-bold text-loggia-text">${c.icon} ${escapeHtml(c.name)}</span>
+          </td>
+          <td class="py-3 px-4 text-center text-loggia-muted">${c.order}</td>
+          <td class="py-3 px-4 text-center text-loggia-muted">${c.items_count ?? 0}</td>
+          <td class="py-3 px-4 text-center">
+            ${
+              c.is_active
+                ? '<span class="inline-flex rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">Activa</span>'
+                : '<span class="inline-flex rounded-full border border-loggia-text/15 bg-loggia-text/5 px-2.5 py-0.5 text-[10px] font-bold text-loggia-muted">Oculta</span>'
+            }
+          </td>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <div class="flex items-center justify-end gap-1.5">
+              <button
+                type="button"
+                data-edit-category-id="${c.id}"
+                class="edit-category-btn rounded-lg border border-loggia-text/15 bg-loggia-text/5 px-2.5 py-1 text-xs font-semibold text-loggia-text hover:border-loggia-accent hover:text-loggia-accent transition-colors cursor-pointer"
+              >
+                ✏️ Editar
+              </button>
+              <button
+                type="button"
+                data-delete-category-id="${c.id}"
+                class="delete-category-btn rounded-lg border border-red-500/20 bg-red-500/5 px-2.5 py-1 text-xs font-semibold text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+              >
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      `)
+      .join("");
+
+    categoriesTbody.querySelectorAll<HTMLButtonElement>(".edit-category-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.editCategoryId);
+        const cat = menuCategories.find((c) => c.id === id);
+        if (cat) openCategoryModal(cat);
+      });
+    });
+
+    categoriesTbody.querySelectorAll<HTMLButtonElement>(".delete-category-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = Number(btn.dataset.deleteCategoryId);
+        const cat = menuCategories.find((c) => c.id === id);
+        if (!cat) return;
+        const confirmDelete = window.confirm(
+          `¿Eliminar la categoría "${cat.name}"?\n\nSe eliminarán también sus ${cat.items_count ?? 0} productos. Esta acción no se puede deshacer.`,
+        );
+        if (confirmDelete) await deleteCategory(id);
+      });
+    });
+  };
+
+  const setCategoryFeedback = (msg: string, isError = false) => {
+    if (!categoryFeedback) return;
+    if (!msg) {
+      categoryFeedback.innerHTML = "";
+      return;
+    }
+    categoryFeedback.innerHTML = `
+      <div class="rounded-xl border ${
+        isError ? "border-red-500/40 bg-red-500/10 text-red-300" : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+      } px-4 py-2 text-xs font-semibold flex items-center gap-2">
+        <span>${isError ? "⚠️" : "✓"}</span>
+        <span>${escapeHtml(msg)}</span>
+      </div>
+    `;
+    window.setTimeout(() => {
+      if (categoryFeedback) categoryFeedback.innerHTML = "";
+    }, 4500);
+  };
+
+  const openCategoryModal = (cat?: AdminMenuCategory) => {
+    if (!categoryModal) return;
+    modalCategoryError.textContent = "";
+
+    if (cat) {
+      categoryModalTitle.textContent = "Editar Categoría";
+      modalCategoryId.value = String(cat.id);
+      modalCategoryName.value = cat.name;
+      modalCategoryIcon.value = cat.icon || "";
+      modalCategoryOrder.value = String(cat.order ?? 0);
+      modalCategoryActive.checked = cat.is_active;
+      modalCategorySubmit.textContent = "Guardar Cambios";
+    } else {
+      categoryModalTitle.textContent = "Nueva Categoría";
+      categoryModalForm.reset();
+      modalCategoryId.value = "";
+      modalCategoryOrder.value = "0";
+      modalCategoryActive.checked = true;
+      modalCategorySubmit.textContent = "Crear Categoría";
+    }
+
+    categoryModal.classList.remove("hidden");
+    categoryModal.classList.add("flex");
+  };
+
+  const closeCategoryModal = () => {
+    if (!categoryModal) return;
+    categoryModal.classList.add("hidden");
+    categoryModal.classList.remove("flex");
+    modalCategoryError.textContent = "";
+  };
+
+  const createOrUpdateCategory = async (id: number | null) => {
+    const payload = {
+      name: modalCategoryName.value.trim(),
+      icon: modalCategoryIcon.value.trim(),
+      order: Number(modalCategoryOrder.value) || 0,
+      is_active: modalCategoryActive.checked,
+    };
+
+    modalCategorySubmit.disabled = true;
+    modalCategorySubmit.textContent = "Guardando…";
+
+    try {
+      const url = id
+        ? `${siteConfig.api.endpoints.adminMenuCategories}${id}/`
+        : siteConfig.api.endpoints.adminMenuCategories;
+      const method = id ? "PATCH" : "POST";
+
+      const res = await fetch(url, {
+        method,
+        headers: {
+          Authorization: `Bearer ${access}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg = body.detail ?? Object.values(body ?? {}).flat()[0] ?? "Error al guardar la categoría.";
+        throw new Error(Array.isArray(msg) ? msg[0] : String(msg));
+      }
+
+      closeCategoryModal();
+      await loadAdminMenu();
+      setCategoryFeedback(`Categoría "${payload.name}" guardada.`);
+    } catch (err) {
+      modalCategoryError.textContent = err instanceof Error ? err.message : "Error al guardar.";
+    } finally {
+      modalCategorySubmit.disabled = false;
+      modalCategorySubmit.textContent = id ? "Guardar Cambios" : "Crear Categoría";
+    }
+  };
+
+  const deleteCategory = async (id: number) => {
+    if (!access) return;
+    try {
+      const res = await fetch(`${siteConfig.api.endpoints.adminMenuCategories}${id}/`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${access}` },
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        setCategoryFeedback(body.detail ?? "No se pudo eliminar la categoría.", true);
+        return;
+      }
+      await loadAdminMenu();
+      setCategoryFeedback("Categoría eliminada.");
+    } catch {
+      setCategoryFeedback("Error al eliminar la categoría.", true);
+    }
+  };
+
+  categoryAddBtn?.addEventListener("click", () => openCategoryModal());
+  categoryModalClose?.addEventListener("click", closeCategoryModal);
+  modalCategoryCancel?.addEventListener("click", closeCategoryModal);
+  categoryModalForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = modalCategoryId.value ? Number(modalCategoryId.value) : null;
+    createOrUpdateCategory(id);
+  });
+
+  // ==================== QR SECTION LOGIC ====================
+  const adminQrImage = document.getElementById("admin-qr-image") as HTMLImageElement;
+  const adminQrUrlLabel = document.getElementById("admin-qr-url-label") as HTMLParagraphElement;
+  const downloadQrBtn = document.getElementById("download-qr-btn") as HTMLAnchorElement;
+  const printTableQrBtn = document.getElementById("print-table-qr-btn") as HTMLButtonElement;
+
+  const renderQrSection = () => {
+    const origin = window.location.origin;
+    const targetUrl = `${origin}/menu`;
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(targetUrl)}`;
+
+    if (adminQrImage) adminQrImage.src = qrUrl;
+    if (adminQrUrlLabel) adminQrUrlLabel.textContent = targetUrl;
+    if (downloadQrBtn) downloadQrBtn.href = qrUrl;
+  };
+
+  printTableQrBtn?.addEventListener("click", () => {
+    window.print();
   });
 
   if (!access) {

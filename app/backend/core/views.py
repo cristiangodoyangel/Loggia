@@ -1,13 +1,23 @@
 from datetime import date
 
 from rest_framework import status
-from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import CustomUser, DailyReward
-from .serializers import LoginSerializer, RegisterSerializer, UserSerializer
+from .models import CustomUser, DailyReward, MenuCategory, MenuItem, Reservation
+from .notifications import notify_new_reservation
+from .serializers import (
+    LoginSerializer,
+    MenuCategorySerializer,
+    MenuItemSerializer,
+    PublicMenuCategorySerializer,
+    RegisterSerializer,
+    ReservationSerializer,
+    UserSerializer,
+)
+from .throttles import ReservationRateThrottle
 from .utils import get_admin_user_data, get_reward_status
 
 
@@ -97,3 +107,173 @@ class CurrentUserView(APIView):
 
     def get(self, request):
         return Response(UserSerializer(request.user).data)
+
+
+from .management.commands.seed_menu import MENU_DATA
+
+
+def seed_default_menu_if_empty():
+    if MenuCategory.objects.exists():
+        return
+
+    for cat_data in MENU_DATA:
+        items = cat_data.get('items', [])
+        category = MenuCategory.objects.create(
+            name=cat_data['name'],
+            icon=cat_data['icon'],
+            order=cat_data['order'],
+            is_active=True,
+        )
+        for item in items:
+            MenuItem.objects.create(
+                category=category,
+                name=item['name'],
+                description=item['description'],
+                price=item['price'],
+                badge=item.get('badge', ''),
+                is_available=True,
+                order=item.get('order', 0),
+            )
+
+
+
+class PublicMenuView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        seed_default_menu_if_empty()
+        categories = (
+            MenuCategory.objects.filter(is_active=True)
+            .prefetch_related('items')
+            .order_by('order', 'name')
+        )
+        serializer = PublicMenuCategorySerializer(categories, many=True)
+        return Response({
+            'categories': serializer.data,
+            'total_categories': len(serializer.data),
+        })
+
+
+class AdminMenuItemListCreateView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        seed_default_menu_if_empty()
+        items = MenuItem.objects.select_related('category').order_by('category__order', 'order', 'name')
+        serializer = MenuItemSerializer(items, many=True)
+        categories = MenuCategory.objects.filter(is_active=True).order_by('order', 'name')
+        return Response({
+            'items': serializer.data,
+            'categories': MenuCategorySerializer(categories, many=True).data,
+        })
+
+    def post(self, request):
+        serializer = MenuItemSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        item = serializer.save()
+        return Response(MenuItemSerializer(item).data, status=status.HTTP_201_CREATED)
+
+
+class AdminMenuItemDetailView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get_object(self, pk):
+        try:
+            return MenuItem.objects.select_related('category').get(pk=pk)
+        except MenuItem.DoesNotExist:
+            return None
+
+    def get(self, request, pk):
+        item = self.get_object(pk)
+        if not item:
+            return Response({'detail': 'Producto no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
+        return Response(MenuItemSerializer(item).data)
+
+    def patch(self, request, pk):
+        item = self.get_object(pk)
+        if not item:
+            return Response({'detail': 'Producto no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
+        serializer = MenuItemSerializer(item, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        updated = serializer.save()
+        return Response(MenuItemSerializer(updated).data)
+
+    def put(self, request, pk):
+        item = self.get_object(pk)
+        if not item:
+            return Response({'detail': 'Producto no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
+        serializer = MenuItemSerializer(item, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        updated = serializer.save()
+        return Response(MenuItemSerializer(updated).data)
+
+    def delete(self, request, pk):
+        item = self.get_object(pk)
+        if not item:
+            return Response({'detail': 'Producto no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
+        item.delete()
+        return Response({'detail': 'Producto eliminado correctamente.'}, status=status.HTTP_204_NO_CONTENT)
+
+
+class AdminCategoryListCreateView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        seed_default_menu_if_empty()
+        categories = MenuCategory.objects.all().order_by('order', 'name')
+        return Response(MenuCategorySerializer(categories, many=True).data)
+
+    def post(self, request):
+        serializer = MenuCategorySerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        cat = serializer.save()
+        return Response(MenuCategorySerializer(cat).data, status=status.HTTP_201_CREATED)
+
+
+class AdminCategoryDetailView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get_object(self, pk):
+        try:
+            return MenuCategory.objects.get(pk=pk)
+        except MenuCategory.DoesNotExist:
+            return None
+
+    def get(self, request, pk):
+        category = self.get_object(pk)
+        if not category:
+            return Response({'detail': 'Categoría no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
+        return Response(MenuCategorySerializer(category).data)
+
+    def patch(self, request, pk):
+        category = self.get_object(pk)
+        if not category:
+            return Response({'detail': 'Categoría no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
+        serializer = MenuCategorySerializer(category, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        updated = serializer.save()
+        return Response(MenuCategorySerializer(updated).data)
+
+    def delete(self, request, pk):
+        category = self.get_object(pk)
+        if not category:
+            return Response({'detail': 'Categoría no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
+        category.delete()
+        return Response({'detail': 'Categoría eliminada correctamente.'}, status=status.HTTP_204_NO_CONTENT)
+
+
+class ReservationCreateView(APIView):
+    permission_classes = [AllowAny]
+    throttle_classes = [ReservationRateThrottle]
+
+    def post(self, request):
+        # Honeypot anti-bots: si el campo oculto viene lleno, descartamos la reserva
+        # simulando éxito para no alertar al bot.
+        if request.data.get('website'):
+            return Response({'detail': 'Reserva recibida.'}, status=status.HTTP_200_OK)
+
+        serializer = ReservationSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        reservation = serializer.save()
+        notify_new_reservation(reservation)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)

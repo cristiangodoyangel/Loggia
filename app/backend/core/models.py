@@ -51,3 +51,58 @@ class DailyReward(models.Model):
 
     def __str__(self):
         return f'{self.user.email} - {self.date}'
+
+
+class MenuCategory(models.Model):
+    name = models.CharField(max_length=100)
+    icon = models.CharField(max_length=20, default='🍽️')
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['order', 'name']
+        verbose_name = 'Categoría de Menú'
+        verbose_name_plural = 'Categorías de Menú'
+
+    def __str__(self):
+        return f'{self.icon} {self.name}'
+
+
+class MenuItem(models.Model):
+    category = models.ForeignKey(MenuCategory, on_delete=models.CASCADE, related_name='items')
+    name = models.CharField(max_length=150)
+    description = models.TextField(blank=True)
+    price = models.PositiveIntegerField(help_text='Precio en CLP')
+    image_url = models.CharField(max_length=500, blank=True)
+    badge = models.CharField(max_length=50, blank=True, help_text='Ej: Popular, De la casa, Nuevo, Veggie')
+    is_available = models.BooleanField(default=True)
+    order = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ['order', 'name']
+        verbose_name = 'Producto de Menú'
+        verbose_name_plural = 'Productos de Menú'
+
+    def __str__(self):
+        return f'{self.name} (${self.price:,})'
+
+
+class Reservation(models.Model):
+    name = models.CharField(max_length=150)
+    email = models.EmailField()
+    phone = models.CharField(max_length=20)
+    date = models.DateField()
+    time = models.TimeField()
+    comments = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Reserva'
+        verbose_name_plural = 'Reservas'
+
+    def __str__(self):
+        return f'{self.name} - {self.date} {self.time}'
