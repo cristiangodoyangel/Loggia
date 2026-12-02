@@ -217,6 +217,7 @@ const maxPoints = siteConfig.rewards.maxPoints;
     current_description?: string;
     all_cycles?: CycleItem[];
     is_staff?: boolean;
+    registration_enabled?: boolean;
   };
 
   const access = localStorage.getItem(siteConfig.storage.accessToken);
@@ -338,7 +339,7 @@ const maxPoints = siteConfig.rewards.maxPoints;
       .join("");
   };
 
-  let registrationIsOpen = true;
+  let registrationEnabled = false;
 
   const render = (status: RewardStatusData) => {
     const points = status.points ?? 0;
@@ -347,6 +348,8 @@ const maxPoints = siteConfig.rewards.maxPoints;
     const prize = status.current_prize ?? "Una cerveza";
     const desc = status.current_description ?? "1 schop artesanal de la casa";
     const totalVisits = status.total_visits ?? 0;
+
+    registrationEnabled = Boolean(status.registration_enabled);
 
     dispatchPoints(points);
     if (pointsText) pointsText.textContent = String(points);
@@ -374,31 +377,19 @@ const maxPoints = siteConfig.rewards.maxPoints;
         claimBtn.disabled = true;
         claimBtn.innerHTML = `<span></span><span>${prize} Desbloqueado</span>`;
       }
-    } else if (!registrationIsOpen) {
+    } else if (!registrationEnabled) {
       if (claimBtn) {
         claimBtn.disabled = true;
-        claimBtn.innerHTML = `<span>${iconSvg("lock", "h-4 w-4")}</span><span>Registro cerrado</span>`;
+        claimBtn.innerHTML = `<span>${iconSvg("lock", "h-4 w-4")}</span><span>Registro no habilitado</span>`;
       }
       if (statusMsg) {
-        statusMsg.textContent = "El registro de visitas está cerrado. Pídele al personal que lo habilite.";
+        statusMsg.textContent = "Tu registro de visita no está habilitado. Pídele al personal que lo habilite.";
       }
     } else {
       if (claimBtn) {
         claimBtn.disabled = false;
         claimBtn.innerHTML = `<span></span><span>${siteConfig.texts.dashboard.claimButton}</span>`;
       }
-    }
-  };
-
-  const loadRegistrationStatus = async () => {
-    try {
-      const res = await fetch(siteConfig.api.endpoints.registrationStatus);
-      if (res.ok) {
-        const data = await res.json();
-        registrationIsOpen = Boolean(data.is_open);
-      }
-    } catch {
-      // keep default
     }
   };
 
@@ -447,8 +438,8 @@ const maxPoints = siteConfig.rewards.maxPoints;
   if (access) {
     if (claimBtn) {
       claimBtn.onclick = async () => {
-        if (!registrationIsOpen) {
-          if (statusMsg) statusMsg.textContent = "El registro de visitas está cerrado. Pídele al personal que lo habilite.";
+        if (!registrationEnabled) {
+          if (statusMsg) statusMsg.textContent = "Tu registro de visita no está habilitado. Pídele al personal que lo habilite.";
           return;
         }
         claimBtn.disabled = true;
@@ -465,12 +456,16 @@ const maxPoints = siteConfig.rewards.maxPoints;
           if (statusMsg)
             statusMsg.textContent =
               data.detail ?? siteConfig.texts.dashboard.claimError;
-          if (data.detail && String(data.detail).includes("cerrado")) {
-            registrationIsOpen = false;
-            loadRegistrationStatus();
+          if (data.detail && String(data.detail).includes("habilitado")) {
+            registrationEnabled = false;
+            if (claimBtn) {
+              claimBtn.disabled = true;
+              claimBtn.innerHTML = `<span>${iconSvg("lock", "h-4 w-4")}</span><span>Registro no habilitado</span>`;
+            }
+          } else {
+            claimBtn.disabled = false;
+            claimBtn.innerHTML = `<span></span><span>${siteConfig.texts.dashboard.claimButton}</span>`;
           }
-          claimBtn.disabled = false;
-          claimBtn.innerHTML = `<span></span><span>${siteConfig.texts.dashboard.claimButton}</span>`;
         }
       };
     }
@@ -478,6 +473,6 @@ const maxPoints = siteConfig.rewards.maxPoints;
     if (logoutBtn) {
       logoutBtn.onclick = clearSession;
     }
-    loadRegistrationStatus().then(() => load());
+    load();
   }
 </script>

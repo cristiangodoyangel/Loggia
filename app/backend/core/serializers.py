@@ -106,6 +106,7 @@ class UserSerializer(serializers.ModelSerializer):
             'created_at',
             'is_staff',
             'is_superuser',
+            'registration_enabled',
         )
 
 

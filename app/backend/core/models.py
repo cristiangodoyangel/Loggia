@@ -32,6 +32,7 @@ class CustomUser(AbstractUser):
     created_at = models.DateTimeField(auto_now_add=True)
     accepted_terms_at = models.DateTimeField(null=True, blank=True)
     accepted_terms_version = models.CharField(max_length=50, blank=True, default='')
+    registration_enabled = models.BooleanField(default=False)
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []
@@ -92,7 +93,10 @@ class MenuItem(models.Model):
 
 
 class RegistrationConfig(models.Model):
-    """Configuración global: permite o bloquea el auto-registro de visitas."""
+    """Configuración global: permite o bloquea el auto-registro de visitas.
+
+    Obsoleta: el control ahora es por cliente (CustomUser.registration_enabled).
+    """
 
     is_open = models.BooleanField(default=False)
     updated_at = models.DateTimeField(auto_now=True)
@@ -104,19 +108,6 @@ class RegistrationConfig(models.Model):
     def save(self, *args, **kwargs):
         self.pk = 1
         super().save(*args, **kwargs)
-
-    @classmethod
-    def load(cls):
-        obj, _ = cls.objects.get_or_create(pk=1)
-        return obj
-
-    def set_open(self, value):
-        self.is_open = value
-        self.save(update_fields=['is_open', 'updated_at'])
-        return self
-
-    def save_open(self):
-        return self.set_open(True)
 
 
 class Reservation(models.Model):

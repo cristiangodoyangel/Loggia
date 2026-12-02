@@ -89,13 +89,8 @@ def get_reward_status(user):
     total_visits = user.rewards.count()
     data = calculate_cycle_data(total_visits)
     data['is_staff'] = bool(user.is_staff or user.is_superuser)
+    data['registration_enabled'] = bool(user.registration_enabled)
     return data
-
-
-def is_registration_open():
-    from .models import RegistrationConfig
-
-    return RegistrationConfig.load().is_open
 
 
 def get_admin_user_data(user, rewards):
@@ -118,4 +113,5 @@ def get_admin_user_data(user, rewards):
         'current_icon': data['current_icon'],
         'current_description': data['current_description'],
         'visited_today': any(r.date == date.today() for r in rewards),
+        'registration_enabled': bool(user.registration_enabled),
     }

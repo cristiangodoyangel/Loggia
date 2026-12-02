@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import CustomUser, DailyReward, MenuCategory, MenuItem, RegistrationConfig, Reservation
+from .models import CustomUser, DailyReward, MenuCategory, MenuItem, Reservation
 from .notifications import notify_new_reservation
 from .serializers import (
     LoginSerializer,
@@ -19,7 +19,7 @@ from .serializers import (
     UserUpdateSerializer,
 )
 from .throttles import ReservationRateThrottle
-from .utils import get_admin_user_data, get_reward_status, is_registration_open
+from .utils import get_admin_user_data, get_reward_status
 
 
 def get_tokens_for_user(user):
@@ -59,9 +59,9 @@ class RewardClaimView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
-        if not is_registration_open():
+        if not request.user.registration_enabled:
             return Response(
-                {'detail': 'El registro de visitas está cerrado. Pídele al personal que lo habilite.'},
+                {'detail': 'Tu registro de visita no está habilitado. Pídele al personal que lo habilite.'},
                 status=status.HTTP_403_FORBIDDEN,
             )
         today = date.today()
@@ -71,23 +71,9 @@ class RewardClaimView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         DailyReward.objects.create(user=request.user, date=today)
+        request.user.registration_enabled = False
+        request.user.save(update_fields=['registration_enabled'])
         return Response(get_reward_status(request.user), status=status.HTTP_201_CREATED)
-
-
-class RegistrationConfigView(APIView):
-    def get(self, request):
-        return Response({'is_open': is_registration_open()})
-
-    def post(self, request):
-        if not (request.user and request.user.is_authenticated and request.user.is_staff):
-            return Response(
-                {'detail': 'Acceso restringido: solo administradores.'},
-                status=status.HTTP_403_FORBIDDEN,
-            )
-        config = RegistrationConfig.load()
-        config.is_open = not config.is_open
-        config.save()
-        return Response({'is_open': config.is_open})
 
 
 class AdminUsersView(APIView):
@@ -103,7 +89,7 @@ class AdminUsersView(APIView):
         return Response(data)
 
 
-class AdminUserClaimView(APIView):
+class AdminUserRegistrationView(APIView):
     permission_classes = [IsAdminUser]
 
     def post(self, request, pk):
@@ -112,16 +98,10 @@ class AdminUserClaimView(APIView):
         except CustomUser.DoesNotExist:
             return Response({'detail': 'Usuario no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
 
-        today = date.today()
-        if DailyReward.objects.filter(user=user, date=today).exists():
-            return Response(
-                {'detail': 'Este cliente ya registró su visita de hoy.'},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        DailyReward.objects.create(user=user, date=today)
+        user.registration_enabled = not user.registration_enabled
+        user.save(update_fields=['registration_enabled'])
         rewards = list(user.rewards.all())
-        return Response(get_admin_user_data(user, rewards), status=status.HTTP_201_CREATED)
+        return Response(get_admin_user_data(user, rewards))
 
 
 class CurrentUserView(APIView):

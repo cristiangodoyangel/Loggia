@@ -7,7 +7,7 @@ from django.test import override_settings
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from .models import DailyReward, MenuCategory, MenuItem, RegistrationConfig, Reservation
+from .models import DailyReward, MenuCategory, MenuItem, Reservation
 from .serializers import TERMS_VERSION, RegisterSerializer
 from .utils import calculate_cycle_data, get_reward_status
 
@@ -20,7 +20,6 @@ ME_ENDPOINT = '/api/auth/me/'
 STATUS_ENDPOINT = '/api/rewards/status/'
 CLAIM_ENDPOINT = '/api/rewards/claim/'
 ADMIN_USERS_ENDPOINT = '/api/admin/users/'
-REGISTRATION_ENDPOINT = '/api/admin/registration/'
 MENU_ENDPOINT = '/api/menu/'
 ADMIN_MENU_ITEMS_ENDPOINT = '/api/admin/menu/items/'
 ADMIN_MENU_CATEGORIES_ENDPOINT = '/api/admin/menu/categories/'
@@ -285,46 +284,36 @@ class RewardsApiTests(APITestCase):
         self.assertEqual(response.data['points'], 0)
         self.assertEqual(response.data['total_visits'], 0)
 
-    def test_claim_blocked_when_registration_closed(self):
+    def test_claim_blocked_when_not_enabled(self):
         response = self.client.post(CLAIM_ENDPOINT)
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
         self.assertEqual(self.user.rewards.count(), 0)
 
     def test_claim_creates_reward(self):
-        RegistrationConfig.load().save_open()
+        self.user.registration_enabled = True
+        self.user.save(update_fields=['registration_enabled'])
         response = self.client.post(CLAIM_ENDPOINT)
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(response.data['total_visits'], 1)
         self.assertEqual(self.user.rewards.count(), 1)
 
-    def test_claim_duplicate_rejected(self):
-        RegistrationConfig.load().save_open()
+    def test_claim_auto_disables_registration(self):
+        self.user.registration_enabled = True
+        self.user.save(update_fields=['registration_enabled'])
         self.client.post(CLAIM_ENDPOINT)
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.registration_enabled)
+
+    def test_claim_duplicate_rejected(self):
+        self.user.registration_enabled = True
+        self.user.save(update_fields=['registration_enabled'])
+        self.client.post(CLAIM_ENDPOINT)
+        self.user.refresh_from_db()
+        self.user.registration_enabled = True
+        self.user.save(update_fields=['registration_enabled'])
         response = self.client.post(CLAIM_ENDPOINT)
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertEqual(self.user.rewards.count(), 1)
-
-
-class RegistrationConfigApiTests(APITestCase):
-    def test_get_returns_is_open(self):
-        response = self.client.get(REGISTRATION_ENDPOINT)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertIn('is_open', response.data)
-
-    def test_toggle_requires_staff(self):
-        regular = make_user(email='regular@loggia.cl')
-        self.client.force_authenticate(user=regular)
-        response = self.client.post(REGISTRATION_ENDPOINT)
-        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
-
-    def test_toggle_opens_registration(self):
-        admin = make_user(email='admin@loggia.cl', is_staff=True)
-        self.client.force_authenticate(user=admin)
-        self.assertFalse(RegistrationConfig.load().is_open)
-        response = self.client.post(REGISTRATION_ENDPOINT)
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertTrue(response.data['is_open'])
-        self.assertTrue(RegistrationConfig.load().is_open)
 
 
 class AdminUsersApiTests(APITestCase):
@@ -348,17 +337,34 @@ class AdminUsersApiTests(APITestCase):
         self.assertIn('cliente2@loggia.cl', emails)
         self.assertNotIn('admin@loggia.cl', emails)
 
-    def test_admin_claim_creates_reward(self):
+    def test_admin_registration_toggle_enables_client(self):
         client_user = make_user(email='cliente@loggia.cl')
-        url = f'{ADMIN_USERS_ENDPOINT}{client_user.pk}/claim/'
+        url = f'{ADMIN_USERS_ENDPOINT}{client_user.pk}/registration/'
         response = self.client.post(url)
-        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
-        self.assertTrue(response.data['visited_today'])
-        self.assertEqual(client_user.rewards.count(), 1)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTrue(response.data['registration_enabled'])
+        client_user.refresh_from_db()
+        self.assertTrue(client_user.registration_enabled)
 
-    def test_admin_claim_missing_user(self):
-        response = self.client.post(f'{ADMIN_USERS_ENDPOINT}99999/claim/')
+    def test_admin_registration_toggle_disables_client(self):
+        client_user = make_user(email='cliente@loggia.cl', registration_enabled=True)
+        url = f'{ADMIN_USERS_ENDPOINT}{client_user.pk}/registration/'
+        response = self.client.post(url)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertFalse(response.data['registration_enabled'])
+        client_user.refresh_from_db()
+        self.assertFalse(client_user.registration_enabled)
+
+    def test_admin_registration_missing_user(self):
+        response = self.client.post(f'{ADMIN_USERS_ENDPOINT}99999/registration/')
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_admin_registration_requires_staff(self):
+        regular = make_user(email='regular@loggia.cl')
+        self.client.force_authenticate(user=regular)
+        client_user = make_user(email='cliente@loggia.cl')
+        response = self.client.post(f'{ADMIN_USERS_ENDPOINT}{client_user.pk}/registration/')
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
 
 
 class MenuApiTests(APITestCase):
