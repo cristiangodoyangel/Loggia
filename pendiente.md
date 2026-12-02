@@ -7,17 +7,18 @@ producción**. Mientras tanto, todo se prueba en local sin tocar estas configura
 
 ## 1. Datos reales de la empresa
 
-Reemplazar placeholders en `src/config/site.ts` (web):
+✅ **Ya cargados** en `src/config/site.ts`:
 
-| Dato | Actual | Dónde |
-| --- | --- | --- |
-| Teléfono | `+5699999999` | `phoneRaw` |
-| WhatsApp | `+5699999999` | `whatsappRaw` |
-| Email | `correo@correo.cl` | `emailRaw` |
-| Dirección | `Avda Argentina 3256` | `siteConfig.address` |
-| Coordenadas | `-29.9028, -71.252` | `latitude` / `longitude` |
+| Dato | Valor actual |
+| --- | --- |
+| Teléfono / WhatsApp | `+56 9 3665 0633` |
+| Email | `contacto@loggia.cl` |
+| Dirección | `Avenida Cuatro Esquinas 1201, La Serena` |
+| Coordenadas | `-29.938739` / `-71.25034` |
+| Dominio | `https://loggia.cl` |
+| Redes | Instagram/Facebook reales |
 
-> El dominio y las redes ya están corregidos a `loggia.cl` / `@loggia`.
+Solo falta **nombre legal + RUT** (ver §5).
 
 ---
 
