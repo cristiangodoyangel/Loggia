@@ -6,7 +6,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import CustomUser, DailyReward, MenuCategory, MenuItem, Reservation
+from .models import CustomUser, DailyReward, MenuCategory, MenuItem, RegistrationConfig, Reservation
 from .notifications import notify_new_reservation
 from .serializers import (
     LoginSerializer,
@@ -19,7 +19,7 @@ from .serializers import (
     UserUpdateSerializer,
 )
 from .throttles import ReservationRateThrottle
-from .utils import get_admin_user_data, get_reward_status
+from .utils import get_admin_user_data, get_reward_status, is_registration_open
 
 
 def get_tokens_for_user(user):
@@ -59,6 +59,11 @@ class RewardClaimView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
+        if not is_registration_open():
+            return Response(
+                {'detail': 'El registro de visitas está cerrado. Pídele al personal que lo habilite.'},
+                status=status.HTTP_403_FORBIDDEN,
+            )
         today = date.today()
         if DailyReward.objects.filter(user=request.user, date=today).exists():
             return Response(
@@ -67,6 +72,22 @@ class RewardClaimView(APIView):
             )
         DailyReward.objects.create(user=request.user, date=today)
         return Response(get_reward_status(request.user), status=status.HTTP_201_CREATED)
+
+
+class RegistrationConfigView(APIView):
+    def get(self, request):
+        return Response({'is_open': is_registration_open()})
+
+    def post(self, request):
+        if not (request.user and request.user.is_authenticated and request.user.is_staff):
+            return Response(
+                {'detail': 'Acceso restringido: solo administradores.'},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+        config = RegistrationConfig.load()
+        config.is_open = not config.is_open
+        config.save()
+        return Response({'is_open': config.is_open})
 
 
 class AdminUsersView(APIView):

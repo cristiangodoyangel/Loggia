@@ -123,12 +123,27 @@ const fallbackIcon =
       <p class="text-sm text-loggia-muted">
         © {year} {legalName}. Todos los derechos reservados.
       </p>
-      <a
-        href="/terminos"
-        class="text-sm text-loggia-muted transition-colors hover:text-loggia-accent"
+      <div
+        class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-loggia-muted"
       >
-        Aviso de privacidad · Términos y condiciones
-      </a>
+        <a
+          href="/terminos"
+          class="transition-colors hover:text-loggia-accent"
+        >
+          Aviso de privacidad · Términos y condiciones
+        </a>
+        <p>
+          Sitio desarrollado por{' '}
+          <a
+            href="https://www.cgasistemas.cl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-loggia-accent"
+          >
+            www.cgasistemas.cl
+          </a>
+        </p>
+      </div>
     </div>
   </div>
 </footer>

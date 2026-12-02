@@ -92,6 +92,12 @@ def get_reward_status(user):
     return data
 
 
+def is_registration_open():
+    from .models import RegistrationConfig
+
+    return RegistrationConfig.load().is_open
+
+
 def get_admin_user_data(user, rewards):
     total_visits = len(rewards)
     data = calculate_cycle_data(total_visits)

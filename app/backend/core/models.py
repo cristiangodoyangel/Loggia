@@ -91,6 +91,34 @@ class MenuItem(models.Model):
         return f'{self.name} (${self.price:,})'
 
 
+class RegistrationConfig(models.Model):
+    """Configuración global: permite o bloquea el auto-registro de visitas."""
+
+    is_open = models.BooleanField(default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'Configuración de registro'
+        verbose_name_plural = 'Configuración de registro'
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def load(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+    def set_open(self, value):
+        self.is_open = value
+        self.save(update_fields=['is_open', 'updated_at'])
+        return self
+
+    def save_open(self):
+        return self.set_open(True)
+
+
 class Reservation(models.Model):
     name = models.CharField(max_length=150)
     email = models.EmailField()

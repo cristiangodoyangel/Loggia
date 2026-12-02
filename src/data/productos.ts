@@ -18,58 +18,58 @@ export interface Producto {
 export const productos: Producto[] = [
   {
     id: 'cervezas',
-    nombre: 'Cervezas Artesanales',
+    nombre: 'Cervezas de Barril',
     descripcion:
-      'Selección de lagers, IPA y stout de cervecerías locales y nacionales, servidas a la temperatura justa.',
+      'Schops de 500cc y 1L en variedades Blondie, IPA, Kolsh, Lily y Milky Stout, más cheladas y promos de barra.',
     imagen: cerveza,
-    alt: 'Pinta de cerveza artesanal servida en Club Loggia',
+    alt: 'Schop de cerveza artesanal servida en Club Loggia',
   },
   {
     id: 'pizzas',
     nombre: 'Pizzas al Horno',
     descripcion:
-      'Masa madre fermentada 48 horas, ingredientes frescos y horneado a la piedra. De la margarita clásica a propuestas de autor.',
+      'Nueve pizzas de masa madre: Cabra Loca, Chilencis, IPA que Pica, Margaretii y más.',
     imagen: plato,
     alt: 'Pizza artesanal horneada a la piedra en Club Loggia',
   },
   {
-    id: 'cocteles',
-    nombre: 'Cócteles de Autor',
+    id: 'sandwiches',
+    nombre: 'Sándwiches',
     descripcion:
-      'Coctelería clásica y de autor con destilados premium, fruta fresca y técnicas de barra contemporáneas.',
+      'Sándwiches y burgers de la casa: Casi Gringa, Italiani, Chacarebrio, La Trini y opciones de temporada.',
+    imagen: burguer,
+    alt: 'Sándwich de la casa en Club Loggia',
+  },
+  {
+    id: 'picoteos',
+    nombre: 'Picoteos y Tablas',
+    descripcion:
+      'Papas rústicas, quesadillas, mix de empanadas y picoteos pensados para compartir.',
+    imagen: tabla,
+    alt: 'Tabla de picoteo para compartir en Club Loggia',
+  },
+  {
+    id: 'cocteles',
+    nombre: 'Coctelería y Barra',
+    descripcion:
+      'Clásicos, de autor y mocktails: Pisco Sour, Negroni, Elqui Real, Rubí y más.',
     imagen: coctel,
     alt: 'Cóctel de autor preparado en la barra de Club Loggia',
   },
   {
-    id: 'tablas',
-    nombre: 'Tablas para Compartir',
+    id: 'destilados',
+    nombre: 'Destilados',
     descripcion:
-      'Tablas de quesos, embutidos y picoteos pensadas para disfrutar en grupo junto a tu bebida favorita.',
-    imagen: tabla,
-    alt: 'Tabla de quesos y embutidos para compartir',
-  },
-  {
-    id: 'burgers',
-    nombre: 'Burgers de la Casa',
-    descripcion:
-      'Hamburguesas de carne a la parrilla con pan brioche, quesos fundidos y salsas de elaboración propia.',
-    imagen: burguer,
-    alt: 'Hamburguesa artesanal con pan brioche en Club Loggia',
+      'Piscos, gin, ron, vodka y whisky: Alto del Carmen, Tanqueray, Jack Daniel’s y más.',
+    imagen: destilados,
+    alt: 'Botellas de destilados premium en la barra de Club Loggia',
   },
   {
     id: 'vinos',
-    nombre: 'Carta de Vinos',
+    nombre: 'Vinos',
     descripcion:
-      'Vinos chilenos seleccionados, desde cepas emblemáticas hasta etiquetas de autor para maridar tu velada.',
+      'Tintos, blancos y espumantes seleccionados para maridar tu velada.',
     imagen: vino,
-    alt: 'Copa de vino tinto de la carta de Club Loggia',
-  },
-  {
-    id: 'destilados',
-    nombre: 'Barra de Destilados',
-    descripcion:
-      'Whisky, gin, ron y pisco: una barra de destilados para los paladares más exigentes.',
-    imagen: destilados,
-    alt: 'Botellas de destilados premium en la barra de Club Loggia',
+    alt: 'Copa de vino de la carta de Club Loggia',
   },
 ];

@@ -338,6 +338,8 @@ const maxPoints = siteConfig.rewards.maxPoints;
       .join("");
   };
 
+  let registrationIsOpen = true;
+
   const render = (status: RewardStatusData) => {
     const points = status.points ?? 0;
     const max = status.max_points ?? siteConfig.rewards.maxPoints;
@@ -372,11 +374,31 @@ const maxPoints = siteConfig.rewards.maxPoints;
         claimBtn.disabled = true;
         claimBtn.innerHTML = `<span></span><span>${prize} Desbloqueado</span>`;
       }
+    } else if (!registrationIsOpen) {
+      if (claimBtn) {
+        claimBtn.disabled = true;
+        claimBtn.innerHTML = `<span>${iconSvg("lock", "h-4 w-4")}</span><span>Registro cerrado</span>`;
+      }
+      if (statusMsg) {
+        statusMsg.textContent = "El registro de visitas está cerrado. Pídele al personal que lo habilite.";
+      }
     } else {
       if (claimBtn) {
         claimBtn.disabled = false;
         claimBtn.innerHTML = `<span></span><span>${siteConfig.texts.dashboard.claimButton}</span>`;
       }
+    }
+  };
+
+  const loadRegistrationStatus = async () => {
+    try {
+      const res = await fetch(siteConfig.api.endpoints.registrationStatus);
+      if (res.ok) {
+        const data = await res.json();
+        registrationIsOpen = Boolean(data.is_open);
+      }
+    } catch {
+      // keep default
     }
   };
 
@@ -425,6 +447,10 @@ const maxPoints = siteConfig.rewards.maxPoints;
   if (access) {
     if (claimBtn) {
       claimBtn.onclick = async () => {
+        if (!registrationIsOpen) {
+          if (statusMsg) statusMsg.textContent = "El registro de visitas está cerrado. Pídele al personal que lo habilite.";
+          return;
+        }
         claimBtn.disabled = true;
         claimBtn.innerHTML = `<span>${iconSvg("loader-circle", "h-4 w-4 animate-spin")}</span><span>Registrando…</span>`;
         const { ok, data } = await request(siteConfig.api.endpoints.claim, {
@@ -439,6 +465,10 @@ const maxPoints = siteConfig.rewards.maxPoints;
           if (statusMsg)
             statusMsg.textContent =
               data.detail ?? siteConfig.texts.dashboard.claimError;
+          if (data.detail && String(data.detail).includes("cerrado")) {
+            registrationIsOpen = false;
+            loadRegistrationStatus();
+          }
           claimBtn.disabled = false;
           claimBtn.innerHTML = `<span></span><span>${siteConfig.texts.dashboard.claimButton}</span>`;
         }
@@ -448,6 +478,6 @@ const maxPoints = siteConfig.rewards.maxPoints;
     if (logoutBtn) {
       logoutBtn.onclick = clearSession;
     }
-    load();
+    loadRegistrationStatus().then(() => load());
   }
 </script>

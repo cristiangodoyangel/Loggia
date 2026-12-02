@@ -144,20 +144,20 @@ export const siteConfig: SiteConfig = {
   },
 
   hours: [
-    { days: 'Miércoles y Jueves', time: '18:00 – 02:00 hrs' },
-    { days: 'Viernes y Sábado', time: '13:00 – 02:00 hrs' },
-    { days: 'Domingo a Martes', time: 'CERRADO' },
+    { days: 'Lunes a Jueves', time: '18:00 – 01:00 hrs' },
+    { days: 'Viernes y Sábado', time: '18:00 – 02:00 hrs' },
+    { days: 'Domingo', time: 'CERRADO' },
   ],
 
   openingHoursSpecification: [
     {
-      dayOfWeek: ['Wednesday', 'Thursday'],
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
       opens: '18:00',
-      closes: '02:00',
+      closes: '01:00',
     },
     {
       dayOfWeek: ['Friday', 'Saturday'],
-      opens: '13:00',
+      opens: '18:00',
       closes: '02:00',
     },
   ],

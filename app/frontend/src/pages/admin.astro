@@ -6,30 +6,19 @@ const { admin, auth } = siteConfig.texts;
 ---
 
 <Layout title={admin.title}>
-  <section
-    class="relative isolate overflow-hidden bg-loggia-bg min-h-[calc(100vh-6rem)]"
-  >
+  <section class="relative isolate overflow-hidden bg-loggia-bg min-h-[calc(100vh-6rem)]">
     <!-- Ambient Golden Backlight -->
     <div
       class="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-gradient-to-b from-loggia-accent/12 via-loggia-accent/5 to-transparent blur-3xl"
       aria-hidden="true"
-    >
-    </div>
+    ></div>
 
     <div class="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
       <!-- ==================== ADMIN LOGIN VIEW ==================== -->
       <div id="admin-login-view" class="mx-auto max-w-md py-10">
-        <div
-          class="rounded-2xl border border-loggia-text/10 bg-loggia-surface p-6 sm:p-8"
-        >
+        <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface p-6 sm:p-8">
           <div class="text-center">
-            <div
-              class="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-loggia-accent/30 bg-loggia-accent/10 text-2xl"
-            >
-            </div>
-            <h1
-              class="mt-4 text-2xl font-black tracking-tight text-loggia-text sm:text-3xl"
-            >
+            <h1 class="text-2xl font-black tracking-tight text-loggia-text sm:text-3xl">
               {admin.loginTitle}
             </h1>
             <p class="mt-2 text-sm text-loggia-muted">{admin.loginSubtitle}</p>
@@ -81,8 +70,7 @@ const { admin, auth } = siteConfig.texts;
               id="admin-login-error"
               role="alert"
               class="text-center text-sm text-loggia-accent"
-            >
-            </p>
+            ></p>
           </form>
         </div>
       </div>
@@ -92,9 +80,7 @@ const { admin, auth } = siteConfig.texts;
         id="admin-denied-view"
         class="hidden mx-auto max-w-lg text-center py-16"
       >
-        <div
-          class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-loggia-accent/30 bg-loggia-accent/10 shadow-[0_0_25px_rgba(212,175,55,0.25)]"
-        >
+        <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-loggia-accent/30 bg-loggia-accent/10 shadow-[0_0_25px_rgba(212,175,55,0.25)]">
           <span class="text-3xl"></span>
         </div>
         <h1 class="mt-6 text-2xl font-black text-loggia-text sm:text-3xl">
@@ -105,9 +91,7 @@ const { admin, auth } = siteConfig.texts;
           del local Loggia. Tu cuenta actual no cuenta con permisos de
           administrador.
         </p>
-        <div
-          class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
-        >
+        <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
             href="/dashboard"
             class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-6 py-3 text-sm font-bold text-loggia-bg shadow-lg shadow-loggia-accent/20 transition-all hover:brightness-110 sm:w-auto"
@@ -128,17 +112,14 @@ const { admin, auth } = siteConfig.texts;
       <!-- ==================== MAIN ADMIN DASHBOARD (Shown only to verified admins) ==================== -->
       <div id="admin-main-view" class="hidden space-y-8">
         <!-- Header Row: Title & Actions -->
-        <div
-          class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-b border-loggia-text/10 pb-6"
-        >
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between border-b border-loggia-text/10 pb-6">
           <div>
-            <h1
-              class="mt-3 text-3xl font-black tracking-tight text-loggia-text sm:text-4xl"
-            >
+            <h1 class="mt-3 text-3xl font-black tracking-tight text-loggia-text sm:text-4xl">
               Panel de Administración
             </h1>
             <p class="mt-1 text-sm text-loggia-muted">
-              Gestión del Club de Fidelidad, carta digital QR y mesas de Club Loggia.
+              Gestión del Club de Fidelidad, carta digital QR y mesas de Club
+              Loggia.
             </p>
           </div>
 
@@ -149,7 +130,29 @@ const { admin, auth } = siteConfig.texts;
               target="_blank"
               class="inline-flex items-center gap-1.5 rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-4 py-2 text-xs sm:text-sm font-bold text-loggia-accent hover:bg-loggia-accent hover:text-loggia-bg transition-all"
             >
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect width="5" height="5" x="3" y="3" rx="1" />
+                <rect width="5" height="5" x="16" y="3" rx="1" />
+                <rect width="5" height="5" x="3" y="16" rx="1" />
+                <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+                <path d="M21 21v.01" />
+                <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+                <path d="M3 12h.01" />
+                <path d="M12 3h.01" />
+                <path d="M12 16v.01" />
+                <path d="M16 12h1" />
+                <path d="M21 12v.01" />
+                <path d="M12 21v-1" />
+              </svg>
               <span>Ver Menú QR</span>
             </a>
             <button
@@ -169,7 +172,21 @@ const { admin, auth } = siteConfig.texts;
             type="button"
             class="admin-main-tab active inline-flex items-center gap-2 rounded-full border border-loggia-accent bg-loggia-accent px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all"
           >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
             <span>Clientes & Recompensas</span>
           </button>
           <button
@@ -177,236 +194,301 @@ const { admin, auth } = siteConfig.texts;
             type="button"
             class="admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all"
           >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Z"/><path d="M21 15v7"/></svg>
-            <span>Gestión Menú QR</span>
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+              <path d="M7 2v20" />
+              <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Z" />
+              <path d="M21 15v7" />
+            </svg>
+            <span>Gestionar Menú</span>
           </button>
           <button
             id="admin-tab-qr"
             type="button"
             class="admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all"
           >
-            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="5" height="5" x="3" y="3" rx="1" />
+              <rect width="5" height="5" x="16" y="3" rx="1" />
+              <rect width="5" height="5" x="3" y="16" rx="1" />
+              <path d="M21 16h-3a2 2 0 0 0-2 2v3" />
+              <path d="M21 21v.01" />
+              <path d="M12 7v3a2 2 0 0 1-2 2H7" />
+              <path d="M3 12h.01" />
+              <path d="M12 3h.01" />
+              <path d="M12 16v.01" />
+              <path d="M16 12h1" />
+              <path d="M21 12v.01" />
+              <path d="M12 21v-1" />
+            </svg>
             <span>Código QR para Mesas</span>
           </button>
         </div>
 
         <!-- ==================== TAB 1: CLIENTS & LOYALTY VIEW ==================== -->
         <div id="section-clients-view" class="space-y-8">
+          <!-- Registration Gate Toggle -->
+          <div
+            id="registration-gate"
+            class="flex flex-col gap-4 rounded-2xl border p-5 shadow-lg backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div class="flex items-center gap-3">
+              <span
+                id="registration-gate-dot"
+                class="flex h-3 w-3 shrink-0 rounded-full bg-loggia-muted"
+              ></span>
+              <div>
+                <p class="text-sm font-bold text-loggia-text">
+                  Registro de visitas
+                </p>
+                <p
+                  id="registration-gate-label"
+                  class="text-xs text-loggia-muted"
+                >
+                  Cargando estado…
+                </p>
+              </div>
+            </div>
+            <button
+              id="registration-toggle-btn"
+              type="button"
+              disabled
+              class="inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold transition-all disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <span id="registration-toggle-label">…</span>
+            </button>
+          </div>
+
           <!-- KPI Summary Cards -->
           <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <!-- Total Clients -->
-          <div
-            class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm"
-          >
-            <div class="flex items-center justify-between">
-              <span
-                class="text-xs font-semibold uppercase tracking-wider text-loggia-muted"
-                >Total Clientes</span
+            <!-- Total Clients -->
+            <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-loggia-muted">
+                  Total Clientes
+                </span>
+              </div>
+              <p
+                id="kpi-total-clients"
+                class="mt-3 text-3xl font-black text-loggia-text"
               >
-            </div>
-            <p
-              id="kpi-total-clients"
-              class="mt-3 text-3xl font-black text-loggia-text"
-            >
-              0
-            </p>
-            <span class="text-[11px] text-loggia-muted"
-              >Registrados en Club Loggia</span
-            >
-          </div>
-
-          <!-- Visited Today -->
-          <div
-            class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm"
-          >
-            <div class="flex items-center justify-between">
-              <span
-                class="text-xs font-semibold uppercase tracking-wider text-loggia-muted"
-                >Visitas Hoy</span
-              >
-            </div>
-            <p
-              id="kpi-visited-today"
-              class="mt-3 text-3xl font-black text-loggia-accent"
-            >
-              0
-            </p>
-            <span class="text-[11px] text-loggia-muted"
-              >Clientes asistieron hoy</span
-            >
-          </div>
-
-          <!-- Ready for Prize -->
-          <div
-            class="rounded-2xl border border-loggia-accent/35 bg-loggia-surface/90 p-5 shadow-lg shadow-loggia-accent/5 backdrop-blur-sm"
-          >
-            <div class="flex items-center justify-between">
-              <span
-                class="text-xs font-semibold uppercase tracking-wider text-loggia-accent"
-                >Premios Listos</span
-              >
-            </div>
-            <p
-              id="kpi-unlocked"
-              class="mt-3 text-3xl font-black text-loggia-accent"
-            >
-              0
-            </p>
-            <span class="text-[11px] text-loggia-accent/80"
-              >Vasos completos para canjear</span
-            >
-          </div>
-
-          <!-- Total Visits Cumulative -->
-          <div
-            class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm"
-          >
-            <div class="flex items-center justify-between">
-              <span
-                class="text-xs font-semibold uppercase tracking-wider text-loggia-muted"
-                >Visitas Totales</span
-              >
-            </div>
-            <p
-              id="kpi-total-visits"
-              class="mt-3 text-3xl font-black text-loggia-text"
-            >
-              0
-            </p>
-            <span class="text-[11px] text-loggia-muted"
-              >Visitas históricas del club</span
-            >
-          </div>
-        </div>
-
-        <!-- Search & Filter Controls -->
-        <div
-          class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/80 p-4 shadow-md backdrop-blur-sm"
-        >
-          <div
-            class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between"
-          >
-            <!-- Search Box -->
-            <div class="relative flex-1 max-w-md">
-              <span
-                class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-loggia-muted/70"
-              >
-                <svg
-                  class="h-4 w-4"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
+                0
+              </p>
+              <span class="text-[11px] text-loggia-muted">
+                Registrados en Club Loggia
               </span>
-              <input
-                id="admin-search"
-                type="search"
-                placeholder="Buscar por nombre, email o teléfono…"
-                class="w-full rounded-xl border border-loggia-text/10 bg-loggia-bg/80 pl-10 pr-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
-              />
             </div>
 
-            <!-- Filter Buttons/Dropdown -->
-            <div class="flex flex-wrap items-center gap-2">
-              <select
-                id="admin-filter"
-                class="rounded-xl border border-loggia-text/10 bg-loggia-bg/80 px-4 py-2.5 text-sm font-medium text-loggia-text transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent cursor-pointer"
+            <!-- Visited Today -->
+            <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-loggia-muted">
+                  Visitas Hoy
+                </span>
+              </div>
+              <p
+                id="kpi-visited-today"
+                class="mt-3 text-3xl font-black text-loggia-accent"
               >
-                <option value="all">Todos los clientes</option>
-                <option value="unlocked">Con premio listo (5/5)</option>
-                <option value="visited">Asistieron hoy</option>
-                <option value="pending">Pendientes de registrar hoy</option>
-                <option value="cycle-1">Ciclo 1: Una cerveza</option>
-                <option value="cycle-2">Ciclo 2: Dos cervezas</option>
-                <option value="cycle-3">Ciclo 3: Una tabla</option>
-                <option value="cycle-4">Ciclo 4: Una pizza familiar</option>
-                <option value="cycle-5">Ciclo 5: Tabla + Cerveza</option>
-              </select>
+                0
+              </p>
+              <span class="text-[11px] text-loggia-muted">
+                Clientes asistieron hoy
+              </span>
+            </div>
+
+            <!-- Ready for Prize -->
+            <div class="rounded-2xl border border-loggia-accent/35 bg-loggia-surface/90 p-5 shadow-lg shadow-loggia-accent/5 backdrop-blur-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-loggia-accent">
+                  Premios Listos
+                </span>
+              </div>
+              <p
+                id="kpi-unlocked"
+                class="mt-3 text-3xl font-black text-loggia-accent"
+              >
+                0
+              </p>
+              <span class="text-[11px] text-loggia-accent/80">
+                Vasos completos para canjear
+              </span>
+            </div>
+
+            <!-- Total Visits Cumulative -->
+            <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-loggia-muted">
+                  Visitas Totales
+                </span>
+              </div>
+              <p
+                id="kpi-total-visits"
+                class="mt-3 text-3xl font-black text-loggia-text"
+              >
+                0
+              </p>
+              <span class="text-[11px] text-loggia-muted">
+                Visitas históricas del club
+              </span>
             </div>
           </div>
-        </div>
 
-        <!-- Status / Toast Message -->
-        <div class="min-h-[28px] flex items-center">
-          <p
-            id="admin-status"
-            role="status"
-            aria-live="polite"
-            class="text-xs sm:text-sm font-semibold empty:hidden transition-all duration-300"
-          >
-          </p>
-        </div>
-
-        <!-- Clients Table Container -->
-        <div
-          class="overflow-hidden rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 shadow-xl"
-        >
-          <div class="overflow-x-auto">
-            <table class="w-full min-w-[760px] text-left text-sm">
-              <thead>
-                <tr
-                  class="border-b border-loggia-text/10 bg-loggia-text/[0.02] text-[11px] font-bold uppercase tracking-wider text-loggia-muted"
-                >
-                  <th scope="col" class="px-5 py-3.5">Cliente</th>
-                  <th scope="col" class="px-5 py-3.5">Contacto</th>
-                  <th scope="col" class="px-5 py-3.5 text-center">Nivel / Ciclo</th>
-                  <th scope="col" class="px-5 py-3.5">Progreso en Vaso</th>
-                  <th scope="col" class="px-5 py-3.5 text-center">Estado / Premio</th>
-                  <th scope="col" class="px-5 py-3.5 text-right">Acción</th>
-                </tr>
-              </thead>
-              <tbody
-                id="admin-tbody"
-                class="divide-y divide-loggia-text/5 font-normal"
-              >
-                <tr>
-                  <td
-                    colspan="6"
-                    class="px-5 py-16 text-center text-loggia-muted"
+          <!-- Search & Filter Controls -->
+          <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/80 p-4 shadow-md backdrop-blur-sm">
+            <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <!-- Search Box -->
+              <div class="relative flex-1 max-w-md">
+                <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-loggia-muted/70">
+                  <svg
+                    class="h-4 w-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
                   >
-                    <div
-                      class="flex flex-col items-center justify-center gap-2"
-                    >
-                      <svg class="h-6 w-6 animate-spin text-loggia-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
-                      <span class="text-sm">Cargando base de clientes…</span>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                    ></path>
+                  </svg>
+                </span>
+                <input
+                  id="admin-search"
+                  type="search"
+                  placeholder="Buscar por nombre, email o teléfono…"
+                  class="w-full rounded-xl border border-loggia-text/10 bg-loggia-bg/80 pl-10 pr-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+                />
+              </div>
 
-          <!-- Table Footer Pagination -->
-          <div
-            class="flex flex-col gap-3 border-t border-loggia-text/10 bg-loggia-text/[0.01] px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <p id="page-info" class="text-xs font-medium text-loggia-muted"></p>
-            <div class="flex items-center gap-2">
-              <button
-                id="page-prev"
-                type="button"
-                class="inline-flex items-center gap-1 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-4 py-2 text-xs font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <span>←</span>
-                <span>Anterior</span>
-              </button>
-              <button
-                id="page-next"
-                type="button"
-                class="inline-flex items-center gap-1 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-4 py-2 text-xs font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                <span>Siguiente</span>
-                <span>→</span>
-              </button>
+              <!-- Filter Buttons/Dropdown -->
+              <div class="flex flex-wrap items-center gap-2">
+                <select
+                  id="admin-filter"
+                  class="rounded-xl border border-loggia-text/10 bg-loggia-bg/80 px-4 py-2.5 text-sm font-medium text-loggia-text transition-colors focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent cursor-pointer"
+                >
+                  <option value="all">Todos los clientes</option>
+                  <option value="unlocked">Con premio listo (5/5)</option>
+                  <option value="visited">Asistieron hoy</option>
+                  <option value="pending">Pendientes de registrar hoy</option>
+                  <option value="cycle-1">Ciclo 1: Una cerveza</option>
+                  <option value="cycle-2">Ciclo 2: Dos cervezas</option>
+                  <option value="cycle-3">Ciclo 3: Una tabla</option>
+                  <option value="cycle-4">Ciclo 4: Una pizza familiar</option>
+                  <option value="cycle-5">Ciclo 5: Tabla + Cerveza</option>
+                </select>
+              </div>
             </div>
           </div>
-        </div>
+
+          <!-- Status / Toast Message -->
+          <div class="min-h-[28px] flex items-center">
+            <p
+              id="admin-status"
+              role="status"
+              aria-live="polite"
+              class="text-xs sm:text-sm font-semibold empty:hidden transition-all duration-300"
+            ></p>
+          </div>
+
+          <!-- Clients Table Container -->
+          <div class="overflow-hidden rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 shadow-xl">
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[760px] text-left text-sm">
+                <thead>
+                  <tr class="border-b border-loggia-text/10 bg-loggia-text/[0.02] text-[11px] font-bold uppercase tracking-wider text-loggia-muted">
+                    <th scope="col" class="px-5 py-3.5">
+                      Cliente
+                    </th>
+                    <th scope="col" class="px-5 py-3.5">
+                      Contacto
+                    </th>
+                    <th scope="col" class="px-5 py-3.5 text-center">
+                      Nivel / Ciclo
+                    </th>
+                    <th scope="col" class="px-5 py-3.5">
+                      Progreso en Vaso
+                    </th>
+                    <th scope="col" class="px-5 py-3.5 text-center">
+                      Estado / Premio
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="admin-tbody"
+                  class="divide-y divide-loggia-text/5 font-normal"
+                >
+                  <tr>
+                    <td
+                      colspan="5"
+                      class="px-5 py-16 text-center text-loggia-muted"
+                    >
+                      <div class="flex flex-col items-center justify-center gap-2">
+                        <svg
+                          class="h-6 w-6 animate-spin text-loggia-accent"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                        </svg>
+                        <span class="text-sm">Cargando base de clientes…</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Table Footer Pagination -->
+            <div class="flex flex-col gap-3 border-t border-loggia-text/10 bg-loggia-text/[0.01] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+              <p
+                id="page-info"
+                class="text-xs font-medium text-loggia-muted"
+              ></p>
+              <div class="flex items-center gap-2">
+                <button
+                  id="page-prev"
+                  type="button"
+                  class="inline-flex items-center gap-1 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-4 py-2 text-xs font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <span>←</span>
+                  <span>Anterior</span>
+                </button>
+                <button
+                  id="page-next"
+                  type="button"
+                  class="inline-flex items-center gap-1 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-4 py-2 text-xs font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <span>Siguiente</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
         <!-- End of #section-clients-view -->
 
@@ -419,7 +501,8 @@ const { admin, auth } = siteConfig.texts;
                 Productos de la Carta QR
               </h2>
               <p class="mt-1 text-xs sm:text-sm text-loggia-muted">
-                Agrega, edita precios, modifica descripciones y actualiza la disponibilidad de productos en la carta en tiempo real.
+                Agrega, edita precios, modifica descripciones y actualiza la
+                disponibilidad de productos en la carta en tiempo real.
               </p>
             </div>
             <button
@@ -435,24 +518,60 @@ const { admin, auth } = siteConfig.texts;
           <!-- Menu Stats Row -->
           <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
-              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-muted">Total Productos</span>
-              <p id="kpi-menu-total" class="mt-2 text-3xl font-black text-loggia-text">0</p>
-              <span class="text-[11px] text-loggia-muted">En la base de datos</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-muted">
+                Total Productos
+              </span>
+              <p
+                id="kpi-menu-total"
+                class="mt-2 text-3xl font-black text-loggia-text"
+              >
+                0
+              </p>
+              <span class="text-[11px] text-loggia-muted">
+                En la base de datos
+              </span>
             </div>
             <div class="rounded-2xl border border-loggia-accent/30 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
-              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-accent">Disponibles</span>
-              <p id="kpi-menu-available" class="mt-2 text-3xl font-black text-loggia-accent">0</p>
-              <span class="text-[11px] text-loggia-muted">Visibles para pedir</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-accent">
+                Disponibles
+              </span>
+              <p
+                id="kpi-menu-available"
+                class="mt-2 text-3xl font-black text-loggia-accent"
+              >
+                0
+              </p>
+              <span class="text-[11px] text-loggia-muted">
+                Visibles para pedir
+              </span>
             </div>
             <div class="rounded-2xl border border-loggia-text/20 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
-              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-muted">Fuera de Stock</span>
-              <p id="kpi-menu-out" class="mt-2 text-3xl font-black text-loggia-muted">0</p>
-              <span class="text-[11px] text-loggia-muted">Marcados como agotados</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-muted">
+                Fuera de Stock
+              </span>
+              <p
+                id="kpi-menu-out"
+                class="mt-2 text-3xl font-black text-loggia-muted"
+              >
+                0
+              </p>
+              <span class="text-[11px] text-loggia-muted">
+                Marcados como agotados
+              </span>
             </div>
             <div class="rounded-2xl border border-loggia-accent/30 bg-loggia-surface/90 p-5 shadow-lg backdrop-blur-sm">
-              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-accent">Categorías</span>
-              <p id="kpi-menu-categories" class="mt-2 text-3xl font-black text-loggia-accent">0</p>
-              <span class="text-[11px] text-loggia-muted">Secciones activas</span>
+              <span class="text-xs font-semibold uppercase tracking-wider text-loggia-accent">
+                Categorías
+              </span>
+              <p
+                id="kpi-menu-categories"
+                class="mt-2 text-3xl font-black text-loggia-accent"
+              >
+                0
+              </p>
+              <span class="text-[11px] text-loggia-muted">
+                Secciones activas
+              </span>
             </div>
           </div>
 
@@ -464,7 +583,8 @@ const { admin, auth } = siteConfig.texts;
                   Categorías de la Carta
                 </h3>
                 <p class="mt-0.5 text-xs text-loggia-muted">
-                  Crea, renombra, reordena o desactiva las secciones del menú QR.
+                  Crea, renombra, reordena o desactiva las secciones del menú
+                  QR.
                 </p>
               </div>
               <button
@@ -483,14 +603,27 @@ const { admin, auth } = siteConfig.texts;
               <table class="w-full text-left text-xs sm:text-sm">
                 <thead class="border-b border-loggia-text/10 bg-loggia-bg/60 text-xs font-black uppercase tracking-wider text-loggia-muted">
                   <tr>
-                    <th scope="col" class="py-3 px-4">Categoría</th>
-                    <th scope="col" class="py-3 px-4 text-center">Orden</th>
-                    <th scope="col" class="py-3 px-4 text-center">Productos</th>
-                    <th scope="col" class="py-3 px-4 text-center">Estado</th>
-                    <th scope="col" class="py-3 px-4 text-right">Acciones</th>
+                    <th scope="col" class="py-3 px-4">
+                      Categoría
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-center">
+                      Orden
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-center">
+                      Productos
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-center">
+                      Estado
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-right">
+                      Acciones
+                    </th>
                   </tr>
                 </thead>
-                <tbody id="admin-categories-tbody" class="divide-y divide-loggia-text/5 bg-loggia-surface/40">
+                <tbody
+                  id="admin-categories-tbody"
+                  class="divide-y divide-loggia-text/5 bg-loggia-surface/40"
+                >
                   <!-- Injected via script -->
                 </tbody>
               </table>
@@ -540,21 +673,37 @@ const { admin, auth } = siteConfig.texts;
             </div>
 
             <!-- Feedback Alert for Menu -->
-            <div id="menu-admin-feedback" class="empty:hidden min-h-[28px]"></div>
+            <div
+              id="menu-admin-feedback"
+              class="empty:hidden min-h-[28px]"
+            ></div>
 
             <!-- Menu Table -->
             <div class="overflow-x-auto rounded-xl border border-loggia-text/10">
               <table class="w-full text-left text-xs sm:text-sm">
                 <thead class="border-b border-loggia-text/10 bg-loggia-bg/60 text-xs font-black uppercase tracking-wider text-loggia-muted">
                   <tr>
-                    <th scope="col" class="py-3 px-4">Producto</th>
-                    <th scope="col" class="py-3 px-4">Categoría</th>
-                    <th scope="col" class="py-3 px-4">Precio</th>
-                    <th scope="col" class="py-3 px-4 text-center">Estado (Click para cambiar)</th>
-                    <th scope="col" class="py-3 px-4 text-right">Acciones</th>
+                    <th scope="col" class="py-3 px-4">
+                      Producto
+                    </th>
+                    <th scope="col" class="py-3 px-4">
+                      Categoría
+                    </th>
+                    <th scope="col" class="py-3 px-4">
+                      Precio
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-center">
+                      Estado (Click para cambiar)
+                    </th>
+                    <th scope="col" class="py-3 px-4 text-right">
+                      Acciones
+                    </th>
                   </tr>
                 </thead>
-                <tbody id="menu-admin-tbody" class="divide-y divide-loggia-text/5 bg-loggia-surface/40">
+                <tbody
+                  id="menu-admin-tbody"
+                  class="divide-y divide-loggia-text/5 bg-loggia-surface/40"
+                >
                   <!-- Injected via script -->
                 </tbody>
               </table>
@@ -570,7 +719,8 @@ const { admin, auth } = siteConfig.texts;
                 Código QR para Mesas y Barra
               </h2>
               <p class="mt-1 text-xs sm:text-sm text-loggia-muted">
-                Genera, descarga o imprime los códigos QR oficiales para que los clientes escaneen desde sus mesas.
+                Genera, descarga o imprime los códigos QR oficiales para que los
+                clientes escaneen desde sus mesas.
               </p>
             </div>
             <div class="flex items-center gap-2">
@@ -579,7 +729,20 @@ const { admin, auth } = siteConfig.texts;
                 type="button"
                 class="inline-flex items-center gap-2 rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-accent hover:bg-loggia-accent hover:text-loggia-bg transition-all cursor-pointer"
               >
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+                  <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+                  <rect x="6" y="14" width="12" height="8" rx="1" />
+                </svg>
                 <span>Imprimir Tarjeta</span>
               </button>
               <a
@@ -588,14 +751,30 @@ const { admin, auth } = siteConfig.texts;
                 target="_blank"
                 class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-md shadow-loggia-accent/20 hover:brightness-110 transition-all cursor-pointer"
               >
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M12 15V3" />
+                </svg>
                 <span>Descargar PNG</span>
               </a>
             </div>
           </div>
 
           <!-- Printable Table Stand Preview Card -->
-          <div id="printable-qr-card" class="mx-auto max-w-sm rounded-3xl border-2 border-loggia-accent/30 bg-loggia-surface p-8 text-center shadow-2xl relative overflow-hidden">
+          <div
+            id="printable-qr-card"
+            class="mx-auto max-w-sm rounded-3xl border-2 border-loggia-accent/30 bg-loggia-surface p-8 text-center shadow-2xl relative overflow-hidden"
+          >
             <div class="absolute -top-16 left-1/2 -z-0 h-40 w-40 -translate-x-1/2 rounded-full bg-loggia-accent/20 blur-2xl"></div>
 
             <div class="relative z-10">
@@ -606,7 +785,8 @@ const { admin, auth } = siteConfig.texts;
                 Carta Digital & Menú
               </h3>
               <p class="mt-1 text-xs text-loggia-muted">
-                Escanea con la cámara de tu celular para ver nuestras cervezas, pizzas y tablas
+                Escanea con la cámara de tu celular para ver nuestras cervezas,
+                pizzas y tablas
               </p>
 
               <!-- QR Code Display Frame -->
@@ -619,11 +799,38 @@ const { admin, auth } = siteConfig.texts;
               </div>
 
               <div class="flex items-center justify-center gap-2 text-xs font-semibold text-loggia-accent">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-                <span>Suma visitas en cada pedido y gana cervezas de regalo</span>
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                </svg>
+                <span>
+                  Suma visitas en cada pedido y gana cervezas de regalo
+                </span>
+                <svg
+                  class="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+                </svg>
               </div>
-              <p id="admin-qr-url-label" class="mt-3 text-[11px] font-mono text-loggia-muted/80 break-all bg-loggia-bg/60 p-2 rounded-xl border border-loggia-text/10">
+              <p
+                id="admin-qr-url-label"
+                class="mt-3 text-[11px] font-mono text-loggia-muted/80 break-all bg-loggia-bg/60 p-2 rounded-xl border border-loggia-text/10"
+              >
                 https://loggia.cl/menu
               </p>
             </div>
@@ -655,7 +862,10 @@ const { admin, auth } = siteConfig.texts;
           <input type="hidden" id="modal-item-id" />
 
           <div>
-            <label for="modal-item-name" class="mb-1 block text-xs font-semibold text-loggia-text">
+            <label
+              for="modal-item-name"
+              class="mb-1 block text-xs font-semibold text-loggia-text"
+            >
               Nombre del producto *
             </label>
             <input
@@ -669,7 +879,10 @@ const { admin, auth } = siteConfig.texts;
 
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label for="modal-item-category" class="mb-1 block text-xs font-semibold text-loggia-text">
+              <label
+                for="modal-item-category"
+                class="mb-1 block text-xs font-semibold text-loggia-text"
+              >
                 Categoría *
               </label>
               <select
@@ -682,8 +895,12 @@ const { admin, auth } = siteConfig.texts;
             </div>
 
             <div>
-              <label for="modal-item-price" class="mb-1 block text-xs font-semibold text-loggia-text">
-                Precio (CLP) <span class="text-loggia-muted">(vacío = cortesía)</span>
+              <label
+                for="modal-item-price"
+                class="mb-1 block text-xs font-semibold text-loggia-text"
+              >
+                Precio (CLP){" "}
+                <span class="text-loggia-muted">(vacío = cortesía)</span>
               </label>
               <input
                 id="modal-item-price"
@@ -697,7 +914,10 @@ const { admin, auth } = siteConfig.texts;
           </div>
 
           <div>
-            <label for="modal-item-badge" class="mb-1 block text-xs font-semibold text-loggia-text">
+            <label
+              for="modal-item-badge"
+              class="mb-1 block text-xs font-semibold text-loggia-text"
+            >
               Etiqueta / Badge (Opcional)
             </label>
             <input
@@ -709,7 +929,10 @@ const { admin, auth } = siteConfig.texts;
           </div>
 
           <div>
-            <label for="modal-item-desc" class="mb-1 block text-xs font-semibold text-loggia-text">
+            <label
+              for="modal-item-desc"
+              class="mb-1 block text-xs font-semibold text-loggia-text"
+            >
               Descripción / Ingredientes
             </label>
             <textarea
@@ -727,12 +950,18 @@ const { admin, auth } = siteConfig.texts;
               checked
               class="h-4 w-4 rounded border-loggia-text/20 bg-loggia-bg text-loggia-accent focus:ring-loggia-accent"
             />
-            <label for="modal-item-available" class="text-xs font-semibold text-loggia-text cursor-pointer">
+            <label
+              for="modal-item-available"
+              class="text-xs font-semibold text-loggia-text cursor-pointer"
+            >
               Disponible en la carta inmediatamente
             </label>
           </div>
 
-          <p id="modal-item-error" class="text-xs font-medium text-loggia-muted empty:hidden"></p>
+          <p
+            id="modal-item-error"
+            class="text-xs font-medium text-loggia-muted empty:hidden"
+          ></p>
 
           <div class="flex items-center justify-end gap-3 pt-3 border-t border-loggia-text/10">
             <button
@@ -761,7 +990,10 @@ const { admin, auth } = siteConfig.texts;
     >
       <div class="relative w-full max-w-md rounded-3xl border border-loggia-text/15 bg-loggia-surface p-6 sm:p-8 shadow-2xl">
         <div class="flex items-center justify-between border-b border-loggia-text/10 pb-4">
-          <h3 id="category-modal-title" class="text-xl font-black text-loggia-text">
+          <h3
+            id="category-modal-title"
+            class="text-xl font-black text-loggia-text"
+          >
             Nueva Categoría
           </h3>
           <button
@@ -777,7 +1009,10 @@ const { admin, auth } = siteConfig.texts;
           <input type="hidden" id="modal-category-id" />
 
           <div>
-            <label for="modal-category-name" class="mb-1 block text-xs font-semibold text-loggia-text">
+            <label
+              for="modal-category-name"
+              class="mb-1 block text-xs font-semibold text-loggia-text"
+            >
               Nombre de la categoría *
             </label>
             <input
@@ -791,7 +1026,10 @@ const { admin, auth } = siteConfig.texts;
 
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <label for="modal-category-icon" class="mb-1 block text-xs font-semibold text-loggia-text">
+              <label
+                for="modal-category-icon"
+                class="mb-1 block text-xs font-semibold text-loggia-text"
+              >
                 Icono (opcional)
               </label>
               <input
@@ -802,7 +1040,10 @@ const { admin, auth } = siteConfig.texts;
               />
             </div>
             <div>
-              <label for="modal-category-order" class="mb-1 block text-xs font-semibold text-loggia-text">
+              <label
+                for="modal-category-order"
+                class="mb-1 block text-xs font-semibold text-loggia-text"
+              >
                 Orden
               </label>
               <input
@@ -823,12 +1064,18 @@ const { admin, auth } = siteConfig.texts;
               checked
               class="h-4 w-4 rounded border-loggia-text/20 bg-loggia-bg text-loggia-accent focus:ring-loggia-accent"
             />
-            <label for="modal-category-active" class="text-xs font-semibold text-loggia-text cursor-pointer">
+            <label
+              for="modal-category-active"
+              class="text-xs font-semibold text-loggia-text cursor-pointer"
+            >
               Visible en la carta
             </label>
           </div>
 
-          <p id="modal-category-error" class="text-xs font-medium text-loggia-muted empty:hidden"></p>
+          <p
+            id="modal-category-error"
+            class="text-xs font-medium text-loggia-muted empty:hidden"
+          ></p>
 
           <div class="flex items-center justify-end gap-3 pt-3 border-t border-loggia-text/10">
             <button
@@ -1100,23 +1347,6 @@ const { admin, auth } = siteConfig.texts;
       <td class="px-5 py-4 text-center">
         ${badgeHtml(u)}
       </td>
-
-      <!-- Action Button -->
-      <td class="px-5 py-4 text-right">
-        ${
-          u.visited_today
-            ? `<span class="inline-flex items-center gap-1 rounded-full border border-loggia-accent/20 bg-loggia-accent/5 px-3 py-1.5 text-xs font-bold text-loggia-accent/80">${icon("check", "h-3 w-3")} Registrado</span>`
-            : `<button
-                type="button"
-                data-claim="${u.id}"
-                data-name="${escapeHtml(u.first_name || u.email)}"
-                class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-loggia-accent to-loggia-accent px-4 py-1.5 text-xs font-bold text-loggia-bg shadow-sm transition-all hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
-              >
-                ${icon("beer", "h-3.5 w-3.5")}
-                <span>Registrar Visita</span>
-              </button>`
-        }
-      </td>
     </tr>`;
   };
 
@@ -1131,7 +1361,7 @@ const { admin, auth } = siteConfig.texts;
     if (list.length === 0) {
       tbody.innerHTML = `
         <tr>
-          <td colspan="6" class="px-5 py-16 text-center text-loggia-muted">
+          <td colspan="5" class="px-5 py-16 text-center text-loggia-muted">
             <div class="flex flex-col items-center justify-center gap-2">
               <svg class="h-8 w-8 text-loggia-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
               <span class="text-sm font-semibold text-loggia-text">No se encontraron clientes</span>
@@ -1191,48 +1421,9 @@ const { admin, auth } = siteConfig.texts;
       render();
     } catch {
       setStatus("No se pudo conectar con el servidor administrativo.", true);
-      tbody.innerHTML = `<tr><td colspan="6" class="px-5 py-12 text-center text-loggia-accent text-sm">Error de conexión al cargar la lista.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="5" class="px-5 py-12 text-center text-loggia-accent text-sm">Error de conexión al cargar la lista.</td></tr>`;
     }
   };
-
-  tbody.addEventListener("click", async (event) => {
-    const target = event.target as HTMLElement;
-    const button = target.closest(
-      "button[data-claim]",
-    ) as HTMLButtonElement | null;
-    if (!button) return;
-
-    const id = Number(button.dataset.claim);
-    const clientName = button.dataset.name ?? "Cliente";
-    button.disabled = true;
-    button.innerHTML = `${icon("loader-circle", "h-3.5 w-3.5 animate-spin")}<span>Registrando…</span>`;
-
-    try {
-      const response = await fetch(
-        `${siteConfig.api.endpoints.adminUsers}${id}/claim/`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${access}`,
-          },
-        },
-      );
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        setStatus(data.detail ?? "No se pudo registrar la visita.", true);
-        render();
-        return;
-      }
-      const index = users.findIndex((u) => u.id === id);
-      if (index !== -1) users[index] = data;
-      setStatus(`¡Visita registrada con éxito para ${clientName}!`);
-      render();
-    } catch {
-      setStatus("Error al registrar la visita.", true);
-      render();
-    }
-  });
 
   let searchTimer: number | undefined;
   searchInput.addEventListener("input", () => {
@@ -1314,12 +1505,22 @@ const { admin, auth } = siteConfig.texts;
   });
 
   // ==================== ADMIN TABS LOGIC ====================
-  const tabClients = document.getElementById("admin-tab-clients") as HTMLButtonElement;
-  const tabMenu = document.getElementById("admin-tab-menu") as HTMLButtonElement;
+  const tabClients = document.getElementById(
+    "admin-tab-clients",
+  ) as HTMLButtonElement;
+  const tabMenu = document.getElementById(
+    "admin-tab-menu",
+  ) as HTMLButtonElement;
   const tabQr = document.getElementById("admin-tab-qr") as HTMLButtonElement;
-  const sectionClients = document.getElementById("section-clients-view") as HTMLDivElement;
-  const sectionMenu = document.getElementById("section-menu-view") as HTMLDivElement;
-  const sectionQr = document.getElementById("section-qr-view") as HTMLDivElement;
+  const sectionClients = document.getElementById(
+    "section-clients-view",
+  ) as HTMLDivElement;
+  const sectionMenu = document.getElementById(
+    "section-menu-view",
+  ) as HTMLDivElement;
+  const sectionQr = document.getElementById(
+    "section-qr-view",
+  ) as HTMLDivElement;
 
   type AdminTab = "clients" | "menu" | "qr";
   let currentAdminTab: AdminTab = "clients";
@@ -1331,11 +1532,15 @@ const { admin, auth } = siteConfig.texts;
     sectionMenu.classList.toggle("hidden", tab !== "menu");
     sectionQr.classList.toggle("hidden", tab !== "qr");
 
-    const activeStyle = "admin-main-tab active inline-flex items-center gap-2 rounded-full border border-loggia-accent bg-loggia-accent px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all";
-    const inactiveStyle = "admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all";
+    const activeStyle =
+      "admin-main-tab active inline-flex items-center gap-2 rounded-full border border-loggia-accent bg-loggia-accent px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all";
+    const inactiveStyle =
+      "admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all";
 
-    if (tabClients) tabClients.className = tab === "clients" ? activeStyle : inactiveStyle;
-    if (tabMenu) tabMenu.className = tab === "menu" ? activeStyle : inactiveStyle;
+    if (tabClients)
+      tabClients.className = tab === "clients" ? activeStyle : inactiveStyle;
+    if (tabMenu)
+      tabMenu.className = tab === "menu" ? activeStyle : inactiveStyle;
     if (tabQr) tabQr.className = tab === "qr" ? activeStyle : inactiveStyle;
 
     if (tab === "menu") {
@@ -1379,33 +1584,79 @@ const { admin, auth } = siteConfig.texts;
   let menuCatFilterVal = "all";
   let menuAvailFilterVal = "all";
 
-  const kpiMenuTotal = document.getElementById("kpi-menu-total") as HTMLParagraphElement;
-  const kpiMenuAvailable = document.getElementById("kpi-menu-available") as HTMLParagraphElement;
-  const kpiMenuOut = document.getElementById("kpi-menu-out") as HTMLParagraphElement;
-  const kpiMenuCategories = document.getElementById("kpi-menu-categories") as HTMLParagraphElement;
+  const kpiMenuTotal = document.getElementById(
+    "kpi-menu-total",
+  ) as HTMLParagraphElement;
+  const kpiMenuAvailable = document.getElementById(
+    "kpi-menu-available",
+  ) as HTMLParagraphElement;
+  const kpiMenuOut = document.getElementById(
+    "kpi-menu-out",
+  ) as HTMLParagraphElement;
+  const kpiMenuCategories = document.getElementById(
+    "kpi-menu-categories",
+  ) as HTMLParagraphElement;
 
-  const menuSearch = document.getElementById("menu-admin-search") as HTMLInputElement;
-  const menuCatFilter = document.getElementById("menu-admin-cat-filter") as HTMLSelectElement;
-  const menuAvailFilter = document.getElementById("menu-admin-avail-filter") as HTMLSelectElement;
-  const menuFeedback = document.getElementById("menu-admin-feedback") as HTMLDivElement;
-  const menuTbody = document.getElementById("menu-admin-tbody") as HTMLTableSectionElement;
-  const menuAddItemBtn = document.getElementById("menu-add-item-btn") as HTMLButtonElement;
+  const menuSearch = document.getElementById(
+    "menu-admin-search",
+  ) as HTMLInputElement;
+  const menuCatFilter = document.getElementById(
+    "menu-admin-cat-filter",
+  ) as HTMLSelectElement;
+  const menuAvailFilter = document.getElementById(
+    "menu-admin-avail-filter",
+  ) as HTMLSelectElement;
+  const menuFeedback = document.getElementById(
+    "menu-admin-feedback",
+  ) as HTMLDivElement;
+  const menuTbody = document.getElementById(
+    "menu-admin-tbody",
+  ) as HTMLTableSectionElement;
+  const menuAddItemBtn = document.getElementById(
+    "menu-add-item-btn",
+  ) as HTMLButtonElement;
 
   // Modal elements
   const itemModal = document.getElementById("item-modal") as HTMLDivElement;
-  const itemModalTitle = document.getElementById("item-modal-title") as HTMLHeadingElement;
-  const itemModalClose = document.getElementById("item-modal-close") as HTMLButtonElement;
-  const itemModalForm = document.getElementById("item-modal-form") as HTMLFormElement;
-  const modalItemId = document.getElementById("modal-item-id") as HTMLInputElement;
-  const modalItemName = document.getElementById("modal-item-name") as HTMLInputElement;
-  const modalItemCat = document.getElementById("modal-item-category") as HTMLSelectElement;
-  const modalItemPrice = document.getElementById("modal-item-price") as HTMLInputElement;
-  const modalItemBadge = document.getElementById("modal-item-badge") as HTMLInputElement;
-  const modalItemDesc = document.getElementById("modal-item-desc") as HTMLTextAreaElement;
-  const modalItemAvailable = document.getElementById("modal-item-available") as HTMLInputElement;
-  const modalItemError = document.getElementById("modal-item-error") as HTMLParagraphElement;
-  const modalItemCancel = document.getElementById("modal-item-cancel") as HTMLButtonElement;
-  const modalItemSubmit = document.getElementById("modal-item-submit") as HTMLButtonElement;
+  const itemModalTitle = document.getElementById(
+    "item-modal-title",
+  ) as HTMLHeadingElement;
+  const itemModalClose = document.getElementById(
+    "item-modal-close",
+  ) as HTMLButtonElement;
+  const itemModalForm = document.getElementById(
+    "item-modal-form",
+  ) as HTMLFormElement;
+  const modalItemId = document.getElementById(
+    "modal-item-id",
+  ) as HTMLInputElement;
+  const modalItemName = document.getElementById(
+    "modal-item-name",
+  ) as HTMLInputElement;
+  const modalItemCat = document.getElementById(
+    "modal-item-category",
+  ) as HTMLSelectElement;
+  const modalItemPrice = document.getElementById(
+    "modal-item-price",
+  ) as HTMLInputElement;
+  const modalItemBadge = document.getElementById(
+    "modal-item-badge",
+  ) as HTMLInputElement;
+  const modalItemDesc = document.getElementById(
+    "modal-item-desc",
+  ) as HTMLTextAreaElement;
+  const modalItemAvailable = document.getElementById(
+    "modal-item-available",
+  ) as HTMLInputElement;
+  const modalItemError = document.getElementById(
+    "modal-item-error",
+  ) as HTMLParagraphElement;
+  const modalItemCancel = document.getElementById(
+    "modal-item-cancel",
+  ) as HTMLButtonElement;
+  const modalItemSubmit = document.getElementById(
+    "modal-item-submit",
+  ) as HTMLButtonElement;
 
   const formatCLP = (price: number | null) => {
     if (price === null || price === undefined) return "Cortesía";
@@ -1425,7 +1676,9 @@ const { admin, auth } = siteConfig.texts;
     }
     menuFeedback.innerHTML = `
       <div class="rounded-xl border ${
-        isError ? "border-loggia-text/20 bg-loggia-text/5 text-loggia-muted" : "border-loggia-accent/40 bg-loggia-accent/10 text-loggia-accent"
+        isError
+          ? "border-loggia-text/20 bg-loggia-text/5 text-loggia-muted"
+          : "border-loggia-accent/40 bg-loggia-accent/10 text-loggia-accent"
       } px-4 py-2 text-xs font-semibold flex items-center gap-2">
         ${isError ? icon("triangle-alert", "h-3.5 w-3.5") : icon("check", "h-3.5 w-3.5")}
         <span>${escapeHtml(msg)}</span>
@@ -1462,14 +1715,15 @@ const { admin, auth } = siteConfig.texts;
       if (kpiMenuTotal) kpiMenuTotal.textContent = String(total);
       if (kpiMenuAvailable) kpiMenuAvailable.textContent = String(available);
       if (kpiMenuOut) kpiMenuOut.textContent = String(outOfStock);
-      if (kpiMenuCategories) kpiMenuCategories.textContent = String(menuCategories.length);
+      if (kpiMenuCategories)
+        kpiMenuCategories.textContent = String(menuCategories.length);
 
       // Populate category filters
       if (menuCatFilter) {
         const currentSelected = menuCatFilter.value;
         menuCatFilter.innerHTML = `
           <option value="all">Todas las Categorías</option>
-          ${menuCategories.map((c) => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join("")}
+          ${menuCategories.map((c) => `<option value="${c.id}">${c.name}</option>`).join("")}
         `;
         menuCatFilter.value = currentSelected || "all";
       }
@@ -1477,14 +1731,17 @@ const { admin, auth } = siteConfig.texts;
       // Populate modal categories
       if (modalItemCat) {
         modalItemCat.innerHTML = menuCategories
-          .map((c) => `<option value="${c.id}">${c.icon} ${c.name}</option>`)
+          .map((c) => `<option value="${c.id}">${c.name}</option>`)
           .join("");
       }
 
       renderAdminMenu();
       renderAdminCategories();
     } catch (err) {
-      setMenuFeedback(err instanceof Error ? err.message : "Error al cargar productos", true);
+      setMenuFeedback(
+        err instanceof Error ? err.message : "Error al cargar productos",
+        true,
+      );
     }
   };
 
@@ -1493,9 +1750,15 @@ const { admin, auth } = siteConfig.texts;
     const q = menuQuery.toLowerCase().trim();
 
     const filteredItems = menuItems.filter((item) => {
-      if (menuCatFilterVal !== "all" && String(item.category) !== menuCatFilterVal) return false;
-      if (menuAvailFilterVal === "available" && !item.is_available) return false;
-      if (menuAvailFilterVal === "unavailable" && item.is_available) return false;
+      if (
+        menuCatFilterVal !== "all" &&
+        String(item.category) !== menuCatFilterVal
+      )
+        return false;
+      if (menuAvailFilterVal === "available" && !item.is_available)
+        return false;
+      if (menuAvailFilterVal === "unavailable" && item.is_available)
+        return false;
       if (!q) return true;
       return (
         item.name.toLowerCase().includes(q) ||
@@ -1581,48 +1844,59 @@ const { admin, auth } = siteConfig.texts;
       .join("");
 
     // Attach Toggle Availability listener
-    menuTbody.querySelectorAll<HTMLButtonElement>(".toggle-avail-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const id = Number(btn.dataset.toggleAvailId);
-        const current = btn.dataset.currentAvail === "true";
-        await updateItemAvailability(id, !current);
+    menuTbody
+      .querySelectorAll<HTMLButtonElement>(".toggle-avail-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.toggleAvailId);
+          const current = btn.dataset.currentAvail === "true";
+          await updateItemAvailability(id, !current);
+        });
       });
-    });
 
     // Attach Edit listener
-    menuTbody.querySelectorAll<HTMLButtonElement>(".edit-item-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = Number(btn.dataset.editItemId);
-        const item = menuItems.find((i) => i.id === id);
-        if (item) openItemModal(item);
+    menuTbody
+      .querySelectorAll<HTMLButtonElement>(".edit-item-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.editItemId);
+          const item = menuItems.find((i) => i.id === id);
+          if (item) openItemModal(item);
+        });
       });
-    });
 
     // Attach Delete listener
-    menuTbody.querySelectorAll<HTMLButtonElement>(".delete-item-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const id = Number(btn.dataset.deleteItemId);
-        const item = menuItems.find((i) => i.id === id);
-        if (!item) return;
-        const confirmDelete = window.confirm(`¿Estás seguro de eliminar "${item.name}" del menú?`);
-        if (confirmDelete) {
-          await deleteMenuItem(id);
-        }
+    menuTbody
+      .querySelectorAll<HTMLButtonElement>(".delete-item-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.deleteItemId);
+          const item = menuItems.find((i) => i.id === id);
+          if (!item) return;
+          const confirmDelete = window.confirm(
+            `¿Estás seguro de eliminar "${item.name}" del menú?`,
+          );
+          if (confirmDelete) {
+            await deleteMenuItem(id);
+          }
+        });
       });
-    });
   };
 
   const updateItemAvailability = async (id: number, nextStatus: boolean) => {
     if (!access) return;
     try {
-      const res = await fetch(`${siteConfig.api.endpoints.adminMenuItems}${id}/`, {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${access}`,
-          "Content-Type": "application/json",
+      const res = await fetch(
+        `${siteConfig.api.endpoints.adminMenuItems}${id}/`,
+        {
+          method: "PATCH",
+          headers: {
+            Authorization: `Bearer ${access}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ is_available: nextStatus }),
         },
-        body: JSON.stringify({ is_available: nextStatus }),
-      });
+      );
       if (!res.ok) throw new Error("No se pudo actualizar la disponibilidad.");
       const updated = await res.json();
       const idx = menuItems.findIndex((i) => i.id === id);
@@ -1635,27 +1909,38 @@ const { admin, auth } = siteConfig.texts;
       if (kpiMenuOut) kpiMenuOut.textContent = String(total - available);
 
       renderAdminMenu();
-      setMenuFeedback(`"${updated.name}" ahora está ${nextStatus ? "DISPONIBLE" : "AGOTADO"}.`);
+      setMenuFeedback(
+        `"${updated.name}" ahora está ${nextStatus ? "DISPONIBLE" : "AGOTADO"}.`,
+      );
     } catch (err) {
-      setMenuFeedback(err instanceof Error ? err.message : "Error al actualizar", true);
+      setMenuFeedback(
+        err instanceof Error ? err.message : "Error al actualizar",
+        true,
+      );
     }
   };
 
   const deleteMenuItem = async (id: number) => {
     if (!access) return;
     try {
-      const res = await fetch(`${siteConfig.api.endpoints.adminMenuItems}${id}/`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${access}`,
+      const res = await fetch(
+        `${siteConfig.api.endpoints.adminMenuItems}${id}/`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${access}`,
+          },
         },
-      });
+      );
       if (!res.ok) throw new Error("No se pudo eliminar el producto.");
       menuItems = menuItems.filter((i) => i.id !== id);
       renderAdminMenu();
       setMenuFeedback("Producto eliminado con éxito.");
     } catch (err) {
-      setMenuFeedback(err instanceof Error ? err.message : "Error al eliminar", true);
+      setMenuFeedback(
+        err instanceof Error ? err.message : "Error al eliminar",
+        true,
+      );
     }
   };
 
@@ -1669,7 +1954,10 @@ const { admin, auth } = siteConfig.texts;
       modalItemId.value = String(item.id);
       modalItemName.value = item.name;
       modalItemCat.value = String(item.category);
-      modalItemPrice.value = item.price === null || item.price === undefined ? "" : String(item.price);
+      modalItemPrice.value =
+        item.price === null || item.price === undefined
+          ? ""
+          : String(item.price);
       modalItemBadge.value = item.badge || "";
       modalItemDesc.value = item.description || "";
       modalItemAvailable.checked = item.is_available;
@@ -1705,7 +1993,10 @@ const { admin, auth } = siteConfig.texts;
     const payload = {
       name: modalItemName.value.trim(),
       category: Number(modalItemCat.value),
-      price: modalItemPrice.value.trim() === "" ? null : Number(modalItemPrice.value),
+      price:
+        modalItemPrice.value.trim() === ""
+          ? null
+          : Number(modalItemPrice.value),
       badge: modalItemBadge.value.trim(),
       description: modalItemDesc.value.trim(),
       is_available: modalItemAvailable.checked,
@@ -1731,7 +2022,10 @@ const { admin, auth } = siteConfig.texts;
 
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const msg = body.detail ?? Object.values(body ?? {}).flat()[0] ?? "Error al guardar el producto.";
+        const msg =
+          body.detail ??
+          Object.values(body ?? {}).flat()[0] ??
+          "Error al guardar el producto.";
         throw new Error(Array.isArray(msg) ? msg[0] : String(msg));
       }
 
@@ -1739,7 +2033,8 @@ const { admin, auth } = siteConfig.texts;
       await loadAdminMenu();
       setMenuFeedback(`Producto "${payload.name}" guardado con éxito.`);
     } catch (err) {
-      modalItemError.textContent = err instanceof Error ? err.message : "Error al guardar.";
+      modalItemError.textContent =
+        err instanceof Error ? err.message : "Error al guardar.";
     } finally {
       modalItemSubmit.disabled = false;
       modalItemSubmit.textContent = id ? "Guardar Cambios" : "Crear Producto";
@@ -1772,18 +2067,42 @@ const { admin, auth } = siteConfig.texts;
     "category-add-btn",
   ) as HTMLButtonElement;
 
-  const categoryModal = document.getElementById("category-modal") as HTMLDivElement;
-  const categoryModalTitle = document.getElementById("category-modal-title") as HTMLHeadingElement;
-  const categoryModalClose = document.getElementById("category-modal-close") as HTMLButtonElement;
-  const categoryModalForm = document.getElementById("category-modal-form") as HTMLFormElement;
-  const modalCategoryId = document.getElementById("modal-category-id") as HTMLInputElement;
-  const modalCategoryName = document.getElementById("modal-category-name") as HTMLInputElement;
-  const modalCategoryIcon = document.getElementById("modal-category-icon") as HTMLInputElement;
-  const modalCategoryOrder = document.getElementById("modal-category-order") as HTMLInputElement;
-  const modalCategoryActive = document.getElementById("modal-category-active") as HTMLInputElement;
-  const modalCategoryError = document.getElementById("modal-category-error") as HTMLParagraphElement;
-  const modalCategoryCancel = document.getElementById("modal-category-cancel") as HTMLButtonElement;
-  const modalCategorySubmit = document.getElementById("modal-category-submit") as HTMLButtonElement;
+  const categoryModal = document.getElementById(
+    "category-modal",
+  ) as HTMLDivElement;
+  const categoryModalTitle = document.getElementById(
+    "category-modal-title",
+  ) as HTMLHeadingElement;
+  const categoryModalClose = document.getElementById(
+    "category-modal-close",
+  ) as HTMLButtonElement;
+  const categoryModalForm = document.getElementById(
+    "category-modal-form",
+  ) as HTMLFormElement;
+  const modalCategoryId = document.getElementById(
+    "modal-category-id",
+  ) as HTMLInputElement;
+  const modalCategoryName = document.getElementById(
+    "modal-category-name",
+  ) as HTMLInputElement;
+  const modalCategoryIcon = document.getElementById(
+    "modal-category-icon",
+  ) as HTMLInputElement;
+  const modalCategoryOrder = document.getElementById(
+    "modal-category-order",
+  ) as HTMLInputElement;
+  const modalCategoryActive = document.getElementById(
+    "modal-category-active",
+  ) as HTMLInputElement;
+  const modalCategoryError = document.getElementById(
+    "modal-category-error",
+  ) as HTMLParagraphElement;
+  const modalCategoryCancel = document.getElementById(
+    "modal-category-cancel",
+  ) as HTMLButtonElement;
+  const modalCategorySubmit = document.getElementById(
+    "modal-category-submit",
+  ) as HTMLButtonElement;
 
   const renderAdminCategories = () => {
     if (!categoriesTbody) return;
@@ -1799,10 +2118,11 @@ const { admin, auth } = siteConfig.texts;
     }
 
     categoriesTbody.innerHTML = menuCategories
-      .map((c) => `
+      .map(
+        (c) => `
         <tr class="hover:bg-loggia-text/[0.02] transition-colors">
           <td class="py-3 px-4">
-            <span class="font-bold text-loggia-text">${c.icon} ${escapeHtml(c.name)}</span>
+            <span class="inline-flex items-center gap-2 font-bold text-loggia-text">${icon(iconKeyForCategory(c.name), "h-4 w-4 text-loggia-accent")} ${escapeHtml(c.name)}</span>
           </td>
           <td class="py-3 px-4 text-center text-loggia-muted">${c.order}</td>
           <td class="py-3 px-4 text-center text-loggia-muted">${c.items_count ?? 0}</td>
@@ -1832,28 +2152,33 @@ const { admin, auth } = siteConfig.texts;
             </div>
           </td>
         </tr>
-      `)
+      `,
+      )
       .join("");
 
-    categoriesTbody.querySelectorAll<HTMLButtonElement>(".edit-category-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = Number(btn.dataset.editCategoryId);
-        const cat = menuCategories.find((c) => c.id === id);
-        if (cat) openCategoryModal(cat);
+    categoriesTbody
+      .querySelectorAll<HTMLButtonElement>(".edit-category-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.editCategoryId);
+          const cat = menuCategories.find((c) => c.id === id);
+          if (cat) openCategoryModal(cat);
+        });
       });
-    });
 
-    categoriesTbody.querySelectorAll<HTMLButtonElement>(".delete-category-btn").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const id = Number(btn.dataset.deleteCategoryId);
-        const cat = menuCategories.find((c) => c.id === id);
-        if (!cat) return;
-        const confirmDelete = window.confirm(
-          `¿Eliminar la categoría "${cat.name}"?\n\nSe eliminarán también sus ${cat.items_count ?? 0} productos. Esta acción no se puede deshacer.`,
-        );
-        if (confirmDelete) await deleteCategory(id);
+    categoriesTbody
+      .querySelectorAll<HTMLButtonElement>(".delete-category-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.deleteCategoryId);
+          const cat = menuCategories.find((c) => c.id === id);
+          if (!cat) return;
+          const confirmDelete = window.confirm(
+            `¿Eliminar la categoría "${cat.name}"?\n\nSe eliminarán también sus ${cat.items_count ?? 0} productos. Esta acción no se puede deshacer.`,
+          );
+          if (confirmDelete) await deleteCategory(id);
+        });
       });
-    });
   };
 
   const setCategoryFeedback = (msg: string, isError = false) => {
@@ -1864,7 +2189,9 @@ const { admin, auth } = siteConfig.texts;
     }
     categoryFeedback.innerHTML = `
       <div class="rounded-xl border ${
-        isError ? "border-loggia-text/20 bg-loggia-text/5 text-loggia-muted" : "border-loggia-accent/40 bg-loggia-accent/10 text-loggia-accent"
+        isError
+          ? "border-loggia-text/20 bg-loggia-text/5 text-loggia-muted"
+          : "border-loggia-accent/40 bg-loggia-accent/10 text-loggia-accent"
       } px-4 py-2 text-xs font-semibold flex items-center gap-2">
         ${isError ? icon("triangle-alert", "h-3.5 w-3.5") : icon("check", "h-3.5 w-3.5")}
         <span>${escapeHtml(msg)}</span>
@@ -1935,7 +2262,10 @@ const { admin, auth } = siteConfig.texts;
 
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const msg = body.detail ?? Object.values(body ?? {}).flat()[0] ?? "Error al guardar la categoría.";
+        const msg =
+          body.detail ??
+          Object.values(body ?? {}).flat()[0] ??
+          "Error al guardar la categoría.";
         throw new Error(Array.isArray(msg) ? msg[0] : String(msg));
       }
 
@@ -1943,23 +2273,32 @@ const { admin, auth } = siteConfig.texts;
       await loadAdminMenu();
       setCategoryFeedback(`Categoría "${payload.name}" guardada.`);
     } catch (err) {
-      modalCategoryError.textContent = err instanceof Error ? err.message : "Error al guardar.";
+      modalCategoryError.textContent =
+        err instanceof Error ? err.message : "Error al guardar.";
     } finally {
       modalCategorySubmit.disabled = false;
-      modalCategorySubmit.textContent = id ? "Guardar Cambios" : "Crear Categoría";
+      modalCategorySubmit.textContent = id
+        ? "Guardar Cambios"
+        : "Crear Categoría";
     }
   };
 
   const deleteCategory = async (id: number) => {
     if (!access) return;
     try {
-      const res = await fetch(`${siteConfig.api.endpoints.adminMenuCategories}${id}/`, {
-        method: "DELETE",
-        headers: { Authorization: `Bearer ${access}` },
-      });
+      const res = await fetch(
+        `${siteConfig.api.endpoints.adminMenuCategories}${id}/`,
+        {
+          method: "DELETE",
+          headers: { Authorization: `Bearer ${access}` },
+        },
+      );
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        setCategoryFeedback(body.detail ?? "No se pudo eliminar la categoría.", true);
+        setCategoryFeedback(
+          body.detail ?? "No se pudo eliminar la categoría.",
+          true,
+        );
         return;
       }
       await loadAdminMenu();
@@ -1979,10 +2318,18 @@ const { admin, auth } = siteConfig.texts;
   });
 
   // ==================== QR SECTION LOGIC ====================
-  const adminQrImage = document.getElementById("admin-qr-image") as HTMLImageElement;
-  const adminQrUrlLabel = document.getElementById("admin-qr-url-label") as HTMLParagraphElement;
-  const downloadQrBtn = document.getElementById("download-qr-btn") as HTMLAnchorElement;
-  const printTableQrBtn = document.getElementById("print-table-qr-btn") as HTMLButtonElement;
+  const adminQrImage = document.getElementById(
+    "admin-qr-image",
+  ) as HTMLImageElement;
+  const adminQrUrlLabel = document.getElementById(
+    "admin-qr-url-label",
+  ) as HTMLParagraphElement;
+  const downloadQrBtn = document.getElementById(
+    "download-qr-btn",
+  ) as HTMLAnchorElement;
+  const printTableQrBtn = document.getElementById(
+    "print-table-qr-btn",
+  ) as HTMLButtonElement;
 
   const renderQrSection = () => {
     const origin = window.location.origin;
@@ -1998,9 +2345,96 @@ const { admin, auth } = siteConfig.texts;
     window.print();
   });
 
+  // ==================== REGISTRATION GATE LOGIC ====================
+  const registrationGate = document.getElementById(
+    "registration-gate",
+  ) as HTMLDivElement;
+  const registrationGateDot = document.getElementById(
+    "registration-gate-dot",
+  ) as HTMLSpanElement;
+  const registrationGateLabel = document.getElementById(
+    "registration-gate-label",
+  ) as HTMLParagraphElement;
+  const registrationToggleBtn = document.getElementById(
+    "registration-toggle-btn",
+  ) as HTMLButtonElement;
+  const registrationToggleLabel = document.getElementById(
+    "registration-toggle-label",
+  ) as HTMLSpanElement;
+
+  const renderRegistrationGate = (isOpen: boolean) => {
+    if (!registrationGate) return;
+    if (isOpen) {
+      registrationGate.className =
+        "flex flex-col gap-4 rounded-2xl border border-loggia-accent/40 bg-loggia-accent/10 p-5 shadow-lg backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between";
+      if (registrationGateDot)
+        registrationGateDot.className =
+          "flex h-3 w-3 shrink-0 rounded-full bg-loggia-accent";
+      if (registrationGateLabel)
+        registrationGateLabel.textContent =
+          "Abierto: los clientes pueden registrar su visita.";
+      if (registrationToggleBtn) {
+        registrationToggleBtn.className =
+          "inline-flex items-center justify-center gap-2 rounded-full bg-loggia-accent px-6 py-2.5 text-sm font-bold text-loggia-bg transition-all hover:brightness-110";
+      }
+      if (registrationToggleLabel)
+        registrationToggleLabel.textContent = "Cerrar registro de visitas";
+    } else {
+      registrationGate.className =
+        "flex flex-col gap-4 rounded-2xl border border-loggia-text/15 bg-loggia-surface/70 p-5 shadow-lg backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between";
+      if (registrationGateDot)
+        registrationGateDot.className =
+          "flex h-3 w-3 shrink-0 rounded-full bg-loggia-muted";
+      if (registrationGateLabel)
+        registrationGateLabel.textContent =
+          "Cerrado: nadie puede registrar visita sin tu autorización.";
+      if (registrationToggleBtn) {
+        registrationToggleBtn.className =
+          "inline-flex items-center justify-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-6 py-2.5 text-sm font-bold text-loggia-text transition-all hover:border-loggia-accent/40 hover:text-loggia-accent";
+      }
+      if (registrationToggleLabel)
+        registrationToggleLabel.textContent = "Abrir registro de visitas";
+    }
+    if (registrationToggleBtn) registrationToggleBtn.disabled = false;
+  };
+
+  const loadRegistrationStatus = async () => {
+    try {
+      const res = await fetch(siteConfig.api.endpoints.registrationStatus);
+      if (!res.ok) throw new Error("Error al cargar estado de registro");
+      const data = await res.json();
+      renderRegistrationGate(Boolean(data.is_open));
+    } catch {
+      if (registrationGateLabel)
+        registrationGateLabel.textContent = "No se pudo cargar el estado.";
+    }
+  };
+
+  registrationToggleBtn?.addEventListener("click", async () => {
+    if (!access) return;
+    registrationToggleBtn.disabled = true;
+    try {
+      const res = await fetch(siteConfig.api.endpoints.adminRegistration, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${access}` },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setStatus(data.detail ?? "No se pudo cambiar el registro.", true);
+        registrationToggleBtn.disabled = false;
+        return;
+      }
+      renderRegistrationGate(Boolean(data.is_open));
+    } catch {
+      setStatus("Error al cambiar el registro.", true);
+      registrationToggleBtn.disabled = false;
+    }
+  });
+
   if (!access) {
     showView(loginView);
   } else {
     load();
+    loadRegistrationStatus();
   }
 </script>

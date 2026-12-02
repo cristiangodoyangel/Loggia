@@ -40,10 +40,10 @@ export const gallery: GalleryItem[] = [
     titulo: 'Tablas para compartir',
   },
   {
-    id: 'burger',
+    id: 'sandwich',
     imagen: burguer,
-    alt: 'Hamburguesa de la casa',
-    titulo: 'Burgers de la casa',
+    alt: 'Sándwich de la casa',
+    titulo: 'Sándwiches de la casa',
   },
   {
     id: 'vino',

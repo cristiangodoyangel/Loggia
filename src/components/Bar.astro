@@ -1,11 +1,20 @@
 ---
-import { Image } from 'astro:assets';
-import { productos } from '../data/productos';
+import { Image } from "astro:assets";
+import { productos } from "../data/productos";
 
-const tags = ['Cerveza artesanal', 'Pizza al horno', 'Coctelería', 'Tablas'];
+const tags = [
+  "Cervezas de barril",
+  "Pizza al horno",
+  "Sándwiches",
+  "Coctelería",
+  "Vinos y destilados",
+];
 ---
 
-<section id="bar" class="relative isolate overflow-hidden bg-loggia-cream py-24 sm:py-32">
+<section
+  id="bar"
+  class="relative isolate overflow-hidden bg-loggia-cream py-24 sm:py-32"
+>
   <div
     class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-loggia-accent/70 to-transparent"
     aria-hidden="true"
@@ -20,97 +29,60 @@ const tags = ['Cerveza artesanal', 'Pizza al horno', 'Coctelería', 'Tablas'];
   ></div>
 
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-5">
-        <div class="lg:sticky lg:top-28">
-          <p
-            class="inline-flex items-center gap-2 rounded-full border border-loggia-bronze/30 bg-loggia-bronze/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-loggia-bronze"
-          >
-            <span class="h-1.5 w-1.5 rounded-full bg-loggia-accent" aria-hidden="true"></span>
-            La Barra
-          </p>
+    <!-- Header -->
+    <div class="mx-auto max-w-3xl text-center">
+      <h2 class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-loggia-ink sm:text-5xl">
+        Lo que sale de <span class="text-loggia-bronze">nuestra barra</span>
+      </h2>
 
-          <h2
-            class="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-loggia-ink sm:text-5xl"
-          >
-            Lo que sale de <span class="text-loggia-bronze">nuestra barra</span>
-          </h2>
+      <p class="mt-6 text-lg leading-relaxed text-loggia-cream-muted">
+        Cervezas de barril, pizzas al horno, sándwiches, picoteos, coctelería y
+        una barra de vinos y destilados: la barra de Loggia en su mejor versión.
+      </p>
 
-          <p class="mt-6 text-lg leading-relaxed text-loggia-cream-muted">
-            Cerveza artesanal, pizzas al horno de piedra, coctelería de autor y tablas para
-            compartir: la barra de Loggia en su mejor versión.
-          </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-2">
+        {tags.map((tag) => (
+          <span class="rounded-full border border-loggia-ink/10 bg-loggia-ink/5 px-4 py-1.5 text-xs font-semibold text-loggia-cream-muted">
+            {tag}
+          </span>
+        ))}
+      </div>
+    </div>
 
-          <div class="mt-8 flex flex-wrap gap-2">
-            {
-              tags.map((tag) => (
-                <span
-                  class="rounded-full border border-loggia-ink/10 bg-loggia-ink/5 px-4 py-1.5 text-xs font-semibold text-loggia-cream-muted"
-                >
-                  {tag}
-                </span>
-              ))
-            }
+    <!-- Products Grid (2 columns) -->
+    <div class="mt-16 grid grid-cols-1 gap-x-12 gap-y-10 sm:grid-cols-2">
+      {productos.map((producto) => (
+        <div class="group flex items-center gap-5">
+          <div class="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl ring-1 ring-loggia-ink/10 transition-shadow group-hover:ring-2 group-hover:ring-loggia-accent">
+            <Image
+              src={producto.imagen}
+              alt={producto.alt}
+              widths={[160, 240]}
+              sizes="96px"
+              class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              loading="lazy"
+            />
           </div>
-
-          <div class="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#reservas"
-              class="inline-flex items-center justify-center rounded-full bg-loggia-accent px-7 py-3.5 text-base font-semibold text-loggia-ink transition-colors hover:bg-loggia-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-bronze"
-            >
-              Reservar mesa
-            </a>
-            <a
-              href="#galeria"
-              class="inline-flex items-center justify-center rounded-full border border-loggia-ink/20 px-7 py-3.5 text-base font-semibold text-loggia-ink transition-colors hover:border-loggia-bronze hover:text-loggia-bronze focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-bronze"
-            >
-              Ver galería
-            </a>
+          <div class="min-w-0">
+            <h3 class="text-xl font-bold text-loggia-ink transition-colors group-hover:text-loggia-bronze sm:text-2xl">
+              {producto.nombre}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-loggia-cream-muted sm:text-base">
+              {producto.descripcion}
+            </p>
           </div>
         </div>
-      </div>
+      ))}
+    </div>
 
-      <div class="lg:col-span-7">
-        <ol class="divide-y divide-loggia-ink/10">
-          {
-            productos.map((producto, index) => (
-              <li class="group flex items-center gap-5 py-6 sm:gap-8 sm:py-7">
-                <span
-                  class="w-12 shrink-0 text-2xl font-extrabold tabular-nums text-loggia-bronze/50 transition-colors group-hover:text-loggia-bronze sm:text-3xl"
-                >
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <div class="min-w-0 flex-1">
-                  <h3
-                    class="text-xl font-bold text-loggia-ink transition-colors group-hover:text-loggia-bronze sm:text-2xl"
-                  >
-                    {producto.nombre}
-                  </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-loggia-cream-muted sm:text-base">
-                    {producto.descripcion}
-                  </p>
-                </div>
-                <div
-                  class="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-1 ring-loggia-ink/10 transition-shadow group-hover:ring-2 group-hover:ring-loggia-accent sm:h-24 sm:w-24"
-                >
-                  <Image
-                    src={producto.imagen}
-                    alt={producto.alt}
-                    widths={[160, 240]}
-                    sizes="96px"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    loading="lazy"
-                  />
-                </div>
-              </li>
-            ))
-          }
-        </ol>
-        <p class="mt-8 text-sm leading-relaxed text-loggia-cream-muted">
-          ¿Buscas algo en particular? Pregunta por nuestra carta de temporada y las opciones
-          vegetarianas y sin gluten.
-        </p>
-      </div>
+    <!-- CTA -->
+    <div class="mt-16 text-center">
+      <a
+        href="/menu"
+        class="inline-flex items-center justify-center rounded-full bg-loggia-accent px-8 py-3.5 text-base font-semibold text-loggia-ink transition-colors hover:bg-loggia-accent-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-bronze"
+      >
+        Ver nuestra carta
+      </a>
     </div>
   </div>
 </section>

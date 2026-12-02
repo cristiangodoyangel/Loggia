@@ -15,6 +15,8 @@ export interface ApiConfig {
     menu: string;
     adminMenuItems: string;
     adminMenuCategories: string;
+    registrationStatus: string;
+    adminRegistration: string;
   };
 }
 
@@ -123,6 +125,8 @@ export const siteConfig: SiteConfig = {
       menu: `${API_BASE_URL}/menu/`,
       adminMenuItems: `${API_BASE_URL}/admin/menu/items/`,
       adminMenuCategories: `${API_BASE_URL}/admin/menu/categories/`,
+      registrationStatus: `${API_BASE_URL}/admin/registration/`,
+      adminRegistration: `${API_BASE_URL}/admin/registration/`,
     },
   },
   rewards: {
