@@ -33,6 +33,8 @@ class CustomUser(AbstractUser):
     accepted_terms_at = models.DateTimeField(null=True, blank=True)
     accepted_terms_version = models.CharField(max_length=50, blank=True, default='')
     registration_enabled = models.BooleanField(default=False)
+    marketing_consent = models.BooleanField(default=False)
+    marketing_consent_at = models.DateTimeField(null=True, blank=True)
 
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = []
@@ -108,6 +110,73 @@ class RegistrationConfig(models.Model):
     def save(self, *args, **kwargs):
         self.pk = 1
         super().save(*args, **kwargs)
+
+
+class Campaign(models.Model):
+    class Status(models.TextChoices):
+        DRAFT = 'draft', 'Borrador'
+        SENT = 'sent', 'Enviada'
+
+    name = models.CharField(max_length=150)
+    subject = models.CharField(max_length=200)
+    body_html = models.TextField()
+    body_text = models.TextField(blank=True)
+    status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    sent_count = models.PositiveIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Campaña'
+        verbose_name_plural = 'Campañas'
+
+    def __str__(self):
+        return self.name
+
+
+class EmailLog(models.Model):
+    class Status(models.TextChoices):
+        SENT = 'sent', 'Enviado'
+        FAILED = 'failed', 'Fallido'
+
+    campaign = models.ForeignKey(
+        Campaign, on_delete=models.CASCADE, related_name='logs', null=True, blank=True
+    )
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='email_logs')
+    status = models.CharField(max_length=10, choices=Status.choices)
+    error = models.TextField(blank=True)
+    sent_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-sent_at']
+        verbose_name = 'Registro de email'
+        verbose_name_plural = 'Registros de email'
+
+    def __str__(self):
+        return f'{self.user.email} - {self.status}'
+
+
+class Coupon(models.Model):
+    class Kind(models.TextChoices):
+        BIRTHDAY = 'birthday', 'Cumpleaños'
+        PROMOTION = 'promotion', 'Promoción'
+
+    code = models.CharField(max_length=40, unique=True)
+    user = models.ForeignKey(CustomUser, on_delete=models.CASCADE, related_name='coupons')
+    kind = models.CharField(max_length=20, choices=Kind.choices, default=Kind.BIRTHDAY)
+    discount = models.CharField(max_length=100, blank=True)
+    valid_until = models.DateField(null=True, blank=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Cupón'
+        verbose_name_plural = 'Cupones'
+
+    def __str__(self):
+        return f'{self.code} - {self.user.email}'
 
 
 class Reservation(models.Model):

@@ -1,14 +1,19 @@
+import threading
 from datetime import date
 
+from django.core import signing
+from django.http import HttpResponse
 from rest_framework import status
 from rest_framework.permissions import AllowAny, IsAdminUser, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .models import CustomUser, DailyReward, MenuCategory, MenuItem, Reservation
+from .email_service import send_campaign
+from .models import Campaign, CustomUser, DailyReward, MenuCategory, MenuItem, Reservation
 from .notifications import notify_new_reservation
 from .serializers import (
+    CampaignSerializer,
     LoginSerializer,
     MenuCategorySerializer,
     MenuItemSerializer,
@@ -268,6 +273,99 @@ class AdminCategoryDetailView(APIView):
             return Response({'detail': 'Categoría no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
         category.delete()
         return Response({'detail': 'Categoría eliminada correctamente.'}, status=status.HTTP_204_NO_CONTENT)
+
+
+class MarketingUnsubscribeView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request, token):
+        try:
+            pk = signing.loads(token, max_age=60 * 60 * 24 * 365)
+        except signing.BadSignature:
+            return HttpResponse(
+                '<h1>Enlace inválido</h1><p>Este enlace de baja no es válido o expiró.</p>',
+                content_type='text/html',
+                status=400,
+            )
+
+        try:
+            user = CustomUser.objects.get(pk=pk)
+        except CustomUser.DoesNotExist:
+            return HttpResponse(
+                '<h1>Usuario no encontrado</h1>',
+                content_type='text/html',
+                status=404,
+            )
+
+        user.marketing_consent = False
+        user.marketing_consent_at = None
+        user.save(update_fields=['marketing_consent', 'marketing_consent_at'])
+
+        return HttpResponse(
+            '<h1>Te has dado de baja</h1>'
+            '<p>Ya no recibirás comunicaciones de marketing de Club Loggia.</p>',
+            content_type='text/html',
+        )
+
+
+class AdminCampaignListCreateView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        campaigns = Campaign.objects.all()
+        return Response(CampaignSerializer(campaigns, many=True).data)
+
+    def post(self, request):
+        serializer = CampaignSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        campaign = serializer.save()
+        return Response(CampaignSerializer(campaign).data, status=status.HTTP_201_CREATED)
+
+
+class AdminCampaignDetailView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get_object(self, pk):
+        try:
+            return Campaign.objects.get(pk=pk)
+        except Campaign.DoesNotExist:
+            return None
+
+    def get(self, request, pk):
+        campaign = self.get_object(pk)
+        if not campaign:
+            return Response({'detail': 'Campaña no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
+        return Response(CampaignSerializer(campaign).data)
+
+    def patch(self, request, pk):
+        campaign = self.get_object(pk)
+        if not campaign:
+            return Response({'detail': 'Campaña no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
+        serializer = CampaignSerializer(campaign, data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        updated = serializer.save()
+        return Response(CampaignSerializer(updated).data)
+
+    def delete(self, request, pk):
+        campaign = self.get_object(pk)
+        if not campaign:
+            return Response({'detail': 'Campaña no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
+        campaign.delete()
+        return Response({'detail': 'Campaña eliminada.'}, status=status.HTTP_204_NO_CONTENT)
+
+
+class AdminCampaignSendView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def post(self, request, pk):
+        try:
+            campaign = Campaign.objects.get(pk=pk)
+        except Campaign.DoesNotExist:
+            return Response({'detail': 'Campaña no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
+
+        thread = threading.Thread(target=send_campaign, args=(campaign,), daemon=True)
+        thread.start()
+        return Response({'detail': 'Campaña en proceso de envío.'}, status=status.HTTP_202_ACCEPTED)
 
 
 class ReservationCreateView(APIView):

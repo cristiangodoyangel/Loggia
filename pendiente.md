@@ -18,7 +18,7 @@ producción**. Mientras tanto, todo se prueba en local sin tocar estas configura
 | Dominio | `https://loggia.cl` |
 | Redes | Instagram/Facebook reales |
 
-Solo falta **nombre legal + RUT** (ver §5).
+Solo falta **nombre legal + RUT** (ver §6).
 
 ---
 
@@ -53,7 +53,28 @@ pero **apagado** por defecto. Para activarlo en producción:
 
 ---
 
-## 4. Refresco automático del token JWT (frontend)
+## 4. Correo transaccional y marketing (Zoho + Brevo)
+
+El backend usa **dos canales** de correo (config en `app/backend/.env`):
+
+- **Transaccional (Zoho Mail SMTP)** — reservas y notificaciones al bar, con dominio
+  `@loggia.cl`. Requiere:
+  1. Verificar el dominio `loggia.cl` en Zoho Mail.
+  2. Crear la cuenta `reservas@loggia.cl` (u otra) y habilitar SMTP.
+  3. Generar una **contraseña de aplicación** de Zoho y ponerla en `EMAIL_HOST_PASSWORD`.
+- **Marketing (Brevo)** — promociones, descuentos de cumpleaños y envío masivo.
+  Requiere:
+  1. Crear cuenta en Brevo y verificar el remitente `reservas@loggia.cl`.
+  2. Copiar la `BREVO_API_KEY` (v3) en el `.env`.
+  3. `PUBLIC_API_URL=https://api.loggia.cl/api` para los enlaces de baja (unsubscribe).
+
+> Sin `BREVO_API_KEY`, los envíos de marketing se marcan como fallidos y solo se loguean.
+> El consentimiento de marketing se guarda en `CustomUser.marketing_consent`. El cron
+> de cumpleaños (`send_birthday_discounts`) se programa en el servidor (ver `deploy.md` §3.8).
+
+---
+
+## 5. Refresco automático del token JWT (frontend)
 
 El endpoint `POST /api/auth/refresh/` ya existe (SimpleJWT `TokenRefreshView`).
 
@@ -71,7 +92,7 @@ Tareas:
 
 ---
 
-## 5. Datos legales de la política de privacidad
+## 6. Datos legales de la política de privacidad
 
 Completar en las páginas `/terminos` (web raíz y app):
 - Nombre legal (`[NOMBRE LEGAL]`)
@@ -82,7 +103,7 @@ estándar basado en la Ley 19.628 y Ley 21.719, no asesoría legal).
 
 ---
 
-## 6. (Opcional) Imágenes en el menú
+## 7. (Opcional) Imágenes en el menú
 
 El modelo `MenuItem` tiene `image_url`, pero ni el menú público ni el admin lo muestran
 (la carta es texto + emoji). Si se quieren fotos por producto, conectar ese campo en
@@ -90,6 +111,6 @@ El modelo `MenuItem` tiene `image_url`, pero ni el menú público ni el admin lo
 
 ---
 
-## 7. Ver detalle completo
+## 8. Ver detalle completo
 
 El paso a paso completo de despliegue está en [`deploy.md`](deploy.md) (§1.6 y Parte 2).

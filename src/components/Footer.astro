@@ -1,149 +1,56 @@
 ---
 import { siteConfig } from '../config/site';
 
-const { contact, address, footerLinks, social, legalName } = siteConfig;
+const { name, description, footerLinks } = siteConfig;
 const year = new Date().getFullYear();
-
-const socialIcons: Record<string, string> = {
-  Instagram:
-    '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"></circle></svg>',
-  Facebook:
-    '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"></path></svg>',
-  TikTok:
-    '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.298 0 .59.047.86.13V9.4a6.33 6.33 0 0 0-.86-.05A6.34 6.34 0 0 0 5.1 15.24a6.34 6.34 0 0 0 10.86 4.5 6.34 6.34 0 0 0 1.86-4.5V8.78a8.2 8.2 0 0 0 4.77 1.52V6.86a4.85 4.85 0 0 1-3-.17z"></path></svg>',
-};
-
-const fallbackIcon =
-  '<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
 ---
 
-<footer class="border-t border-white/5 bg-loggia-bg">
-  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="grid gap-12 lg:grid-cols-3">
-      <div>
-        <a
-          href="#inicio"
-          class="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-loggia-accent"
-          aria-label={`${siteConfig.name} - Ir al inicio`}
-        >
-          <img
-            src={siteConfig.logo}
-            alt={siteConfig.name}
-            width="120"
-            height="60"
-            class="h-10 w-auto"
-          />
-        </a>
-        <p class="mt-5 max-w-sm text-sm leading-relaxed text-loggia-muted">
-          {siteConfig.description}
-        </p>
-        <div class="mt-6 flex gap-3">
-          {
-            social.map((s) => (
-              <a
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.name}
-                class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-loggia-muted transition-colors hover:border-loggia-accent hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
-              >
-                <span set:html={socialIcons[s.name] ?? fallbackIcon} />
-              </a>
-            ))
-          }
-        </div>
-      </div>
-
-      <nav aria-label="Enlaces rápidos">
-        <h3 class="text-sm font-semibold uppercase tracking-widest text-loggia-text">
-          Enlaces rápidos
-        </h3>
-        <ul class="mt-5 space-y-3">
-          {
-            footerLinks.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  target={link.href.startsWith("http") ? "_blank" : undefined}
-                  rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  class="text-sm text-loggia-muted transition-colors hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
-
-      <div>
-        <h3 class="text-sm font-semibold uppercase tracking-widest text-loggia-text">
-          Contacto
-        </h3>
-        <ul class="mt-5 space-y-3 text-sm text-loggia-muted">
-          <li>
-            <a
-              href={contact.phone.href}
-              class="transition-colors hover:text-loggia-accent"
-            >
-              {contact.phone.display}
-            </a>
-          </li>
-          <li>
-            <a
-              href={contact.whatsapp.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="transition-colors hover:text-loggia-accent"
-            >
-              WhatsApp: {contact.whatsapp.display}
-            </a>
-          </li>
-          <li>
-            <a
-              href={contact.email.href}
-              class="break-all transition-colors hover:text-loggia-accent"
-            >
-              {contact.email.display}
-            </a>
-          </li>
-          <li>
-            <address class="not-italic">
-              {address.street}<br />
-              {address.city}, {address.region}, {address.country}
-            </address>
-          </li>
-        </ul>
-      </div>
+<footer class="border-t border-loggia-text/5 bg-loggia-bg">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-10 sm:flex-row sm:px-6 lg:px-8">
+    <div>
+      <p class="text-sm font-bold text-loggia-text">
+        {name} <span class="text-loggia-accent">·</span>{' '}
+        <span class="font-medium text-loggia-muted">{siteConfig.tagline}</span>
+      </p>
+      <p class="mt-1 max-w-sm text-sm text-loggia-muted">{description}</p>
     </div>
 
-    <div
-      class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/5 pt-8 sm:flex-row"
-    >
-      <p class="text-sm text-loggia-muted">
-        © {year} {legalName}. Todos los derechos reservados.
-      </p>
-      <div
-        class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-loggia-muted"
+    <nav class="flex items-center gap-4" aria-label="Enlaces del pie de página">
+      {
+        footerLinks.map((item) => (
+          <a
+            href={item.href}
+            target={item.href.startsWith("http") ? "_blank" : undefined}
+            rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+            class="text-sm text-loggia-muted transition-colors hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div class="border-t border-loggia-text/5">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-loggia-muted sm:flex-row sm:px-6 lg:px-8">
+      <p>© {year} {name}. Todos los derechos reservados.</p>
+      <a
+        href="/terminos"
+        class="transition-colors hover:text-loggia-accent"
       >
+        Términos y Condiciones
+      </a>
+      <p>
+        Desarrollado por{' '}
         <a
-          href="/terminos"
+          href="https://www.cgasistemas.cl"
+          target="_blank"
+          rel="noopener noreferrer"
           class="transition-colors hover:text-loggia-accent"
         >
-          Aviso de privacidad · Términos y condiciones
+          www.cgasistemas.cl
         </a>
-        <p>
-          Sitio desarrollado por{' '}
-          <a
-            href="https://www.cgasistemas.cl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="transition-colors hover:text-loggia-accent"
-          >
-            www.cgasistemas.cl
-          </a>
-        </p>
-      </div>
+      </p>
     </div>
   </div>
 </footer>

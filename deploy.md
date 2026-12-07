@@ -23,6 +23,8 @@ Antes de desplegar, completa los pendientes. Detalle en [`pendiente.md`](pendien
 - [ ] **Datos legales**: nombre legal y RUT en `/terminos` (web y app). Revisar el texto de la política con un abogado.
 - [ ] **Datos reales** en `src/config/site.ts`: teléfono, WhatsApp, email, dirección, coordenadas, redes (ya están con datos reales, confirmar).
 - [ ] **Backend `.env`** de producción (ver §3.3).
+- [ ] **Correo**: Zoho Mail (SMTP transaccional) + Brevo (`BREVO_API_KEY`) para marketing.
+- [ ] **Cron de cumpleaños**: programar `send_birthday_discounts` diario (ver §3.8).
 - [ ] **Notificaciones de reservas** (opcional): activar email/WhatsApp si se quiere.
 - [ ] **Refresco JWT automático** (opcional/pendiente): el frontend aún no renueva el `access` automáticamente.
 
@@ -87,6 +89,24 @@ DB_PASSWORD=<password-fuerte>
 DB_HOST=localhost
 DB_PORT=5432
 CORS_ALLOWED_ORIGINS=https://loggia.cl,https://www.loggia.cl,https://app.loggia.cl
+
+# Email transaccional (Zoho Mail SMTP) - reservas y notificaciones al bar
+EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+EMAIL_HOST=smtp.zoho.com
+EMAIL_PORT=465
+EMAIL_USE_TLS=False
+EMAIL_USE_SSL=True
+EMAIL_HOST_USER=reservas@loggia.cl
+EMAIL_HOST_PASSWORD=<contraseña-de-app-de-zoho>
+DEFAULT_FROM_EMAIL=reservas@loggia.cl
+
+# Marketing (Brevo) - promociones, cumpleaños, envío masivo
+BREVO_API_KEY=<api-key-de-brevo>
+BREVO_SENDER_EMAIL=reservas@loggia.cl
+BREVO_SENDER_NAME=Club Loggia
+
+# URL pública de la API (enlaces absolutos, p. ej. unsubscribe)
+PUBLIC_API_URL=https://api.loggia.cl/api
 ```
 
 Genera la clave con:
@@ -121,6 +141,7 @@ python manage.py createsuperuser    # cuenta admin (staff) para /admin
 ```
 
 > El menú se auto-siembra si está vacío; `seed_menu --reset` fuerza recargar la carta.
+> `migrate` aplica la migración `0009` (consentimiento de marketing + `Campaign`/`EmailLog`/`Coupon`).
 
 ### 3.6 Servicio systemd (Gunicorn)
 
@@ -186,6 +207,22 @@ Actívalo:
 sudo ln -s /etc/nginx/sites-available/loggia-api /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
 ```
+
+### 3.8 Cron de cumpleaños (marketing)
+
+Envía automáticamente el descuento de cumpleaños a los usuarios con
+`marketing_consent=True` que cumplen ese día. Añade a `crontab`:
+
+```bash
+sudo crontab -e
+```
+
+```cron
+0 12 * * * cd /var/www/loggia-backend && venv/bin/python manage.py send_birthday_discounts >> /var/log/loggia-birthday.log 2>&1
+```
+
+> Las promociones puntuales se envían desde el panel `/admin` (pestaña *Marketing*)
+> o con `python manage.py send_promotion --subject "..." --body "..."`.
 
 ---
 
@@ -317,7 +354,8 @@ sudo certbot --nginx -d api.loggia.cl
 3. Compila y sube la **web** con `.env.production` correcto.
 4. Compila y sube la **app** con `.env.production` correcto.
 5. SSL en los 3 dominios.
-6. Verifica todo (ver §9).
+6. Programa el cron de cumpleaños (§3.8).
+7. Verifica todo (ver §9).
 
 ---
 
@@ -367,5 +405,8 @@ echo "Done."
 | API responde | `curl https://api.loggia.cl/api/menu/` |
 | SSL | Los 3 dominios muestran candado |
 | Recompensas | Registrar cuenta, habilitar registro en `/admin`, reclamar visita en `/dashboard` |
+| Marketing | Crear y enviar una campaña desde `/admin` → pestaña *Marketing* |
+| Cumpleaños | `python manage.py send_birthday_discounts` (usuario que cumpla hoy + `marketing_consent=True`) |
+| Unsubscribe | `https://api.loggia.cl/api/unsubscribe/<token>/` devuelve página de baja |
 | Tests | `cd app/backend && python manage.py test core` (66 tests) |
 | Términos | `https://loggia.cl/terminos` y `https://app.loggia.cl/terminos` |

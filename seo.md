@@ -17,12 +17,12 @@ pueda implementar el SEO del proyecto sin preguntar nada adicional.
 | Dato | Valor actual (placeholder) | Dónde cambiarlo |
 | --- | --- | --- |
 | Dominio | `https://loggia.cl` | `siteConfig.url` y `astro.config.mjs` |
-| Teléfono | `+5699999999` | `phoneRaw` en `site.ts` |
-| WhatsApp | `+5699999999` | `whatsappRaw` en `site.ts` |
-| Email | `correo@correo.cl` | `emailRaw` en `site.ts` |
-| Dirección | `Avda Argentina 3256, La Serena` | `siteConfig.address` |
-| Coordenadas | `-29.9028, -71.252` | `siteConfig.address.latitude/longitude` |
-| Redes sociales | cuentas de ejemplo | `siteConfig.social` |
+| Teléfono | `+56 9 3665 0633` | `phoneRaw` en `site.ts` |
+| WhatsApp | `+56 9 3665 0633` | `whatsappRaw` en `site.ts` |
+| Email | `contacto@loggia.cl` | `emailRaw` en `site.ts` |
+| Dirección | `Avenida Cuatro Esquinas 1201, La Serena` | `siteConfig.address` |
+| Coordenadas | `-29.938739, -71.25034` | `siteConfig.address.latitude/longitude` |
+| Redes sociales | Instagram/Facebook reales | `siteConfig.social` |
 | `robots.txt` → Sitemap | `https://loggia.cl/sitemap-index.xml` | `public/robots.txt` |
 
 ⚠️ La **consistencia NAP** (Name, Address, Phone) es crítica: usa exactamente la misma
@@ -37,7 +37,7 @@ dirección y teléfono en el sitio, el JSON-LD, Google Business Profile y los di
 - `<title>` actual: `Bar Loggia | Bar de Cerveza Artesanal y Pizza en La Serena, Chile`
   (≤ 60 caracteres, keyword principal al inicio).
 - Meta description actual (~155 caracteres) incluye la keyword local y el NAP:
-  *"Bar Loggia, bar de cerveza artesanal y pizza al horno en La Serena, Chile… Avda Argentina 3256."*
+  *"Bar Loggia, bar de cerveza artesanal y pizza al horno en La Serena, Chile… Avenida Cuatro Esquinas 1201."*
 - Escribe una **única meta description por página** con CTA natural. Evita duplicarla con el title.
 
 ### 1.2 Jerarquía de encabezados
@@ -142,8 +142,8 @@ Sitemap: https://loggia.cl/sitemap-index.xml
 1. Entra en https://business.google.com y crea/registra el negocio.
 2. **Nombre**: exactamente `Bar Loggia` (sin añadir "La Serena" al nombre; Google lo penaliza).
 3. **Categoría principal**: `Bar` o `Bar y pub`. Secundarias: `Pizzería`, `Cervecería`.
-4. **Dirección**: `Avda Argentina 3256, La Serena, Coquimbo, Chile` (idéntica a `site.ts`).
-5. **Teléfono**: el mismo `+5699999999` de la web (consistencia NAP).
+4. **Dirección**: `Avenida Cuatro Esquinas 1201, La Serena, Coquimbo, Chile` (idéntica a `site.ts`).
+5. **Teléfono**: el mismo `+56 9 3665 0633` de la web (consistencia NAP).
 6. **Sitio web**: `https://loggia.cl`.
 7. **Horarios**: los mismos de `siteConfig.hours` (Lun–Jue 18–00, Vie–Sáb 18–02:30, Dom 18–00).
 8. **Fotografías**: sube fotos reales del local, la carta y los platos (mejoran el CTR).
@@ -160,7 +160,7 @@ Sitemap: https://loggia.cl/sitemap-index.xml
 ### 5.1 NAP (Name, Address, Phone)
 - Mantén **exactamente** los mismos datos en: sitio web, `siteConfig`, JSON-LD, footer,
   Google Business Profile y directorios.
-- Dirección canónica: `Avda Argentina 3256, La Serena, Coquimbo, Chile`.
+- Dirección canónica: `Avenida Cuatro Esquinas 1201, La Serena, Coquimbo, Chile`.
 
 ### 5.2 Citas locales y directorios
 - Registra el negocio en directorios chilenos y de nicho: Google Business Profile,
@@ -193,7 +193,7 @@ Sitemap: https://loggia.cl/sitemap-index.xml
 ## 6. Google Maps
 
 1. **Verificar ubicación**: en Google Business Profile, confirma el pin en el mapa sobre
-   `Avda Argentina 3256, La Serena`.
+   `Avenida Cuatro Esquinas 1201, La Serena`.
 2. **Corregir información**: si el pin o la dirección están mal, edítalos en la ficha.
 3. **Optimizar ficha**: fotos, categoría, atributos, descripción y enlace a la web.
 4. **Conseguir reseñas**: comparte el enlace directo de reseñas de Google.
@@ -290,7 +290,7 @@ gtag('event', 'generate_lead', { event_category: 'reserva', event_label: 'formul
 
 ### SEO Local
 - [ ] NAP idéntico en web, schema, Google Business Profile y directorios
-- [ ] Dirección y teléfono correctos (`Avda Argentina 3256, La Serena, Coquimbo, Chile`)
+- [ ] Dirección y teléfono correctos (`Avenida Cuatro Esquinas 1201, La Serena, Coquimbo, Chile`)
 - [ ] Schema `BarOrPub` validado (Rich Results Test)
 - [ ] Coordenadas `geo` correctas
 - [ ] `sameAs` apuntando a las redes reales

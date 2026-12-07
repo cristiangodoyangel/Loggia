@@ -4,7 +4,7 @@ from django.contrib.auth import authenticate
 from django.utils import timezone
 from rest_framework import serializers
 
-from .models import CustomUser, MenuCategory, MenuItem, Reservation
+from .models import Campaign, CustomUser, MenuCategory, MenuItem, Reservation
 
 
 TERMS_VERSION = '2026-01'
@@ -18,6 +18,7 @@ class RegisterSerializer(serializers.ModelSerializer):
     )
     password2 = serializers.CharField(write_only=True, style={'input_type': 'password'})
     accepted_terms = serializers.BooleanField(write_only=True)
+    marketing_consent = serializers.BooleanField(default=False, required=False)
 
     class Meta:
         model = CustomUser
@@ -29,6 +30,7 @@ class RegisterSerializer(serializers.ModelSerializer):
             'phone_number',
             'birth_date',
             'accepted_terms',
+            'marketing_consent',
         )
         extra_kwargs = {
             'email': {
@@ -78,6 +80,8 @@ class RegisterSerializer(serializers.ModelSerializer):
         user.set_password(password)
         user.accepted_terms_at = timezone.now()
         user.accepted_terms_version = TERMS_VERSION
+        if user.marketing_consent:
+            user.marketing_consent_at = timezone.now()
         user.save()
         return user
 
@@ -107,13 +111,21 @@ class UserSerializer(serializers.ModelSerializer):
             'is_staff',
             'is_superuser',
             'registration_enabled',
+            'marketing_consent',
         )
 
 
 class UserUpdateSerializer(serializers.ModelSerializer):
     class Meta:
         model = CustomUser
-        fields = ('first_name', 'phone_number', 'birth_date')
+        fields = ('first_name', 'phone_number', 'birth_date', 'marketing_consent')
+
+    def update(self, instance, validated_data):
+        instance = super().update(instance, validated_data)
+        if 'marketing_consent' in validated_data:
+            instance.marketing_consent_at = timezone.now() if instance.marketing_consent else None
+            instance.save(update_fields=['marketing_consent_at'])
+        return instance
 
     def validate_birth_date(self, value):
         today = date.today()
@@ -191,6 +203,23 @@ class PublicMenuCategorySerializer(serializers.ModelSerializer):
     def get_items(self, obj):
         available_items = obj.items.filter(is_available=True)
         return MenuItemSerializer(available_items, many=True).data
+
+
+class CampaignSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Campaign
+        fields = (
+            'id',
+            'name',
+            'subject',
+            'body_html',
+            'body_text',
+            'status',
+            'sent_at',
+            'sent_count',
+            'created_at',
+        )
+        read_only_fields = ('id', 'status', 'sent_at', 'sent_count', 'created_at')
 
 
 class ReservationSerializer(serializers.ModelSerializer):

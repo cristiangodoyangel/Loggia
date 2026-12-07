@@ -29,7 +29,7 @@ const maxBirthDate = new Date(
       aria-hidden="true"
     ></div>
 
-    <div class="mx-auto max-w-5xl px-4 pb-20 pt-24 text-center sm:px-6 sm:pt-32">
+    <div class="mx-auto max-w-7xl px-4 pb-20 pt-24 text-center sm:px-6 sm:pt-32 lg:px-8">
       <h1 class="mx-auto mt-6 max-w-2xl text-4xl font-extrabold leading-tight tracking-tight text-loggia-text sm:text-5xl">
         Suma visitas y llénate el vaso de{" "}
         <span class="text-loggia-accent">recompensas</span>
@@ -58,7 +58,7 @@ const maxBirthDate = new Date(
   </section>
 
   <section class="border-t border-loggia-text/5 bg-loggia-surface">
-    <div class="mx-auto max-w-5xl px-4 py-20 sm:px-6">
+    <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <h2 class="text-3xl font-extrabold tracking-tight text-loggia-text sm:text-4xl">
           ¿Cómo funciona?
@@ -244,6 +244,17 @@ const maxBirthDate = new Date(
                 </a>
               </span>
             </label>
+            <label class="flex items-start gap-3">
+              <input
+                id="marketing_consent"
+                name="marketing_consent"
+                type="checkbox"
+                class="mt-0.5 h-5 w-5 shrink-0 rounded border-loggia-text/20 bg-loggia-bg text-loggia-accent focus:ring-loggia-accent"
+              />
+              <span class="text-sm text-loggia-muted">
+                {auth.marketingConsentLabel}
+              </span>
+            </label>
           </div>
 
           <button
@@ -325,6 +336,7 @@ const maxBirthDate = new Date(
       payload.birth_date = String(data.get("birth_date") ?? "");
       payload.password2 = password2;
       payload.accepted_terms = data.get("accepted_terms") === "on";
+      payload.marketing_consent = data.get("marketing_consent") === "on";
     }
 
     const url =

@@ -87,6 +87,18 @@ const maxBirthDate = new Date(
             />
           </div>
 
+          <label class="flex items-start gap-3">
+            <input
+              id="marketing_consent"
+              name="marketing_consent"
+              type="checkbox"
+              class="mt-0.5 h-5 w-5 shrink-0 rounded border-loggia-text/20 bg-loggia-bg text-loggia-accent focus:ring-loggia-accent"
+            />
+            <span class="text-sm text-loggia-muted">
+              Quiero recibir ofertas, descuentos de cumpleaños y promociones por correo.
+            </span>
+          </label>
+
           <p id="profile-error" role="alert" class="empty:hidden rounded-xl border border-loggia-text/20 bg-loggia-text/5 p-3 text-center text-xs font-semibold text-loggia-muted"></p>
           <p id="profile-success" role="status" class="empty:hidden rounded-xl border border-loggia-accent/40 bg-loggia-accent/10 p-3 text-center text-xs font-semibold text-loggia-accent"></p>
 
@@ -117,6 +129,7 @@ const maxBirthDate = new Date(
   const firstInput = document.getElementById("first_name") as HTMLInputElement;
   const phoneInput = document.getElementById("phone_number") as HTMLInputElement;
   const birthInput = document.getElementById("birth_date") as HTMLInputElement;
+  const marketingInput = document.getElementById("marketing_consent") as HTMLInputElement;
   const submit = document.getElementById("profile-submit") as HTMLButtonElement;
   const errorEl = document.getElementById("profile-error") as HTMLParagraphElement;
   const successEl = document.getElementById("profile-success") as HTMLParagraphElement;
@@ -147,6 +160,7 @@ const maxBirthDate = new Date(
       if (firstInput) firstInput.value = user.first_name || "";
       if (phoneInput) phoneInput.value = user.phone_number || "";
       if (birthInput && user.birth_date) birthInput.value = user.birth_date;
+      if (marketingInput) marketingInput.checked = Boolean(user.marketing_consent);
     } catch {
       if (errorEl) errorEl.textContent = "No se pudo cargar tu perfil.";
     }
@@ -161,6 +175,7 @@ const maxBirthDate = new Date(
       first_name: firstInput.value.trim(),
       phone_number: phoneInput.value.trim(),
       birth_date: birthInput.value,
+      marketing_consent: marketingInput.checked,
     };
 
     submit.disabled = true;

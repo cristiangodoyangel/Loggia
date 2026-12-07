@@ -5,7 +5,7 @@ const { name } = siteConfig;
 ---
 
 <header class="sticky top-0 z-50 border-b border-loggia-text/5 bg-loggia-bg/85 backdrop-blur-md">
-  <div class="mx-auto flex h-20 sm:h-24 max-w-5xl items-center justify-between px-4 sm:px-6">
+  <div class="mx-auto flex h-20 sm:h-24 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
     <a
       href="/"
       class="flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-loggia-accent"
@@ -49,6 +49,15 @@ const { name } = siteConfig;
           class="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-semibold text-loggia-muted transition-colors hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
         >
           <span>Mi progreso</span>
+        </a>
+
+        <a
+          href={siteConfig.webUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium text-loggia-muted transition-colors hover:text-loggia-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+        >
+          <span>Volver a la Web</span>
         </a>
       </nav>
 

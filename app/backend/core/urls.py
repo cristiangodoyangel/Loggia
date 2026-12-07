@@ -17,5 +17,9 @@ urlpatterns = [
     path('admin/menu/items/<int:pk>/', views.AdminMenuItemDetailView.as_view(), name='admin-menu-item-detail'),
     path('admin/menu/categories/', views.AdminCategoryListCreateView.as_view(), name='admin-menu-categories'),
     path('admin/menu/categories/<int:pk>/', views.AdminCategoryDetailView.as_view(), name='admin-menu-category-detail'),
+    path('admin/campaigns/', views.AdminCampaignListCreateView.as_view(), name='admin-campaigns'),
+    path('admin/campaigns/<int:pk>/', views.AdminCampaignDetailView.as_view(), name='admin-campaign-detail'),
+    path('admin/campaigns/<int:pk>/send/', views.AdminCampaignSendView.as_view(), name='admin-campaign-send'),
     path('reservations/', views.ReservationCreateView.as_view(), name='reservation-create'),
+    path('unsubscribe/<str:token>/', views.MarketingUnsubscribeView.as_view(), name='marketing-unsubscribe'),
 ]

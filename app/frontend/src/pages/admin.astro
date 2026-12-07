@@ -13,7 +13,7 @@ const { admin, auth } = siteConfig.texts;
       aria-hidden="true"
     ></div>
 
-    <div class="mx-auto max-w-6xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24">
+    <div class="mx-auto max-w-7xl px-4 pt-8 pb-20 sm:px-6 sm:pt-10 sm:pb-24 lg:px-8">
       <!-- ==================== ADMIN LOGIN VIEW ==================== -->
       <div id="admin-login-view" class="mx-auto max-w-md py-10">
         <div class="rounded-2xl border border-loggia-text/10 bg-loggia-surface p-6 sm:p-8">
@@ -240,6 +240,26 @@ const { admin, auth } = siteConfig.texts;
               <path d="M12 21v-1" />
             </svg>
             <span>Código QR para Mesas</span>
+          </button>
+          <button
+            id="admin-tab-campaigns"
+            type="button"
+            class="admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="20" height="16" x="2" y="4" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+            <span>Marketing</span>
           </button>
         </div>
 
@@ -774,6 +794,115 @@ const { admin, auth } = siteConfig.texts;
                 https://loggia.cl/menu
               </p>
             </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: MARKETING / CAMPAIGNS VIEW ==================== -->
+        <div id="section-campaigns-view" class="hidden space-y-8">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-loggia-text/10 pb-4">
+            <div>
+              <h2 class="text-2xl font-black tracking-tight text-loggia-text sm:text-3xl">
+                Campañas de Marketing
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-loggia-muted">
+                Envía ofertas, promociones y novedades por correo a los clientes
+                que aceptaron publicidad.
+              </p>
+            </div>
+            <button
+              id="campaign-new-btn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-6 py-3 text-xs sm:text-sm font-bold text-loggia-bg shadow-lg shadow-loggia-accent/20 hover:brightness-110 transition-all self-start sm:self-auto cursor-pointer"
+            >
+              <span>+</span>
+              <span>Nueva Campaña</span>
+            </button>
+          </div>
+
+          <!-- New / Edit campaign form -->
+          <div
+            id="campaign-form-wrap"
+            class="hidden rounded-2xl border border-loggia-text/10 bg-loggia-surface p-5 shadow-lg space-y-4"
+          >
+            <h3 id="campaign-form-title" class="text-lg font-black text-loggia-text">
+              Nueva Campaña
+            </h3>
+            <input type="hidden" id="campaign-form-id" />
+            <div>
+              <label for="campaign-name" class="mb-1 block text-xs font-semibold text-loggia-text">
+                Nombre interno *
+              </label>
+              <input
+                id="campaign-name"
+                type="text"
+                required
+                placeholder="Ej: Promo fin de semana"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <div>
+              <label for="campaign-subject" class="mb-1 block text-xs font-semibold text-loggia-text">
+                Asunto del correo *
+              </label>
+              <input
+                id="campaign-subject"
+                type="text"
+                required
+                placeholder="Ej: 2x1 en schops este viernes 🍻"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <div>
+              <label for="campaign-body" class="mb-1 block text-xs font-semibold text-loggia-text">
+                Contenido (HTML)
+              </label>
+              <textarea
+                id="campaign-body"
+                rows="6"
+                placeholder="<p>¡Hola!</p><p>Aprovecha nuestra promoción…</p>"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent font-mono"
+              ></textarea>
+            </div>
+            <p id="campaign-form-error" class="text-xs font-medium text-loggia-muted empty:hidden"></p>
+            <div class="flex items-center justify-end gap-3 border-t border-loggia-text/10 pt-3">
+              <button
+                id="campaign-cancel"
+                type="button"
+                class="rounded-full border border-loggia-text/15 bg-loggia-text/5 px-5 py-2.5 text-xs font-bold text-loggia-muted hover:text-loggia-text transition-colors cursor-pointer"
+              >
+                Cancelar
+              </button>
+              <button
+                id="campaign-save"
+                type="button"
+                class="rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-6 py-2.5 text-xs font-bold text-loggia-bg shadow-md shadow-loggia-accent/25 hover:brightness-110 transition-all cursor-pointer"
+              >
+                Guardar Campaña
+              </button>
+            </div>
+          </div>
+
+          <div id="campaign-feedback" class="empty:hidden min-h-[28px]"></div>
+
+          <div class="overflow-x-auto rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 shadow-xl">
+            <table class="w-full min-w-[640px] text-left text-sm">
+              <thead>
+                <tr class="border-b border-loggia-text/10 bg-loggia-text/[0.02] text-[11px] font-bold uppercase tracking-wider text-loggia-muted">
+                  <th scope="col" class="px-5 py-3.5">Campaña</th>
+                  <th scope="col" class="px-5 py-3.5">Asunto</th>
+                  <th scope="col" class="px-5 py-3.5 text-center">Estado</th>
+                  <th scope="col" class="px-5 py-3.5 text-center">Enviados</th>
+                  <th scope="col" class="px-5 py-3.5 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="campaigns-tbody" class="divide-y divide-loggia-text/5 font-normal">
+                <tr>
+                  <td colspan="5" class="px-5 py-12 text-center text-loggia-muted text-sm">
+                    Cargando campañas…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -1615,6 +1744,9 @@ const { admin, auth } = siteConfig.texts;
     "admin-tab-menu",
   ) as HTMLButtonElement;
   const tabQr = document.getElementById("admin-tab-qr") as HTMLButtonElement;
+  const tabCampaigns = document.getElementById(
+    "admin-tab-campaigns",
+  ) as HTMLButtonElement;
   const sectionClients = document.getElementById(
     "section-clients-view",
   ) as HTMLDivElement;
@@ -1624,8 +1756,11 @@ const { admin, auth } = siteConfig.texts;
   const sectionQr = document.getElementById(
     "section-qr-view",
   ) as HTMLDivElement;
+  const sectionCampaigns = document.getElementById(
+    "section-campaigns-view",
+  ) as HTMLDivElement;
 
-  type AdminTab = "clients" | "menu" | "qr";
+  type AdminTab = "clients" | "menu" | "qr" | "campaigns";
   let currentAdminTab: AdminTab = "clients";
 
   const setAdminTab = (tab: AdminTab) => {
@@ -1634,6 +1769,7 @@ const { admin, auth } = siteConfig.texts;
     sectionClients.classList.toggle("hidden", tab !== "clients");
     sectionMenu.classList.toggle("hidden", tab !== "menu");
     sectionQr.classList.toggle("hidden", tab !== "qr");
+    sectionCampaigns.classList.toggle("hidden", tab !== "campaigns");
 
     const activeStyle =
       "admin-main-tab active inline-flex items-center gap-2 rounded-full border border-loggia-accent bg-loggia-accent px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all";
@@ -1645,17 +1781,22 @@ const { admin, auth } = siteConfig.texts;
     if (tabMenu)
       tabMenu.className = tab === "menu" ? activeStyle : inactiveStyle;
     if (tabQr) tabQr.className = tab === "qr" ? activeStyle : inactiveStyle;
+    if (tabCampaigns)
+      tabCampaigns.className = tab === "campaigns" ? activeStyle : inactiveStyle;
 
     if (tab === "menu") {
       loadAdminMenu();
     } else if (tab === "qr") {
       renderQrSection();
+    } else if (tab === "campaigns") {
+      loadCampaigns();
     }
   };
 
   tabClients?.addEventListener("click", () => setAdminTab("clients"));
   tabMenu?.addEventListener("click", () => setAdminTab("menu"));
   tabQr?.addEventListener("click", () => setAdminTab("qr"));
+  tabCampaigns?.addEventListener("click", () => setAdminTab("campaigns"));
 
   // ==================== MENU MANAGEMENT LOGIC ====================
   type AdminMenuItem = {
@@ -2447,6 +2588,299 @@ const { admin, auth } = siteConfig.texts;
   printTableQrBtn?.addEventListener("click", () => {
     window.print();
   });
+
+  // ==================== MARKETING / CAMPAIGNS LOGIC ====================
+  type AdminCampaign = {
+    id: number;
+    name: string;
+    subject: string;
+    body_html: string;
+    body_text: string;
+    status: string;
+    sent_at: string | null;
+    sent_count: number;
+    created_at: string;
+  };
+
+  let campaigns: AdminCampaign[] = [];
+
+  const campaignsTbody = document.getElementById(
+    "campaigns-tbody",
+  ) as HTMLTableSectionElement;
+  const campaignFeedback = document.getElementById(
+    "campaign-feedback",
+  ) as HTMLDivElement;
+  const campaignNewBtn = document.getElementById(
+    "campaign-new-btn",
+  ) as HTMLButtonElement;
+  const campaignFormWrap = document.getElementById(
+    "campaign-form-wrap",
+  ) as HTMLDivElement;
+  const campaignFormTitle = document.getElementById(
+    "campaign-form-title",
+  ) as HTMLHeadingElement;
+  const campaignFormId = document.getElementById(
+    "campaign-form-id",
+  ) as HTMLInputElement;
+  const campaignName = document.getElementById(
+    "campaign-name",
+  ) as HTMLInputElement;
+  const campaignSubject = document.getElementById(
+    "campaign-subject",
+  ) as HTMLInputElement;
+  const campaignBody = document.getElementById(
+    "campaign-body",
+  ) as HTMLTextAreaElement;
+  const campaignFormError = document.getElementById(
+    "campaign-form-error",
+  ) as HTMLParagraphElement;
+  const campaignCancel = document.getElementById(
+    "campaign-cancel",
+  ) as HTMLButtonElement;
+  const campaignSave = document.getElementById(
+    "campaign-save",
+  ) as HTMLButtonElement;
+
+  let campaignFeedbackTimer: number | undefined;
+  const setCampaignFeedback = (msg: string, isError = false) => {
+    if (!campaignFeedback) return;
+    if (!msg) {
+      campaignFeedback.innerHTML = "";
+      return;
+    }
+    campaignFeedback.innerHTML = `
+      <div class="rounded-xl border ${
+        isError
+          ? "border-loggia-text/20 bg-loggia-text/5 text-loggia-muted"
+          : "border-loggia-accent/40 bg-loggia-accent/10 text-loggia-accent"
+      } px-4 py-2 text-xs font-semibold flex items-center gap-2">
+        ${isError ? icon("triangle-alert", "h-3.5 w-3.5") : icon("check", "h-3.5 w-3.5")}
+        <span>${escapeHtml(msg)}</span>
+      </div>
+    `;
+    if (campaignFeedbackTimer) clearTimeout(campaignFeedbackTimer);
+    campaignFeedbackTimer = window.setTimeout(() => {
+      campaignFeedback.innerHTML = "";
+    }, 4500);
+  };
+
+  const openCampaignForm = (campaign?: AdminCampaign) => {
+    if (!campaignFormWrap) return;
+    campaignFormError.textContent = "";
+    if (campaign) {
+      campaignFormTitle.textContent = "Editar Campaña";
+      campaignFormId.value = String(campaign.id);
+      campaignName.value = campaign.name;
+      campaignSubject.value = campaign.subject;
+      campaignBody.value = campaign.body_html || "";
+      campaignSave.textContent = "Guardar Cambios";
+    } else {
+      campaignFormTitle.textContent = "Nueva Campaña";
+      campaignFormId.value = "";
+      campaignName.value = "";
+      campaignSubject.value = "";
+      campaignBody.value = "";
+      campaignSave.textContent = "Guardar Campaña";
+    }
+    campaignFormWrap.classList.remove("hidden");
+  };
+
+  const closeCampaignForm = () => {
+    if (!campaignFormWrap) return;
+    campaignFormWrap.classList.add("hidden");
+    campaignFormError.textContent = "";
+  };
+
+  const renderCampaigns = () => {
+    if (!campaignsTbody) return;
+    if (campaigns.length === 0) {
+      campaignsTbody.innerHTML = `
+        <tr>
+          <td colspan="5" class="px-5 py-12 text-center text-loggia-muted text-sm">
+            No hay campañas todavía. Crea la primera para enviar una promoción.
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    campaignsTbody.innerHTML = campaigns
+      .map((c) => {
+        const statusBadge =
+          c.status === "sent"
+            ? '<span class="inline-flex rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-2.5 py-0.5 text-[10px] font-bold text-loggia-accent">Enviada</span>'
+            : '<span class="inline-flex rounded-full border border-loggia-text/15 bg-loggia-text/5 px-2.5 py-0.5 text-[10px] font-bold text-loggia-muted">Borrador</span>';
+        const sentAt = c.sent_at
+          ? new Date(c.sent_at).toLocaleString("es-CL")
+          : "—";
+        const sendBtn =
+          c.status === "sent"
+            ? `<span class="text-xs text-loggia-muted">${escapeHtml(sentAt)}</span>`
+            : `<button
+                type="button"
+                data-send-campaign-id="${c.id}"
+                class="send-campaign-btn inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-loggia-accent to-loggia-accent-dark px-4 py-1.5 text-xs font-bold text-loggia-bg hover:brightness-110 transition-all cursor-pointer"
+              >
+                ${icon("send", "h-3.5 w-3.5")} Enviar
+              </button>`;
+
+        return `
+          <tr class="hover:bg-loggia-text/[0.02] transition-colors">
+            <td class="px-5 py-4">
+              <div class="font-bold text-loggia-text">${escapeHtml(c.name)}</div>
+              <div class="text-xs text-loggia-muted/80">${escapeHtml(new Date(c.created_at).toLocaleDateString("es-CL"))}</div>
+            </td>
+            <td class="px-5 py-4 text-xs text-loggia-muted">${escapeHtml(c.subject)}</td>
+            <td class="px-5 py-4 text-center">${statusBadge}</td>
+            <td class="px-5 py-4 text-center font-black text-loggia-text">${c.sent_count}</td>
+            <td class="px-5 py-4 text-right whitespace-nowrap">
+              <div class="flex items-center justify-end gap-1.5">
+                ${
+                  c.status === "draft"
+                    ? `<button
+                        type="button"
+                        data-edit-campaign-id="${c.id}"
+                        class="edit-campaign-btn rounded-lg border border-loggia-text/15 bg-loggia-text/5 px-2.5 py-1 text-xs font-semibold text-loggia-text hover:border-loggia-accent hover:text-loggia-accent transition-colors cursor-pointer"
+                      >
+                        ${icon("pencil", "h-3.5 w-3.5")} Editar
+                      </button>`
+                    : ""
+                }
+                ${sendBtn}
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    campaignsTbody
+      .querySelectorAll<HTMLButtonElement>(".send-campaign-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.sendCampaignId);
+          await sendCampaign(id);
+        });
+      });
+
+    campaignsTbody
+      .querySelectorAll<HTMLButtonElement>(".edit-campaign-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.dataset.editCampaignId);
+          const c = campaigns.find((x) => x.id === id);
+          if (c) openCampaignForm(c);
+        });
+      });
+  };
+
+  const loadCampaigns = async () => {
+    if (!access) return;
+    try {
+      const res = await fetch(siteConfig.api.endpoints.adminCampaigns, {
+        headers: { Authorization: `Bearer ${access}` },
+      });
+      if (res.status === 401 || res.status === 403) {
+        clearSession();
+        return;
+      }
+      if (!res.ok) throw new Error("Error al cargar campañas");
+      const data = await res.json();
+      campaigns = Array.isArray(data) ? data : [];
+      renderCampaigns();
+    } catch (err) {
+      setCampaignFeedback(
+        err instanceof Error ? err.message : "Error al cargar campañas",
+        true,
+      );
+    }
+  };
+
+  const saveCampaign = async () => {
+    if (!access) return;
+    const id = campaignFormId.value ? Number(campaignFormId.value) : null;
+    const payload = {
+      name: campaignName.value.trim(),
+      subject: campaignSubject.value.trim(),
+      body_html: campaignBody.value.trim(),
+      body_text: "",
+    };
+
+    if (!payload.name || !payload.subject) {
+      campaignFormError.textContent = "El nombre y el asunto son obligatorios.";
+      return;
+    }
+
+    campaignSave.disabled = true;
+    campaignSave.textContent = "Guardando…";
+    campaignFormError.textContent = "";
+
+    try {
+      const url = id
+        ? `${siteConfig.api.endpoints.adminCampaigns}${id}/`
+        : siteConfig.api.endpoints.adminCampaigns;
+      const res = await fetch(url, {
+        method: id ? "PATCH" : "POST",
+        headers: {
+          Authorization: `Bearer ${access}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg =
+          body.detail ??
+          Object.values(body ?? {}).flat()[0] ??
+          "Error al guardar la campaña.";
+        throw new Error(Array.isArray(msg) ? msg[0] : String(msg));
+      }
+      closeCampaignForm();
+      await loadCampaigns();
+      setCampaignFeedback(`Campaña "${payload.name}" guardada.`);
+    } catch (err) {
+      campaignFormError.textContent =
+        err instanceof Error ? err.message : "Error al guardar.";
+    } finally {
+      campaignSave.disabled = false;
+      campaignSave.textContent = id ? "Guardar Cambios" : "Guardar Campaña";
+    }
+  };
+
+  const sendCampaign = async (id: number) => {
+    if (!access) return;
+    const campaign = campaigns.find((c) => c.id === id);
+    if (!campaign) return;
+    if (
+      !window.confirm(
+        `¿Enviar la campaña "${campaign.name}" a todos los clientes que aceptaron publicidad?`,
+      )
+    )
+      return;
+
+    setCampaignFeedback("Enviando campaña en segundo plano…");
+    try {
+      const res = await fetch(
+        `${siteConfig.api.endpoints.adminCampaigns}${id}/send/`,
+        {
+          method: "POST",
+          headers: { Authorization: `Bearer ${access}` },
+        },
+      );
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setCampaignFeedback(body.detail ?? "No se pudo enviar la campaña.", true);
+        return;
+      }
+      setCampaignFeedback("Campaña en proceso de envío. Revisa los envíos en unos minutos.");
+    } catch {
+      setCampaignFeedback("Error al enviar la campaña.", true);
+    }
+  };
+
+  campaignNewBtn?.addEventListener("click", () => openCampaignForm());
+  campaignCancel?.addEventListener("click", closeCampaignForm);
+  campaignSave?.addEventListener("click", saveCampaign);
 
   if (!access) {
     showView(loginView);

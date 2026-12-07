@@ -15,6 +15,7 @@ export interface ApiConfig {
     menu: string;
     adminMenuItems: string;
     adminMenuCategories: string;
+    adminCampaigns: string;
   };
 }
 
@@ -29,6 +30,7 @@ export interface SiteConfig {
   name: string;
   tagline: string;
   description: string;
+  webUrl: string;
   api: ApiConfig;
   rewards: {
     maxPoints: number;
@@ -55,6 +57,7 @@ export interface SiteConfig {
       phoneLabel: string;
       birthDateLabel: string;
       consentLabel: string;
+      marketingConsentLabel: string;
       loginButton: string;
       registerButton: string;
       switchToRegister: string;
@@ -105,12 +108,14 @@ export interface SiteConfig {
 }
 
 const API_BASE_URL = import.meta.env.PUBLIC_API_URL ?? 'http://localhost:8000/api';
+const WEB_URL = import.meta.env.PUBLIC_WEB_URL ?? 'https://loggia.cl';
 
 export const siteConfig: SiteConfig = {
   name: 'Club Loggia',
   tagline: 'Programa de fidelidad',
   description:
     'Suma una visita cada día que nos acompañes y desbloquea una cerveza de regalo al completar tu vaso.',
+  webUrl: WEB_URL,
   api: {
     baseUrl: API_BASE_URL,
     endpoints: {
@@ -123,6 +128,7 @@ export const siteConfig: SiteConfig = {
       menu: `${API_BASE_URL}/menu/`,
       adminMenuItems: `${API_BASE_URL}/admin/menu/items/`,
       adminMenuCategories: `${API_BASE_URL}/admin/menu/categories/`,
+      adminCampaigns: `${API_BASE_URL}/admin/campaigns/`,
     },
   },
   rewards: {
@@ -186,6 +192,8 @@ export const siteConfig: SiteConfig = {
       birthDateLabel: 'Fecha de nacimiento',
       consentLabel:
         'Acepto el tratamiento de mis datos personales según la política de privacidad.',
+      marketingConsentLabel:
+        'Quiero recibir ofertas, descuentos de cumpleaños y promociones por correo.',
       loginButton: 'Entrar',
       registerButton: 'Registrarme',
       switchToRegister: '¿No tienes cuenta? Regístrate',

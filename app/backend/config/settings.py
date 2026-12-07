@@ -153,3 +153,12 @@ DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'reservas@loggia.cl')
 TWILIO_ACCOUNT_SID = os.environ.get('TWILIO_ACCOUNT_SID', '')
 TWILIO_AUTH_TOKEN = os.environ.get('TWILIO_AUTH_TOKEN', '')
 TWILIO_WHATSAPP_FROM = os.environ.get('TWILIO_WHATSAPP_FROM', '')
+
+# --- Marketing (Brevo) ---
+# Envío masivo de promociones/cumpleaños vía API de Brevo.
+BREVO_API_KEY = os.environ.get('BREVO_API_KEY', '')
+BREVO_SENDER_EMAIL = os.environ.get('BREVO_SENDER_EMAIL', '')
+BREVO_SENDER_NAME = os.environ.get('BREVO_SENDER_NAME', 'Club Loggia')
+
+# URL pública de la API (para enlaces absolutos en correos, p. ej. unsubscribe).
+PUBLIC_API_URL = os.environ.get('PUBLIC_API_URL', 'http://localhost:8000/api')
