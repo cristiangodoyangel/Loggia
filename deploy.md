@@ -384,18 +384,17 @@ sudo certbot --nginx -d api.loggia.cl
 
 ---
 
-## 8. Despliegue CI/CD (GitHub Actions + `deploy.sh`)
+## 8. Despliegue manual (push + pull)
 
-El despliegue es **git-based**: hacés `git push` desde local, y GitHub Actions se conecta
-por SSH al VPS para ejecutar `deploy.sh` (que hace `git pull` + build + restart).
+El despliegue es **manual y git-based**: hacés `git push` desde local, te conectás por SSH
+al VPS y ejecutás `deploy.sh` (que hace `git pull` + build + restart).
 
 Flujo:
 
 ```
 Local: git push origin main
-  → GitHub Actions (.github/workflows/deploy.yml)
-    → SSH al VPS
-      → /var/www/loggia/deploy.sh  (git pull + build web/app + backend + restart)
+  → SSH al VPS: ssh root@<IP>
+    → cd /var/www/loggia && bash deploy.sh   (git pull + build + migrate + restart)
 ```
 
 ### 8.1 Layout en el VPS (mono-repo)
@@ -419,8 +418,8 @@ Un solo clone del monorepo en `/var/www/loggia`:
 sudo apt update
 sudo apt install -y git python3-venv python3-pip
 
-# Node.js 18+ (necesario para compilar Astro)
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+# Node.js 22+ (necesario para compilar Astro 7)
+curl -fsSL https://deb.nodesource.com/setup_24.x | sudo -E bash -
 sudo apt install -y nodejs
 
 # Clonar el repo
@@ -453,46 +452,7 @@ python manage.py collectstatic --noinput
 python manage.py createsuperuser
 ```
 
-### 8.3 Usuario de deploy + sudo sin password
-
-Crea un usuario `deploy` con sudo sin password para `systemctl`/`nginx`:
-
-```bash
-sudo adduser deploy
-sudo usermod -aG sudo deploy
-sudo visudo   # añade:
-deploy ALL=(ALL) NOPASSWD: /bin/systemctl restart loggia, /bin/systemctl reload nginx
-```
-
-Da permisos al repo para el usuario `deploy`:
-
-```bash
-sudo chown -R deploy:deploy /var/www/loggia
-sudo chmod +x /var/www/loggia/deploy.sh
-```
-
-### 8.4 Llave SSH para GitHub Actions
-
-1. Generá una llave dedicada (en tu máquina):
-
-```bash
-ssh-keygen -t ed25519 -C "github-deploy" -f ~/.ssh/loggia_deploy
-```
-
-2. Añadí la **pública** (`~/.ssh/loggia_deploy.pub`) a `/home/deploy/.ssh/authorized_keys` en el VPS.
-3. Copiá la **privada** (`~/.ssh/loggia_deploy`) a un **GitHub Secret**.
-
-### 8.5 GitHub Secrets
-
-En el repo → **Settings → Secrets and variables → Actions → New repository secret**:
-
-| Secret | Valor |
-| --- | --- |
-| `VPS_HOST` | IP del VPS (ej. `149.28.x.x`) |
-| `VPS_USER` | `deploy` |
-| `VPS_SSH_KEY` | contenido de la llave privada `loggia_deploy` |
-
-### 8.6 `deploy.sh` (en la raíz del repo)
+### 8.3 `deploy.sh` (en la raíz del repo)
 
 ```bash
 #!/usr/bin/env bash
@@ -532,8 +492,8 @@ sudo systemctl reload nginx
 echo "==> Deploy complete"
 ```
 
-> Tras cada `git push origin main`, el workflow corre este script en el VPS.
-> También podés dispararlo manualmente desde la pestaña *Actions* (`workflow_dispatch`).
+> Después de cada `git push`, te conectás por SSH y corrés `bash deploy.sh` desde
+> `/var/www/loggia`. Como se corre como `root`, el `sudo` funciona sin password.
 
 ---
 
