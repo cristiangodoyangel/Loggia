@@ -31,6 +31,7 @@ export interface ApiConfig {
   endpoints: {
     register: string;
     login: string;
+    refresh: string;
     me: string;
     status: string;
     claim: string;
@@ -39,12 +40,14 @@ export interface ApiConfig {
     adminMenuItems: string;
     adminMenuCategories: string;
     reservations: string;
+    flyer: string;
   };
 }
 
 export interface SiteConfig {
   name: string;
   legalName: string;
+  rut: string;
   tagline: string;
   description: string;
   url: string;
@@ -117,7 +120,8 @@ const APP_URL = import.meta.env.PUBLIC_APP_URL ?? 'https://app.loggia.cl';
 
 export const siteConfig: SiteConfig = {
   name: 'Club Loggia',
-  legalName: 'Club Loggia SpA',
+  legalName: 'Sociedad Cervecera Loggia Ltda.',
+  rut: '76.904.388-8',
   tagline: 'Se parte del club 🍻',
   description:
     'Club Loggia es un bar de cerveza artesanal y pizza al horno en La Serena. Reserva tu mesa, disfruta de coctelería de autor, tablas para compartir y un ambiente cálido en Avenida Cuatro Esquinas 1201.',
@@ -194,6 +198,7 @@ export const siteConfig: SiteConfig = {
     endpoints: {
       register: `${API_BASE_URL}/auth/register/`,
       login: `${API_BASE_URL}/auth/login/`,
+      refresh: `${API_BASE_URL}/auth/refresh/`,
       me: `${API_BASE_URL}/auth/me/`,
       status: `${API_BASE_URL}/rewards/status/`,
       claim: `${API_BASE_URL}/rewards/claim/`,
@@ -202,6 +207,7 @@ export const siteConfig: SiteConfig = {
       adminMenuItems: `${API_BASE_URL}/admin/menu/items/`,
       adminMenuCategories: `${API_BASE_URL}/admin/menu/categories/`,
       reservations: `${API_BASE_URL}/reservations/`,
+      flyer: `${API_BASE_URL}/flyer/`,
     },
   },
 

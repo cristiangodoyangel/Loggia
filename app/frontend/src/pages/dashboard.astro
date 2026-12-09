@@ -194,6 +194,7 @@ const maxPoints = siteConfig.rewards.maxPoints;
 <script>
   import { siteConfig } from "../config/site";
   import { icon as iconSvg, rewardIcon } from "../lib/icons";
+  import { authFetch } from "../lib/authFetch";
 
   type CycleItem = {
     cycle: number;
@@ -394,11 +395,10 @@ const maxPoints = siteConfig.rewards.maxPoints;
   };
 
   const request = async (url: string, options?: RequestInit) => {
-    const response = await fetch(url, {
+    const response = await authFetch(url, {
       ...options,
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${access}`,
         ...(options?.headers ?? {}),
       },
     });

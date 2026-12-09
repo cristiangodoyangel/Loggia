@@ -524,22 +524,29 @@ const pageDesc =
               : "";
 
             return `
-              <div class="menu-item group ${isAvailable ? "" : "opacity-50"}">
-                <div class="flex items-baseline gap-2">
-                  <h4 class="text-[15px] font-bold leading-snug text-loggia-text transition-colors group-hover:text-loggia-accent">
-                    ${item.name}
-                  </h4>
-                  <span class="leader flex-1 translate-y-[-3px] border-b border-dotted border-loggia-text/25"></span>
-                  <span class="shrink-0 text-[15px] font-black tabular-nums tracking-tight text-loggia-accent">${priceHtml}</span>
-                </div>
-                <div class="mt-1 flex flex-wrap items-center gap-1.5">
-                  ${badgeHtml}${outHtml}
-                </div>
+              <div class="menu-item group flex gap-3 ${isAvailable ? "" : "opacity-50"}">
                 ${
-                  item.description
-                    ? `<p class="mt-1.5 text-[15px] leading-relaxed text-loggia-muted/80">${item.description}</p>`
+                  item.image_url
+                    ? `<img src="${item.image_url}" alt="${item.name}" loading="lazy" class="h-14 w-14 shrink-0 rounded-xl border border-loggia-text/10 object-cover" />`
                     : ""
                 }
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-baseline gap-2">
+                    <h4 class="text-[15px] font-bold leading-snug text-loggia-text transition-colors group-hover:text-loggia-accent">
+                      ${item.name}
+                    </h4>
+                    <span class="leader flex-1 translate-y-[-3px] border-b border-dotted border-loggia-text/25"></span>
+                    <span class="shrink-0 text-[15px] font-black tabular-nums tracking-tight text-loggia-accent">${priceHtml}</span>
+                  </div>
+                  <div class="mt-1 flex flex-wrap items-center gap-1.5">
+                    ${badgeHtml}${outHtml}
+                  </div>
+                  ${
+                    item.description
+                      ? `<p class="mt-1.5 text-[15px] leading-relaxed text-loggia-muted/80">${item.description}</p>`
+                      : ""
+                  }
+                </div>
               </div>
             `;
           })

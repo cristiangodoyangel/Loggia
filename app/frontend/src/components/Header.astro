@@ -144,6 +144,7 @@ const { name } = siteConfig;
 
 <script>
   import { siteConfig } from "../config/site";
+  import { authFetch } from "../lib/authFetch";
 
   const userMenu = document.getElementById("user-menu") as HTMLDivElement;
   const userMenuBtn = document.getElementById("user-menu-btn") as HTMLButtonElement;
@@ -178,9 +179,7 @@ const { name } = siteConfig;
     userMenu?.classList.remove("hidden");
 
     try {
-      const res = await fetch(siteConfig.api.endpoints.me, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await authFetch(siteConfig.api.endpoints.me);
       if (!res.ok) {
         if (res.status === 401) userMenu?.classList.add("hidden");
         return;

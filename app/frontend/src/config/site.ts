@@ -8,6 +8,7 @@ export interface ApiConfig {
   endpoints: {
     register: string;
     login: string;
+    refresh: string;
     me: string;
     status: string;
     claim: string;
@@ -16,6 +17,7 @@ export interface ApiConfig {
     adminMenuItems: string;
     adminMenuCategories: string;
     adminCampaigns: string;
+    adminFlyer: string;
   };
 }
 
@@ -121,6 +123,7 @@ export const siteConfig: SiteConfig = {
     endpoints: {
       register: `${API_BASE_URL}/auth/register/`,
       login: `${API_BASE_URL}/auth/login/`,
+      refresh: `${API_BASE_URL}/auth/refresh/`,
       me: `${API_BASE_URL}/auth/me/`,
       status: `${API_BASE_URL}/rewards/status/`,
       claim: `${API_BASE_URL}/rewards/claim/`,
@@ -129,6 +132,7 @@ export const siteConfig: SiteConfig = {
       adminMenuItems: `${API_BASE_URL}/admin/menu/items/`,
       adminMenuCategories: `${API_BASE_URL}/admin/menu/categories/`,
       adminCampaigns: `${API_BASE_URL}/admin/campaigns/`,
+      adminFlyer: `${API_BASE_URL}/admin/flyer/`,
     },
   },
   rewards: {

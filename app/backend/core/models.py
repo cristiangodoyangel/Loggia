@@ -94,6 +94,22 @@ class MenuItem(models.Model):
         return f'{self.name} (${self.price:,})'
 
 
+class Flyer(models.Model):
+    image_url = models.CharField(max_length=500, blank=True)
+    title = models.CharField(max_length=150, blank=True)
+    link_url = models.CharField(max_length=500, blank=True)
+    is_active = models.BooleanField(default=False)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = 'Flyer de evento'
+        verbose_name_plural = 'Flyer de evento'
+        ordering = ['-updated_at']
+
+    def __str__(self):
+        return self.title or 'Flyer'
+
+
 class RegistrationConfig(models.Model):
     """Configuración global: permite o bloquea el auto-registro de visitas.
 

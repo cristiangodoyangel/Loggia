@@ -4,7 +4,7 @@ from django.contrib.auth import authenticate
 from django.utils import timezone
 from rest_framework import serializers
 
-from .models import Campaign, CustomUser, MenuCategory, MenuItem, Reservation
+from .models import Campaign, CustomUser, Flyer, MenuCategory, MenuItem, Reservation
 
 
 TERMS_VERSION = '2026-01'
@@ -203,6 +203,13 @@ class PublicMenuCategorySerializer(serializers.ModelSerializer):
     def get_items(self, obj):
         available_items = obj.items.filter(is_available=True)
         return MenuItemSerializer(available_items, many=True).data
+
+
+class FlyerSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Flyer
+        fields = ('id', 'image_url', 'title', 'link_url', 'is_active', 'updated_at')
+        read_only_fields = ('id', 'updated_at')
 
 
 class CampaignSerializer(serializers.ModelSerializer):

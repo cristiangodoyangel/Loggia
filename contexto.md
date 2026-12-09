@@ -202,17 +202,19 @@ El panel `/admin` (para el cliente) incluye 3 pestañas:
 - ✅ CRUD de categorías (backend + panel Astro).
 - ✅ Página 404 en web y app.
 - ✅ Endpoint de refresh JWT (`/auth/refresh/`).
-- ✅ Tests unitarios: `app/backend/core/tests.py` con 59 tests.
+- ✅ Refresco JWT automático en el frontend (`authFetch` en web y app).
+- ✅ Flyer de evento (modelo + endpoints + pestaña admin + modal en el home).
+- ✅ Imágenes de producto (`MenuItem.image_url`) en menú público y admin.
+- ✅ Tests unitarios: `app/backend/core/tests.py` con 66 tests.
 
 ---
 
 ## 7. Pendientes (antes del deploy)
 
 Ver [`pendiente.md`](pendiente.md). Resumen:
-- Datos reales de empresa (teléfono, email, dirección, coordenadas).
 - Seguridad backend en producción (`DEBUG=False`, `SECRET_KEY`, Postgres, dominios).
-- Refresco JWT automático en el frontend (`authFetch`).
-- (Opcional) usar `image_url` de `MenuItem` en el menú.
+- Correo: DNS en Vultr + Zoho Mail (transaccional) + Brevo (marketing).
+- Notificaciones de reservas: credenciales Twilio + SMTP de Zoho (opcional).
 
 ---
 

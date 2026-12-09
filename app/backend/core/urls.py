@@ -21,5 +21,8 @@ urlpatterns = [
     path('admin/campaigns/<int:pk>/', views.AdminCampaignDetailView.as_view(), name='admin-campaign-detail'),
     path('admin/campaigns/<int:pk>/send/', views.AdminCampaignSendView.as_view(), name='admin-campaign-send'),
     path('reservations/', views.ReservationCreateView.as_view(), name='reservation-create'),
+    path('flyer/', views.PublicFlyerView.as_view(), name='public-flyer'),
+    path('admin/flyer/', views.AdminFlyerListCreateView.as_view(), name='admin-flyer-list'),
+    path('admin/flyer/<int:pk>/', views.AdminFlyerDetailView.as_view(), name='admin-flyer-detail'),
     path('unsubscribe/<str:token>/', views.MarketingUnsubscribeView.as_view(), name='marketing-unsubscribe'),
 ]

@@ -261,6 +261,27 @@ const { admin, auth } = siteConfig.texts;
             </svg>
             <span>Marketing</span>
           </button>
+          <button
+            id="admin-tab-flyer"
+            type="button"
+            class="admin-main-tab inline-flex items-center gap-2 rounded-full border border-loggia-text/15 bg-loggia-surface/80 px-5 py-2.5 text-xs sm:text-sm font-semibold text-loggia-muted hover:border-loggia-accent/40 hover:text-loggia-text transition-all"
+          >
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect width="18" height="18" x="3" y="3" rx="2" />
+              <circle cx="9" cy="9" r="2" />
+              <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            </svg>
+            <span>Flyer / Evento</span>
+          </button>
         </div>
 
         <!-- ==================== TAB 1: CLIENTS & LOYALTY VIEW ==================== -->
@@ -905,6 +926,114 @@ const { admin, auth } = siteConfig.texts;
             </table>
           </div>
         </div>
+
+        <!-- ==================== TAB 5: FLYER / EVENT ==================== -->
+        <div id="section-flyer-view" class="hidden space-y-8">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-loggia-text/10 pb-4">
+            <div>
+              <h2 class="text-2xl font-black tracking-tight text-loggia-text sm:text-3xl">
+                Flyer de Evento
+              </h2>
+              <p class="mt-1 text-xs sm:text-sm text-loggia-muted">
+                Publica el flyer de un evento en curso. Aparece como ventana
+                emergente en la página de inicio de la web.
+              </p>
+            </div>
+          </div>
+
+          <form
+            id="flyer-form"
+            class="rounded-2xl border border-loggia-text/10 bg-loggia-surface p-5 shadow-lg space-y-4"
+          >
+            <div>
+              <label for="flyer-image-url" class="mb-1 block text-xs font-semibold text-loggia-text">
+                URL de la imagen del flyer *
+              </label>
+              <input
+                id="flyer-image-url"
+                type="url"
+                placeholder="https://…/flyer.jpg"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <div>
+              <label for="flyer-title" class="mb-1 block text-xs font-semibold text-loggia-text">
+                Título (opcional)
+              </label>
+              <input
+                id="flyer-title"
+                type="text"
+                placeholder="Ej: Noche de cerveza artesanal"
+                class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+              />
+            </div>
+            <div id="flyer-preview-wrap" class="hidden">
+              <p class="mb-1 block text-xs font-semibold text-loggia-text">Vista previa</p>
+              <img
+                id="flyer-preview"
+                src=""
+                alt="Vista previa del flyer"
+                class="max-h-64 w-auto rounded-xl border border-loggia-text/10 object-contain"
+              />
+            </div>
+
+            <p id="flyer-feedback" class="text-xs font-medium text-loggia-accent empty:hidden"></p>
+            <div class="flex items-center justify-end gap-3 border-t border-loggia-text/10 pt-3">
+              <button
+                id="flyer-save"
+                type="submit"
+                class="rounded-full bg-gradient-to-r from-loggia-accent via-loggia-accent to-loggia-accent-dark px-6 py-2.5 text-xs font-bold text-loggia-bg shadow-md shadow-loggia-accent/25 hover:brightness-110 transition-all cursor-pointer"
+              >
+                Crear Flyer
+              </button>
+            </div>
+          </form>
+
+          <div class="overflow-x-auto rounded-2xl border border-loggia-text/10 bg-loggia-surface/90 shadow-xl">
+            <table class="w-full min-w-[640px] text-left text-sm">
+              <thead>
+                <tr class="border-b border-loggia-text/10 bg-loggia-text/[0.02] text-[11px] font-bold uppercase tracking-wider text-loggia-muted">
+                  <th scope="col" class="px-5 py-3.5">Miniatura</th>
+                  <th scope="col" class="px-5 py-3.5">Título</th>
+                  <th scope="col" class="px-5 py-3.5 text-center">Estado</th>
+                  <th scope="col" class="px-5 py-3.5 text-right">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="flyers-tbody" class="divide-y divide-loggia-text/5 font-normal">
+                <tr>
+                  <td colspan="4" class="px-5 py-12 text-center text-loggia-muted text-sm">
+                    Cargando flyers…
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-col gap-3 border-t border-loggia-text/10 bg-loggia-text/[0.01] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p
+              id="flyer-page-info"
+              class="text-xs font-medium text-loggia-muted"
+            ></p>
+            <div class="flex items-center gap-2">
+              <button
+                id="flyer-page-prev"
+                type="button"
+                class="inline-flex items-center gap-1 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-4 py-2 text-xs font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <span>←</span>
+                <span>Anterior</span>
+              </button>
+              <button
+                id="flyer-page-next"
+                type="button"
+                class="inline-flex items-center gap-1 rounded-full border border-loggia-text/15 bg-loggia-text/5 px-4 py-2 text-xs font-semibold text-loggia-text transition-colors hover:border-loggia-accent hover:text-loggia-accent disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <span>Siguiente</span>
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1010,6 +1139,21 @@ const { admin, auth } = siteConfig.texts;
               placeholder="Describe los ingredientes, notas de sabor, ABV, maridaje…"
               class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
             ></textarea>
+          </div>
+
+          <div>
+            <label
+              for="modal-item-image"
+              class="mb-1 block text-xs font-semibold text-loggia-text"
+            >
+              URL de la imagen (Opcional)
+            </label>
+            <input
+              id="modal-item-image"
+              type="url"
+              placeholder="https://…/producto.jpg"
+              class="w-full rounded-xl border border-transparent bg-loggia-bg px-4 py-2.5 text-sm text-loggia-text placeholder:text-loggia-muted/60 focus:border-loggia-accent focus:outline-none focus:ring-1 focus:ring-loggia-accent"
+            />
           </div>
 
           <div class="flex items-center gap-3 pt-1">
@@ -1231,6 +1375,7 @@ const { admin, auth } = siteConfig.texts;
 <script>
   import { siteConfig } from "../config/site";
   import { icon, iconKeyForCategory, rewardIcon } from "../lib/icons";
+  import { authFetch } from "../lib/authFetch";
 
   const maxPoints = siteConfig.rewards.maxPoints;
 
@@ -1509,7 +1654,7 @@ const { admin, auth } = siteConfig.texts;
 
   const load = async () => {
     try {
-      const response = await fetch(siteConfig.api.endpoints.adminUsers, {
+      const response = await authFetch(siteConfig.api.endpoints.adminUsers, {
         headers: { Authorization: `Bearer ${access}` },
       });
 
@@ -1598,7 +1743,7 @@ const { admin, auth } = siteConfig.texts;
   const toggleRegistration = async (id: number) => {
     if (!access) return;
     try {
-      const res = await fetch(
+      const res = await authFetch(
         `${siteConfig.api.endpoints.adminUsers}${id}/registration/`,
         {
           method: "POST",
@@ -1747,6 +1892,9 @@ const { admin, auth } = siteConfig.texts;
   const tabCampaigns = document.getElementById(
     "admin-tab-campaigns",
   ) as HTMLButtonElement;
+  const tabFlyer = document.getElementById(
+    "admin-tab-flyer",
+  ) as HTMLButtonElement;
   const sectionClients = document.getElementById(
     "section-clients-view",
   ) as HTMLDivElement;
@@ -1759,8 +1907,11 @@ const { admin, auth } = siteConfig.texts;
   const sectionCampaigns = document.getElementById(
     "section-campaigns-view",
   ) as HTMLDivElement;
+  const sectionFlyer = document.getElementById(
+    "section-flyer-view",
+  ) as HTMLDivElement;
 
-  type AdminTab = "clients" | "menu" | "qr" | "campaigns";
+  type AdminTab = "clients" | "menu" | "qr" | "campaigns" | "flyer";
   let currentAdminTab: AdminTab = "clients";
 
   const setAdminTab = (tab: AdminTab) => {
@@ -1770,6 +1921,7 @@ const { admin, auth } = siteConfig.texts;
     sectionMenu.classList.toggle("hidden", tab !== "menu");
     sectionQr.classList.toggle("hidden", tab !== "qr");
     sectionCampaigns.classList.toggle("hidden", tab !== "campaigns");
+    sectionFlyer.classList.toggle("hidden", tab !== "flyer");
 
     const activeStyle =
       "admin-main-tab active inline-flex items-center gap-2 rounded-full border border-loggia-accent bg-loggia-accent px-5 py-2.5 text-xs sm:text-sm font-bold text-loggia-bg shadow-[0_0_12px_rgba(212,175,55,0.3)] transition-all";
@@ -1783,6 +1935,8 @@ const { admin, auth } = siteConfig.texts;
     if (tabQr) tabQr.className = tab === "qr" ? activeStyle : inactiveStyle;
     if (tabCampaigns)
       tabCampaigns.className = tab === "campaigns" ? activeStyle : inactiveStyle;
+    if (tabFlyer)
+      tabFlyer.className = tab === "flyer" ? activeStyle : inactiveStyle;
 
     if (tab === "menu") {
       loadAdminMenu();
@@ -1790,6 +1944,8 @@ const { admin, auth } = siteConfig.texts;
       renderQrSection();
     } else if (tab === "campaigns") {
       loadCampaigns();
+    } else if (tab === "flyer") {
+      loadFlyer();
     }
   };
 
@@ -1797,6 +1953,7 @@ const { admin, auth } = siteConfig.texts;
   tabMenu?.addEventListener("click", () => setAdminTab("menu"));
   tabQr?.addEventListener("click", () => setAdminTab("qr"));
   tabCampaigns?.addEventListener("click", () => setAdminTab("campaigns"));
+  tabFlyer?.addEventListener("click", () => setAdminTab("flyer"));
 
   // ==================== MENU MANAGEMENT LOGIC ====================
   type AdminMenuItem = {
@@ -1889,6 +2046,9 @@ const { admin, auth } = siteConfig.texts;
   const modalItemDesc = document.getElementById(
     "modal-item-desc",
   ) as HTMLTextAreaElement;
+  const modalItemImage = document.getElementById(
+    "modal-item-image",
+  ) as HTMLInputElement;
   const modalItemAvailable = document.getElementById(
     "modal-item-available",
   ) as HTMLInputElement;
@@ -1937,7 +2097,7 @@ const { admin, auth } = siteConfig.texts;
   const loadAdminMenu = async () => {
     if (!access) return;
     try {
-      const res = await fetch(siteConfig.api.endpoints.adminMenuItems, {
+      const res = await authFetch(siteConfig.api.endpoints.adminMenuItems, {
         headers: {
           Authorization: `Bearer ${access}`,
           "Content-Type": "application/json",
@@ -2032,15 +2192,24 @@ const { admin, auth } = siteConfig.texts;
         return `
           <tr class="hover:bg-loggia-text/[0.02] transition-colors">
             <td class="py-3 px-4">
-              <div class="font-bold text-loggia-text flex items-center gap-2">
-                <span>${escapeHtml(item.name)}</span>
-                ${badge}
+              <div class="flex items-start gap-3">
+                ${
+                  item.image_url
+                    ? `<img src="${item.image_url}" alt="" class="h-10 w-10 shrink-0 rounded-lg border border-loggia-text/10 object-cover" />`
+                    : ""
+                }
+                <div class="min-w-0">
+                  <div class="font-bold text-loggia-text flex items-center gap-2">
+                    <span>${escapeHtml(item.name)}</span>
+                    ${badge}
+                  </div>
+                  ${
+                    item.description
+                      ? `<p class="mt-0.5 text-xs text-loggia-muted/80 max-w-sm line-clamp-2">${escapeHtml(item.description)}</p>`
+                      : ""
+                  }
+                </div>
               </div>
-              ${
-                item.description
-                  ? `<p class="mt-0.5 text-xs text-loggia-muted/80 max-w-sm line-clamp-2">${escapeHtml(item.description)}</p>`
-                  : ""
-              }
             </td>
             <td class="py-3 px-4 text-xs text-loggia-muted whitespace-nowrap">
               <span>${icon(iconKeyForCategory(item.category_name || ""), "h-4 w-4")}</span>
@@ -2130,7 +2299,7 @@ const { admin, auth } = siteConfig.texts;
   const updateItemAvailability = async (id: number, nextStatus: boolean) => {
     if (!access) return;
     try {
-      const res = await fetch(
+      const res = await authFetch(
         `${siteConfig.api.endpoints.adminMenuItems}${id}/`,
         {
           method: "PATCH",
@@ -2167,7 +2336,7 @@ const { admin, auth } = siteConfig.texts;
   const deleteMenuItem = async (id: number) => {
     if (!access) return;
     try {
-      const res = await fetch(
+      const res = await authFetch(
         `${siteConfig.api.endpoints.adminMenuItems}${id}/`,
         {
           method: "DELETE",
@@ -2204,6 +2373,7 @@ const { admin, auth } = siteConfig.texts;
           : String(item.price);
       modalItemBadge.value = item.badge || "";
       modalItemDesc.value = item.description || "";
+      modalItemImage.value = item.image_url || "";
       modalItemAvailable.checked = item.is_available;
       modalItemSubmit.textContent = "Guardar Cambios";
     } else {
@@ -2243,6 +2413,7 @@ const { admin, auth } = siteConfig.texts;
           : Number(modalItemPrice.value),
       badge: modalItemBadge.value.trim(),
       description: modalItemDesc.value.trim(),
+      image_url: modalItemImage.value.trim(),
       is_available: modalItemAvailable.checked,
     };
 
@@ -2255,7 +2426,7 @@ const { admin, auth } = siteConfig.texts;
         : siteConfig.api.endpoints.adminMenuItems;
       const method = id ? "PATCH" : "POST";
 
-      const res = await fetch(url, {
+      const res = await authFetch(url, {
         method,
         headers: {
           Authorization: `Bearer ${access}`,
@@ -2495,7 +2666,7 @@ const { admin, auth } = siteConfig.texts;
         : siteConfig.api.endpoints.adminMenuCategories;
       const method = id ? "PATCH" : "POST";
 
-      const res = await fetch(url, {
+      const res = await authFetch(url, {
         method,
         headers: {
           Authorization: `Bearer ${access}`,
@@ -2530,7 +2701,7 @@ const { admin, auth } = siteConfig.texts;
   const deleteCategory = async (id: number) => {
     if (!access) return;
     try {
-      const res = await fetch(
+      const res = await authFetch(
         `${siteConfig.api.endpoints.adminMenuCategories}${id}/`,
         {
           method: "DELETE",
@@ -2777,7 +2948,7 @@ const { admin, auth } = siteConfig.texts;
   const loadCampaigns = async () => {
     if (!access) return;
     try {
-      const res = await fetch(siteConfig.api.endpoints.adminCampaigns, {
+      const res = await authFetch(siteConfig.api.endpoints.adminCampaigns, {
         headers: { Authorization: `Bearer ${access}` },
       });
       if (res.status === 401 || res.status === 403) {
@@ -2819,7 +2990,7 @@ const { admin, auth } = siteConfig.texts;
       const url = id
         ? `${siteConfig.api.endpoints.adminCampaigns}${id}/`
         : siteConfig.api.endpoints.adminCampaigns;
-      const res = await fetch(url, {
+      const res = await authFetch(url, {
         method: id ? "PATCH" : "POST",
         headers: {
           Authorization: `Bearer ${access}`,
@@ -2860,7 +3031,7 @@ const { admin, auth } = siteConfig.texts;
 
     setCampaignFeedback("Enviando campaña en segundo plano…");
     try {
-      const res = await fetch(
+      const res = await authFetch(
         `${siteConfig.api.endpoints.adminCampaigns}${id}/send/`,
         {
           method: "POST",
@@ -2881,6 +3052,212 @@ const { admin, auth } = siteConfig.texts;
   campaignNewBtn?.addEventListener("click", () => openCampaignForm());
   campaignCancel?.addEventListener("click", closeCampaignForm);
   campaignSave?.addEventListener("click", saveCampaign);
+
+  // ==================== FLYER / EVENT LOGIC ====================
+  const flyerForm = document.getElementById(
+    "flyer-form",
+  ) as HTMLFormElement;
+  const flyerImageUrl = document.getElementById(
+    "flyer-image-url",
+  ) as HTMLInputElement;
+  const flyerTitle = document.getElementById(
+    "flyer-title",
+  ) as HTMLInputElement;
+  const flyerPreviewWrap = document.getElementById(
+    "flyer-preview-wrap",
+  ) as HTMLDivElement;
+  const flyerPreview = document.getElementById(
+    "flyer-preview",
+  ) as HTMLImageElement;
+  const flyerFeedback = document.getElementById(
+    "flyer-feedback",
+  ) as HTMLParagraphElement;
+  const flyersTbody = document.getElementById(
+    "flyers-tbody",
+  ) as HTMLTableSectionElement;
+  const flyerPageInfo = document.getElementById(
+    "flyer-page-info",
+  ) as HTMLParagraphElement;
+  const flyerPrevBtn = document.getElementById(
+    "flyer-page-prev",
+  ) as HTMLButtonElement;
+  const flyerNextBtn = document.getElementById(
+    "flyer-page-next",
+  ) as HTMLButtonElement;
+
+  type AdminFlyer = {
+    id: number;
+    image_url: string;
+    title: string;
+    link_url: string;
+    is_active: boolean;
+    updated_at: string;
+  };
+
+  let flyers: AdminFlyer[] = [];
+  let flyerPage = 0;
+  const flyerPageSize = 6;
+
+  const loadFlyers = async () => {
+    try {
+      const res = await authFetch(siteConfig.api.endpoints.adminFlyer);
+      if (!res.ok) throw new Error("Error al cargar los flyers");
+      flyers = await res.json();
+      renderFlyers();
+    } catch {
+      flyersTbody.innerHTML = `<tr><td colspan="4" class="px-5 py-12 text-center text-loggia-muted text-sm">No se pudieron cargar los flyers.</td></tr>`;
+    }
+  };
+
+  const renderFlyers = () => {
+    if (!flyersTbody) return;
+    if (flyers.length === 0) {
+      flyersTbody.innerHTML = `<tr><td colspan="4" class="px-5 py-12 text-center text-loggia-muted text-sm">No hay flyers. Crea el primero arriba.</td></tr>`;
+      if (flyerPageInfo) flyerPageInfo.textContent = "";
+      if (flyerPrevBtn) flyerPrevBtn.disabled = true;
+      if (flyerNextBtn) flyerNextBtn.disabled = true;
+      return;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(flyers.length / flyerPageSize));
+    if (flyerPage >= totalPages) flyerPage = totalPages - 1;
+    const start = flyerPage * flyerPageSize;
+    const items = flyers.slice(start, start + flyerPageSize);
+
+    flyersTbody.innerHTML = items
+      .map(
+        (f) => `
+        <tr class="hover:bg-loggia-text/[0.02] transition-colors">
+          <td class="px-5 py-3">
+            ${
+              f.image_url
+                ? `<img src="${f.image_url}" alt="" class="h-14 w-14 rounded-lg border border-loggia-text/10 object-cover" />`
+                : `<div class="h-14 w-14 rounded-lg border border-loggia-text/10 bg-loggia-bg flex items-center justify-center text-loggia-muted">—</div>`
+            }
+          </td>
+          <td class="px-5 py-3 text-loggia-text">${f.title || "—"}</td>
+          <td class="px-5 py-3 text-center">
+            <span class="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-xs font-bold ${
+              f.is_active
+                ? "border-loggia-accent/40 bg-loggia-accent/15 text-loggia-accent"
+                : "border-loggia-text/10 bg-loggia-text/5 text-loggia-muted"
+            }">
+              ${f.is_active ? "Activo" : "Inactivo"}
+            </span>
+          </td>
+          <td class="px-5 py-3 text-right">
+            <button
+              type="button"
+              data-delete-flyer="${f.id}"
+              class="inline-flex items-center gap-1 rounded-full border border-loggia-accent/40 bg-loggia-accent/10 px-3 py-1.5 text-xs font-bold text-loggia-accent hover:bg-loggia-accent/20 transition-colors cursor-pointer"
+            >
+              Eliminar
+            </button>
+          </td>
+        </tr>`,
+      )
+      .join("");
+
+    if (flyerPageInfo)
+      flyerPageInfo.textContent = `Página ${flyerPage + 1} de ${totalPages} · ${flyers.length} ${flyers.length === 1 ? "flyer" : "flyers"}`;
+    if (flyerPrevBtn) flyerPrevBtn.disabled = flyerPage <= 0;
+    if (flyerNextBtn) flyerNextBtn.disabled = flyerPage >= totalPages - 1;
+
+    flyersTbody.querySelectorAll<HTMLButtonElement>(
+      "button[data-delete-flyer]",
+    ).forEach((btn) => {
+      btn.addEventListener("click", () => deleteFlyer(Number(btn.dataset.deleteFlyer)));
+    });
+  };
+
+  flyerPrevBtn?.addEventListener("click", () => {
+    if (flyerPage > 0) {
+      flyerPage--;
+      renderFlyers();
+    }
+  });
+  flyerNextBtn?.addEventListener("click", () => {
+    const totalPages = Math.max(1, Math.ceil(flyers.length / flyerPageSize));
+    if (flyerPage < totalPages - 1) {
+      flyerPage++;
+      renderFlyers();
+    }
+  });
+
+  const loadFlyer = loadFlyers;
+
+  const renderFlyerPreview = () => {
+    const url = flyerImageUrl.value.trim();
+    if (url && flyerPreview && flyerPreviewWrap) {
+      flyerPreview.src = url;
+      flyerPreviewWrap.classList.remove("hidden");
+    } else if (flyerPreviewWrap) {
+      flyerPreviewWrap.classList.add("hidden");
+    }
+  };
+
+  flyerImageUrl?.addEventListener("input", renderFlyerPreview);
+
+  const deleteFlyer = async (id: number) => {
+    if (!window.confirm("¿Eliminar este flyer?")) return;
+    try {
+      const res = await authFetch(
+        `${siteConfig.api.endpoints.adminFlyer}${id}/`,
+        { method: "DELETE" },
+      );
+      if (!res.ok && res.status !== 204) {
+        throw new Error("No se pudo eliminar el flyer.");
+      }
+      await loadFlyers();
+    } catch (err) {
+      if (flyerFeedback)
+        flyerFeedback.textContent =
+          err instanceof Error ? err.message : "Error al eliminar.";
+    }
+  };
+
+  flyerForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (flyerFeedback) flyerFeedback.textContent = "";
+
+    const payload = {
+      image_url: flyerImageUrl.value.trim(),
+      title: flyerTitle.value.trim(),
+      is_active: true,
+    };
+
+    if (!payload.image_url) {
+      if (flyerFeedback)
+        flyerFeedback.textContent = "La URL de la imagen es obligatoria.";
+      return;
+    }
+
+    try {
+      const res = await authFetch(siteConfig.api.endpoints.adminFlyer, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        const msg =
+          body.detail ??
+          Object.values(body ?? {}).flat()[0] ??
+          "Error al crear el flyer.";
+        throw new Error(Array.isArray(msg) ? msg[0] : String(msg));
+      }
+      if (flyerFeedback)
+        flyerFeedback.textContent = "Flyer creado y activo en la web.";
+      flyerForm.reset();
+      renderFlyerPreview();
+      flyerPage = 0;
+      await loadFlyers();
+    } catch (err) {
+      if (flyerFeedback)
+        flyerFeedback.textContent =
+          err instanceof Error ? err.message : "Error al crear.";
+    }
+  });
 
   if (!access) {
     showView(loginView);

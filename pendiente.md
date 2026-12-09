@@ -5,7 +5,7 @@ producción**. Mientras tanto, todo se prueba en local sin tocar estas configura
 
 ---
 
-## 1. Datos reales de la empresa
+## 1. Datos legales de la empresa
 
 ✅ **Ya cargados** en `src/config/site.ts`:
 
@@ -17,8 +17,8 @@ producción**. Mientras tanto, todo se prueba en local sin tocar estas configura
 | Coordenadas | `-29.938739` / `-71.25034` |
 | Dominio | `https://loggia.cl` |
 | Redes | Instagram/Facebook reales |
-
-Solo falta **nombre legal + RUT** (ver §6).
+| Nombre legal | `Sociedad Cervecera Loggia Ltda.` |
+| RUT | `76.904.388-8` |
 
 ---
 
@@ -39,34 +39,68 @@ Crea `app/backend/.env` a partir de `app/backend/.env.example`:
 
 ---
 
-## 3. Activar notificaciones de reservas (opcional)
+## 3. Notificaciones de reservas (opcional)
 
-El código ya está listo en `core/notifications.py` (email SMTP + WhatsApp vía Twilio),
-pero **apagado** por defecto. Para activarlo en producción:
+El código está listo en `core/notifications.py` (email SMTP + WhatsApp vía Twilio) y
+`app/backend/.env.example` ya viene con:
 
 - `ENABLE_RESERVATION_NOTIFICATIONS=True`
-- Email: `RESERVATION_NOTIFY_EMAIL`, `EMAIL_BACKEND` (SMTP), `EMAIL_HOST`, etc.
-- WhatsApp: `RESERVATION_NOTIFY_WHATSAPP` (número del bar) + `TWILIO_ACCOUNT_SID`,
-  `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`.
+- `RESERVATION_NOTIFY_EMAIL=contacto@loggia.cl`
+- `RESERVATION_NOTIFY_WHATSAPP=+56936650633` (número del bar)
+
+Falta solo, en el `.env` de producción:
+
+- WhatsApp: `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`.
+- Email: `EMAIL_HOST_PASSWORD` (contraseña SMTP de Zoho).
 
 > Los números WhatsApp se normalizan a `whatsapp:+...` automáticamente.
 
 ---
 
-## 4. Correo transaccional y marketing (Zoho + Brevo)
+## 4. Correo transaccional (Zoho Mail) y DNS en Vultr
 
-El backend usa **dos canales** de correo (config en `app/backend/.env`):
+**Pendiente.** Primero hay que activar los nameservers de Vultr en NIC Chile, y recién
+después configurar Zoho (que necesita verificar el dominio vía DNS).
 
-- **Transaccional (Zoho Mail SMTP)** — reservas y notificaciones al bar, con dominio
-  `@loggia.cl`. Requiere:
-  1. Verificar el dominio `loggia.cl` en Zoho Mail.
-  2. Crear la cuenta `reservas@loggia.cl` (u otra) y habilitar SMTP.
-  3. Generar una **contraseña de aplicación** de Zoho y ponerla en `EMAIL_HOST_PASSWORD`.
-- **Marketing (Brevo)** — promociones, descuentos de cumpleaños y envío masivo.
-  Requiere:
-  1. Crear cuenta en Brevo y verificar el remitente `reservas@loggia.cl`.
-  2. Copiar la `BREVO_API_KEY` (v3) en el `.env`.
-  3. `PUBLIC_API_URL=https://api.loggia.cl/api` para los enlaces de baja (unsubscribe).
+### 4.1 DNS en Vultr
+
+1. Crear la zona DNS de `loggia.cl` en Vultr.
+2. En NIC Chile, cambiar los nameservers a `ns1.vultr.com` y `ns2.vultr.com` (quitar los
+   de Cloudflare y el `zoho-verification` mal puesto como nameserver).
+3. Registros de la zona DNS de Vultr:
+
+| Tipo | Nombre | Valor |
+| --- | --- | --- |
+| A | `@` | `<IP_VPS>` |
+| A | `www` | `<IP_VPS>` |
+| A | `app` | `<IP_VPS>` |
+| A | `api` | `<IP_VPS>` |
+| MX | `@` | `10 mx.zoho.com` |
+| MX | `@` | `20 mx2.zoho.com` |
+| MX | `@` | `50 mx3.zoho.com` |
+| TXT | `@` | `v=spf1 include:zoho.com ~all` |
+| TXT | `@` | `zoho-verification=zb91737438.zmverify.zoho.com` |
+| TXT | `zmail._domainkey` | `<valor DKIM que entrega Zoho>` |
+
+> ⚠️ El `zoho-verification` va como registro **TXT**, NO como "Nombre de Servidor" en
+> NIC Chile.
+
+### 4.2 Zoho Mail
+
+1. Contratar **Zoho Mail Lite** (~US$1.25/usuario/mes) y añadir el dominio `loggia.cl`.
+2. Crear la cuenta `contacto@loggia.cl` (alias `reservas@loggia.cl` sin costo extra).
+3. Verificar el dominio (TXT/MX de la tabla 4.1).
+4. Generar **contraseña de aplicación** SMTP → `EMAIL_HOST_PASSWORD`.
+
+---
+
+## 5. Marketing (Brevo)
+
+Falta configurar el canal de marketing con **Brevo** (config en `app/backend/.env`):
+
+1. Crear cuenta en Brevo y verificar el remitente `contacto@loggia.cl`.
+2. Copiar la `BREVO_API_KEY` (v3) en el `.env`.
+3. `PUBLIC_API_URL=https://api.loggia.cl/api` para los enlaces de baja (unsubscribe).
 
 > Sin `BREVO_API_KEY`, los envíos de marketing se marcan como fallidos y solo se loguean.
 > El consentimiento de marketing se guarda en `CustomUser.marketing_consent`. El cron
@@ -74,40 +108,32 @@ El backend usa **dos canales** de correo (config en `app/backend/.env`):
 
 ---
 
-## 5. Refresco automático del token JWT (frontend)
+## 6. Refresco automático del token JWT (frontend)
 
-El endpoint `POST /api/auth/refresh/` ya existe (SimpleJWT `TokenRefreshView`).
+✅ **Implementado.** Helper `authFetch` en `app/frontend/src/lib/authFetch.ts` (y
+`src/lib/authFetch.ts` en la web raíz):
 
-Pendiente: conectar el frontend para que, al recibir 401 (token `access` expirado a los
-60 min), llame a `/auth/refresh/` con el `refresh` guardado y reintente la petición.
+- Añade `Authorization: Bearer <access>`.
+- Ante 401, llama a `POST /api/auth/refresh/` con el `refresh` guardado.
+- Guarda el nuevo `access`, reintenta la petición una vez.
+- Si el refresh falla, limpia la sesión y dispara `loggia:auth-change`.
 
-Tareas:
-- Crear un helper compartido `authFetch` (en `src/` web y `app/frontend/src/`) que:
-  1. Envíe `Authorization: Bearer <access>`.
-  2. Ante 401, llame a `/auth/refresh/` con el `refresh`.
-  3. Guarde el nuevo `access` y reintente la petición una vez.
-  4. Si el refresh falla, limpie la sesión y redirija a login.
-- Migrar los `fetch` autenticados de: `RewardsSection.astro` (web) y
-  `index.astro`, `dashboard.astro`, `admin.astro` (app).
-
----
-
-## 6. Datos legales de la política de privacidad
-
-Completar en las páginas `/terminos` (web raíz y app):
-- Nombre legal (`[NOMBRE LEGAL]`)
-- RUT (`[RUT]`)
-
-Revisar el texto de la política con un abogado antes de producción (es un borrador
-estándar basado en la Ley 19.628 y Ley 21.719, no asesoría legal).
+Migrados los `fetch` autenticados de: `Header.astro`, `dashboard.astro`, `perfil.astro`
+y `admin.astro` (app). La web raíz no tiene fetch autenticado (menú y reservas son
+públicos), así que su helper queda disponible por si se añaden llamadas con sesión.
 
 ---
 
 ## 7. (Opcional) Imágenes en el menú
 
-El modelo `MenuItem` tiene `image_url`, pero ni el menú público ni el admin lo muestran
-(la carta es texto + emoji). Si se quieren fotos por producto, conectar ese campo en
-`menu.astro` y `admin.astro`.
+✅ **Implementado.** El campo `image_url` de `MenuItem` ya se muestra:
+
+- Menú público (`src/pages/menu.astro` y `app/frontend/src/pages/menu.astro`): miniatura
+  a la izquierda de cada producto si tiene `image_url`.
+- Admin (`app/frontend/src/pages/admin.astro`): campo "URL de la imagen" en el modal de
+  producto + miniatura en la tabla.
+
+Solo falta cargar URLs de imágenes reales por producto si se quieren fotos.
 
 ---
 

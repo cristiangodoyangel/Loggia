@@ -10,10 +10,11 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from .email_service import send_campaign
-from .models import Campaign, CustomUser, DailyReward, MenuCategory, MenuItem, Reservation
+from .models import Campaign, CustomUser, DailyReward, Flyer, MenuCategory, MenuItem, Reservation
 from .notifications import notify_new_reservation
 from .serializers import (
     CampaignSerializer,
+    FlyerSerializer,
     LoginSerializer,
     MenuCategorySerializer,
     MenuItemSerializer,
@@ -273,6 +274,49 @@ class AdminCategoryDetailView(APIView):
             return Response({'detail': 'Categoría no encontrada.'}, status=status.HTTP_404_NOT_FOUND)
         category.delete()
         return Response({'detail': 'Categoría eliminada correctamente.'}, status=status.HTTP_204_NO_CONTENT)
+
+
+class PublicFlyerView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        flyer = Flyer.objects.filter(is_active=True).order_by('-updated_at').first()
+        if not flyer:
+            return Response({'is_active': False, 'image_url': ''})
+        return Response(FlyerSerializer(flyer).data)
+
+
+class AdminFlyerListCreateView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get(self, request):
+        flyers = Flyer.objects.all().order_by('-updated_at')
+        return Response(FlyerSerializer(flyers, many=True).data)
+
+    def post(self, request):
+        serializer = FlyerSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        flyer = serializer.save()
+        if flyer.is_active:
+            Flyer.objects.exclude(pk=flyer.pk).update(is_active=False)
+        return Response(FlyerSerializer(flyer).data, status=status.HTTP_201_CREATED)
+
+
+class AdminFlyerDetailView(APIView):
+    permission_classes = [IsAdminUser]
+
+    def get_object(self, pk):
+        try:
+            return Flyer.objects.get(pk=pk)
+        except Flyer.DoesNotExist:
+            return None
+
+    def delete(self, request, pk):
+        flyer = self.get_object(pk)
+        if not flyer:
+            return Response({'detail': 'Flyer no encontrado.'}, status=status.HTTP_404_NOT_FOUND)
+        flyer.delete()
+        return Response({'detail': 'Flyer eliminado.'}, status=status.HTTP_204_NO_CONTENT)
 
 
 class MarketingUnsubscribeView(APIView):

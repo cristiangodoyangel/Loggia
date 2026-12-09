@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 
-from .models import Campaign, Coupon, CustomUser, DailyReward, EmailLog, Reservation
+from .models import Campaign, Coupon, CustomUser, DailyReward, EmailLog, Flyer, Reservation
 
 
 class CustomUserCreationForm(UserCreationForm):
@@ -70,3 +70,8 @@ class CouponAdmin(admin.ModelAdmin):
     list_display = ('code', 'user', 'kind', 'discount', 'valid_until', 'used_at')
     list_filter = ('kind',)
     search_fields = ('code', 'user__email')
+
+
+@admin.register(Flyer)
+class FlyerAdmin(admin.ModelAdmin):
+    list_display = ('title', 'is_active', 'updated_at')

@@ -1,0 +1,138 @@
+---
+---
+
+<div
+  id="event-modal"
+  class="fixed inset-0 z-50 hidden items-center justify-center p-4"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="event-modal-title"
+>
+  <div
+    id="event-modal-overlay"
+    class="absolute inset-0 bg-black/80 backdrop-blur-sm"
+  ></div>
+
+  <div
+    class="relative w-full max-w-md overflow-hidden rounded-2xl border border-loggia-accent/30 bg-loggia-surface shadow-2xl"
+  >
+    <button
+      id="event-modal-close-x"
+      type="button"
+      aria-label="Cerrar"
+      class="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-loggia-text transition-colors hover:bg-loggia-accent hover:text-loggia-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loggia-accent"
+    >
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+
+    <img
+      id="event-modal-image"
+      src=""
+      alt="Flyer del evento"
+      class="block w-full object-cover"
+    />
+
+    <div class="p-5 text-center">
+      <h3
+        id="event-modal-title"
+        class="text-lg font-black text-loggia-text"
+      ></h3>
+      <div class="mt-5 flex flex-col gap-3">
+     
+        <button
+          id="event-modal-close"
+          type="button"
+          class="inline-flex items-center justify-center rounded-full border border-loggia-text/15 bg-loggia-text/5 px-6 py-3 text-sm font-semibold text-loggia-text transition-colors hover:border-loggia-accent/50 hover:text-loggia-accent"
+        >
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { siteConfig } from "../config/site";
+
+  const DISMISS_KEY = "loggia_flyer_dismissed";
+
+  const modal = document.getElementById("event-modal") as HTMLDivElement;
+  const imageEl = document.getElementById(
+    "event-modal-image",
+  ) as HTMLImageElement;
+  const titleEl = document.getElementById(
+    "event-modal-title",
+  ) as HTMLHeadingElement;
+  const closeX = document.getElementById(
+    "event-modal-close-x",
+  ) as HTMLButtonElement;
+  const closeBtn = document.getElementById(
+    "event-modal-close",
+  ) as HTMLButtonElement;
+  const overlay = document.getElementById(
+    "event-modal-overlay",
+  ) as HTMLDivElement;
+
+  const close = () => {
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+  };
+
+  const dismiss = () => {
+    close();
+    localStorage.setItem(DISMISS_KEY, currentFlyerStamp);
+  };
+
+  let currentFlyerStamp = "";
+
+  const show = () => {
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+  };
+
+  closeX?.addEventListener("click", dismiss);
+  closeBtn?.addEventListener("click", dismiss);
+  overlay?.addEventListener("click", dismiss);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.classList.contains("hidden")) dismiss();
+  });
+
+  (async () => {
+    try {
+      const res = await fetch(siteConfig.api.endpoints.flyer);
+      if (!res.ok) return;
+      const flyer = await res.json();
+
+      if (!flyer.is_active || !flyer.image_url) return;
+
+      currentFlyerStamp = String(flyer.id ?? flyer.updated_at ?? flyer.image_url);
+      const dismissed = localStorage.getItem(DISMISS_KEY);
+
+      if (dismissed === currentFlyerStamp) return;
+
+      imageEl.src = flyer.image_url;
+      if (flyer.title) {
+        titleEl.textContent = flyer.title;
+        titleEl.classList.remove("hidden");
+      } else {
+        titleEl.classList.add("hidden");
+      }
+
+      show();
+    } catch {
+      // silencioso: no bloquear la home si la API no responde
+    }
+  })();
+</script>

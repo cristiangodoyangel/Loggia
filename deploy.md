@@ -26,7 +26,7 @@ Antes de desplegar, completa los pendientes. Detalle en [`pendiente.md`](pendien
 - [ ] **Correo**: Zoho Mail (SMTP transaccional) + Brevo (`BREVO_API_KEY`) para marketing.
 - [ ] **Cron de cumpleaños**: programar `send_birthday_discounts` diario (ver §3.8).
 - [ ] **Notificaciones de reservas** (opcional): activar email/WhatsApp si se quiere.
-- [ ] **Refresco JWT automático** (opcional/pendiente): el frontend aún no renueva el `access` automáticamente.
+- [x] **Refresco JWT automático**: implementado (`authFetch` en web y app).
 
 ---
 
@@ -96,13 +96,13 @@ EMAIL_HOST=smtp.zoho.com
 EMAIL_PORT=465
 EMAIL_USE_TLS=False
 EMAIL_USE_SSL=True
-EMAIL_HOST_USER=reservas@loggia.cl
+EMAIL_HOST_USER=contacto@loggia.cl
 EMAIL_HOST_PASSWORD=<contraseña-de-app-de-zoho>
-DEFAULT_FROM_EMAIL=reservas@loggia.cl
+DEFAULT_FROM_EMAIL=contacto@loggia.cl
 
 # Marketing (Brevo) - promociones, cumpleaños, envío masivo
 BREVO_API_KEY=<api-key-de-brevo>
-BREVO_SENDER_EMAIL=reservas@loggia.cl
+BREVO_SENDER_EMAIL=contacto@loggia.cl
 BREVO_SENDER_NAME=Club Loggia
 
 # URL pública de la API (enlaces absolutos, p. ej. unsubscribe)
@@ -116,6 +116,30 @@ python -c "import secrets; print(secrets.token_urlsafe(50))"
 ```
 
 > `DEBUG=False` es obligatorio en producción. Nunca uses el `SECRET_KEY` default.
+
+### 3.3.1 DNS en Vultr
+
+El DNS de `loggia.cl` se gestiona en **Vultr** (`ns1.vultr.com` / `ns2.vultr.com`). En
+NIC Chile los nameservers deben ser solo esos dos (no Cloudflare, no registros de
+verificación).
+
+Registros en la zona DNS de Vultr:
+
+```
+A     @        <IP_VPS>
+A     www      <IP_VPS>
+A     app      <IP_VPS>
+A     api      <IP_VPS>
+MX    @        10 mx.zoho.com
+MX    @        20 mx2.zoho.com
+MX    @        50 mx3.zoho.com
+TXT   @        "v=spf1 include:zoho.com ~all"
+TXT   @        "zoho-verification=zb91737438.zmverify.zoho.com"
+TXT   zmail._domainkey  "<valor DKIM que entrega Zoho>"
+```
+
+> ⚠️ `zoho-verification` es un registro **TXT**, no un nameserver. No lo pongas en el campo
+> "Nombre de Servidor" de NIC Chile.
 
 ### 3.4 Base de datos PostgreSQL
 
@@ -141,7 +165,8 @@ python manage.py createsuperuser    # cuenta admin (staff) para /admin
 ```
 
 > El menú se auto-siembra si está vacío; `seed_menu --reset` fuerza recargar la carta.
-> `migrate` aplica la migración `0009` (consentimiento de marketing + `Campaign`/`EmailLog`/`Coupon`).
+> `migrate` aplica las migraciones hasta `0011` (consentimiento de marketing +
+> `Campaign`/`EmailLog`/`Coupon` en `0009`, y `Flyer` en `0010`/`0011`).
 
 ### 3.6 Servicio systemd (Gunicorn)
 
