@@ -384,37 +384,156 @@ sudo certbot --nginx -d api.loggia.cl
 
 ---
 
-## 8. Script de redeploy opcional (`deploy.sh`)
+## 8. Despliegue CI/CD (GitHub Actions + `deploy.sh`)
+
+El despliegue es **git-based**: hacés `git push` desde local, y GitHub Actions se conecta
+por SSH al VPS para ejecutar `deploy.sh` (que hace `git pull` + build + restart).
+
+Flujo:
+
+```
+Local: git push origin main
+  → GitHub Actions (.github/workflows/deploy.yml)
+    → SSH al VPS
+      → /var/www/loggia/deploy.sh  (git pull + build web/app + backend + restart)
+```
+
+### 8.1 Layout en el VPS (mono-repo)
+
+Un solo clone del monorepo en `/var/www/loggia`:
+
+| Ruta | Qué es |
+| --- | --- |
+| `/var/www/loggia/` | Web raíz (Astro) → `dist/` |
+| `/var/www/loggia/app/frontend/` | App Astro → `dist/` |
+| `/var/www/loggia/app/backend/` | Django + `venv/` + `.env` |
+
+> Nginx apunta a `/var/www/loggia/dist/` (web) y
+> `/var/www/loggia/app/frontend/dist/` (app). El `systemd` de gunicorn usa
+> `WorkingDirectory=/var/www/loggia/app/backend`.
+
+### 8.2 Setup inicial en el VPS (una sola vez)
+
+```bash
+# Dependencias
+sudo apt update
+sudo apt install -y git python3-venv python3-pip
+
+# Node.js 18+ (necesario para compilar Astro)
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+
+# Clonar el repo
+sudo mkdir -p /var/www
+sudo chown $USER /var/www
+git clone https://github.com/cristiangodoyangel/Loggia.git /var/www/loggia
+```
+
+> Si el repo es **privado**, cloná con un token o configurá una deploy key SSH en GitHub.
+
+Crea el `.env` del backend (secretos, **no versionado**):
+
+```bash
+cd /var/www/loggia/app/backend
+cp .env.example .env
+nano .env   # SECRET_KEY, DB_*, SMTP Zoho, Twilio, Brevo
+```
+
+Primera compilación + migraciones:
+
+```bash
+cd /var/www/loggia
+npm ci && npm run build
+cd app/frontend && npm ci && npm run build
+cd ../backend && python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt gunicorn
+python manage.py migrate
+python manage.py seed_menu
+python manage.py collectstatic --noinput
+python manage.py createsuperuser
+```
+
+### 8.3 Usuario de deploy + sudo sin password
+
+Crea un usuario `deploy` con sudo sin password para `systemctl`/`nginx`:
+
+```bash
+sudo adduser deploy
+sudo usermod -aG sudo deploy
+sudo visudo   # añade:
+deploy ALL=(ALL) NOPASSWD: /bin/systemctl restart loggia, /bin/systemctl reload nginx
+```
+
+Da permisos al repo para el usuario `deploy`:
+
+```bash
+sudo chown -R deploy:deploy /var/www/loggia
+sudo chmod +x /var/www/loggia/deploy.sh
+```
+
+### 8.4 Llave SSH para GitHub Actions
+
+1. Generá una llave dedicada (en tu máquina):
+
+```bash
+ssh-keygen -t ed25519 -C "github-deploy" -f ~/.ssh/loggia_deploy
+```
+
+2. Añadí la **pública** (`~/.ssh/loggia_deploy.pub`) a `/home/deploy/.ssh/authorized_keys` en el VPS.
+3. Copiá la **privada** (`~/.ssh/loggia_deploy`) a un **GitHub Secret**.
+
+### 8.5 GitHub Secrets
+
+En el repo → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Secret | Valor |
+| --- | --- |
+| `VPS_HOST` | IP del VPS (ej. `149.28.x.x`) |
+| `VPS_USER` | `deploy` |
+| `VPS_SSH_KEY` | contenido de la llave privada `loggia_deploy` |
+
+### 8.6 `deploy.sh` (en la raíz del repo)
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
-VPS="usuario@IP_VPS"
+APP_DIR="/var/www/loggia"
+cd "$APP_DIR"
 
-echo "==> Build web"
+echo "==> Pulling latest code"
+git pull origin main
+
+echo "==> Building web (root)"
+npm ci
 npm run build
-echo "==> Upload web"
-rsync -av --delete dist/ "$VPS:/var/www/loggia-web/"
 
-echo "==> Build app"
-(cd app/frontend && npm run build)
-echo "==> Upload app"
-rsync -av --delete app/frontend/dist/ "$VPS:/var/www/loggia-app/"
+echo "==> Building app frontend"
+cd "$APP_DIR/app/frontend"
+npm ci
+npm run build
 
-echo "==> Upload backend"
-rsync -av --exclude venv --exclude __pycache__ --exclude db.sqlite3 \
-  app/backend/ "$VPS:/var/www/loggia-backend/"
+echo "==> Updating backend"
+cd "$APP_DIR/app/backend"
+if [ ! -d venv ]; then
+  python3 -m venv venv
+fi
+source venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+pip install gunicorn
+python manage.py migrate
+python manage.py collectstatic --noinput
 
-echo "==> Migrate + reload"
-ssh "$VPS" "cd /var/www/loggia-backend && source venv/bin/activate && \
-  python manage.py migrate && python manage.py collectstatic --noinput && \
-  sudo systemctl restart loggia && sudo systemctl reload nginx"
+echo "==> Restarting services"
+sudo systemctl restart loggia
+sudo systemctl reload nginx
 
-echo "Done."
+echo "==> Deploy complete"
 ```
 
-> `rsync --delete` mantiene `dist/` limpio. Requiere `rsync` en tu máquina y en el VPS.
+> Tras cada `git push origin main`, el workflow corre este script en el VPS.
+> También podés dispararlo manualmente desde la pestaña *Actions* (`workflow_dispatch`).
 
 ---
 
