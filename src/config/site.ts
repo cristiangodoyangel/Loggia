@@ -258,21 +258,21 @@ export const siteConfig: SiteConfig = {
   },
 
   navigation: [
-    { label: 'Bar', href: '#bar' },
-    { label: 'Galería', href: '#galeria' },
+    { label: 'Bar', href: '/#bar' },
+    { label: 'Galería', href: '/#galeria' },
     { label: 'Menú QR', href: '/menu' },
     { label: 'Club Recompensas', href: APP_URL },
-    { label: 'Ubicación', href: '#ubicacion' },
-    { label: 'Contacto', href: '#contacto' },
+    { label: 'Ubicación', href: '/#ubicacion' },
+    { label: 'Contacto', href: '/#contacto' },
   ],
 
   footerLinks: [
-    { label: 'Inicio', href: '#inicio' },
-    { label: 'Bar', href: '#bar' },
-    { label: 'Galería', href: '#galeria' },
+    { label: 'Inicio', href: '/#inicio' },
+    { label: 'Bar', href: '/#bar' },
+    { label: 'Galería', href: '/#galeria' },
     { label: 'Club Recompensas', href: APP_URL },
-    { label: 'Ubicación', href: '#ubicacion' },
-    { label: 'Contacto', href: '#contacto' },
+    { label: 'Ubicación', href: '/#ubicacion' },
+    { label: 'Contacto', href: '/#contacto' },
   ],
 
   forms: {
